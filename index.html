@@ -96,6 +96,34 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 .plotAns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px;font-weight:800;font-size:14px}
 .plotAns input{width:80px;font:inherit;padding:5px 8px;border-radius:8px;border:2px solid var(--rope);background:#fff}
 #leader{z-index:44}
+#profile,#kofi{z-index:44}
+#profile .paper,#kofi .paper{width:min(680px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
+#kofi p{line-height:1.5}#kofiLink{text-decoration:none;display:inline-block}
+.pfQ{font-family:Fredoka;font-weight:600;font-size:16px;color:var(--navy);margin:12px 0 6px}.pfQ.small{font-size:14px;margin-top:8px}
+.pfChoices{display:flex;gap:8px;flex-wrap:wrap}
+.pfChoices button{font:inherit;font-weight:800;padding:8px 16px;border-radius:20px;border:2px solid var(--sand2);background:#fff;color:var(--navy);cursor:pointer}
+.pfChoices button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pfGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:8px}
+.pfGrid label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:800;color:#6b5a35}
+.pfGrid input,.pfGrid select,#pfSearch{font:inherit;font-weight:700;padding:7px 10px;border-radius:9px;border:2px solid var(--sand2);background:#fff;color:var(--ink)}
+#pfSearch{width:100%;box-sizing:border-box}
+#profile input::placeholder{color:#b9ad93;font-weight:600}
+.pfCols span{display:flex;align-items:center;gap:6px;color:var(--ink)}.pfCols input{width:46px;height:32px;padding:0;border:none;background:none;cursor:pointer}
+.pfCreate{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.pfPrev{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:13px}.pfPrev b{font-family:Fredoka;font-size:16px;color:var(--navy)}
+.pfEmbs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
+.pfEmbs button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:10px;border:2px solid var(--sand2);background:#fff;cursor:pointer}
+.pfEmbs button.on{border-color:var(--green);background:#eaf6ee}.pfEmbs small{font-size:10.5px;font-weight:700;color:var(--ink)}
+.pfList{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:240px;overflow:auto}
+.pfCrew{font:inherit;display:flex;align-items:center;gap:10px;text-align:left;padding:6px 10px;border-radius:12px;border:2px solid var(--sand2);background:#fff;color:var(--ink);cursor:pointer}
+.pfCrew div{display:flex;flex-direction:column;line-height:1.3}.pfCrew b{font-family:Fredoka;font-size:15px;color:var(--navy)}.pfCrew i,.pfCrew span{font-size:12px;color:#6b5a35}
+.pfCrew.big{cursor:default;margin-bottom:8px}.pfCrew.big b{font-size:19px}
+.pfPrivacy{font-size:12px;color:#6b5a35;background:#fff;border:1px dashed var(--rope);border-radius:10px;padding:7px 10px;margin-top:10px;line-height:1.45}
+.profileCard{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px auto 6px;padding:8px 12px;border-radius:14px;background:#ffffff12;border:2px solid #ffffff25;max-width:470px;text-align:left}
+.profileCard div{display:flex;flex-direction:column;line-height:1.3;flex:1}.profileCard b{font-family:Fredoka;font-size:16px}.profileCard i{font-size:12px;opacity:.85}.profileCard span{font-size:12px;opacity:.75}
+.profileCard.light{background:#fff;border-color:var(--sand2);color:var(--ink)}
+.smallRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+@media (max-width:600px){.pfGrid,.pfCreate{grid-template-columns:1fr}.pfEmbs{grid-template-columns:repeat(4,1fr)}}
 #leader .paper{width:min(620px,96vw);max-height:92vh;overflow:auto;padding:22px 24px}
 .lbTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 .lbTabs button{font:inherit;font-weight:800;font-size:13px;border:2px solid var(--sand2);background:#fff;color:var(--navy);border-radius:20px;padding:5px 12px;cursor:pointer}
@@ -451,15 +479,14 @@ button.skyOpt{cursor:pointer}button.skyOpt:hover{background:#fff;border-color:#9
     <div class="troop">Troupe Saint Yves · Groupe Saint Jean Baptiste</div>
     <p class="tag">Patron d'embarcation · scouts marins</p>
     <p>Navigue dans la baie de Port-Louvet. Rejoins les <b>arches</b> pour découvrir les défis, et réponds aux <b>questions qui apparaissent dans le ciel</b> en passant entre les bonnes bouées.</p>
-    <div class="crewHead">Choisis ton équipage</div>
-    <div class="crewPick"></div>
+    <div class="profileCard"></div>
     <div class="totemRow"><label for="totemIn">🏕 Ton totem</label><input id="totemIn" maxlength="24" placeholder="Loutre Agile"></div>
     <div class="keys">
       <span><kbd>↑</kbd> accélérer · <kbd>↓</kbd> ralentir puis reculer · <kbd>←</kbd> <kbd>→</kbd> barrer</span>
       <span>🖱️ Tout le reste avec les boutons à droite de l'écran, ou leurs raccourcis : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd> pause · <kbd>1</kbd>–<kbd>4</kbd> réponses</span>
     </div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
-    <div><button class="btn sec small" id="btnLeader" style="margin-top:10px">🏆 Classement</button></div>
+    <div class="smallRow"><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
     <label class="helpTog"><input type="checkbox" id="arcHelpIn"> 💡 Activer l'aide en arcade (consignes affichées)</label>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
@@ -476,9 +503,10 @@ button.skyOpt{cursor:pointer}button.skyOpt:hover{background:#fff;border-color:#9
     <button class="btn sec" id="btnSoundMenu">🔊 Son activé</button>
     <button class="btn sec" id="pArcHelp">💡 Aide arcade : désactivée</button>
     <button class="btn sec" id="pLeader">🏆 Classement</button>
+    <button class="btn sec kofiOpen">☕ Soutenir le jeu</button>
   </div>
   <div class="lessonBox" id="pCarnet"></div>
-  <div class="crewHead" style="color:var(--navy)">Ton équipage</div><div class="crewPick light"></div>
+  <div class="profileCard light"></div>
   <div class="totemRow" style="margin-top:12px"><label for="pTotem">🏕 Ton totem</label><input id="pTotem" maxlength="24" placeholder="Loutre Agile"></div>
   <div class="lessonBox"><h4>Commandes</h4>
     <b>Barre</b> : <kbd>↑</kbd> accélérer · <kbd>↓</kbd> ralentir puis reculer · <kbd>←</kbd> <kbd>→</kbd> barrer.<br>
@@ -492,6 +520,49 @@ button.skyOpt{cursor:pointer}button.skyOpt:hover{background:#fff;border-color:#9
 <div id="lessons" class="overlay dim hidden"><div class="paper">
   <div class="lesHead"><h2>📘 Fiches de révision</h2><button class="btn small" id="lesClose">Fermer ✕</button></div>
   <div class="lesBody"><div class="lesNav" id="lesNav"></div><div class="lesContent" id="lesContent"></div></div>
+</div></div>
+<!-- PROFIL -->
+<div id="profile" class="overlay dim hidden"><div class="paper">
+  <h2>🏕 Qui es-tu ?</h2>
+  <div class="sub">Pour te retrouver avec ton groupe et ton équipage dans le jeu et au classement.</div>
+  <div class="pfQ">Es-tu scout dans la vraie vie ?</div>
+  <div class="pfChoices" id="pfScout"><button type="button" data-v="oui">⚜️ Oui</button><button type="button" data-v="non">Non</button><button type="button" data-v="bientot">Pas encore</button></div>
+  <div id="pfScoutBlock" class="hidden">
+    <div class="pfGrid">
+      <label>Mouvement<select id="pfMouv"></select><input id="pfMouvAutre" class="hidden" maxlength="60" placeholder="Nom du mouvement"></label>
+      <label>Nom du groupe<input id="pfGroupe" maxlength="60" placeholder="ex. Groupe Saint Jean Baptiste"></label>
+      <label>Ville du groupe<input id="pfVille" maxlength="40" placeholder="ex. Nantes"></label>
+      <label>Unité <small>(facultatif)</small><input id="pfUnite" maxlength="60" placeholder="ex. Troupe Saint Yves"></label>
+    </div>
+  </div>
+  <div class="pfQ">Ton équipage</div>
+  <div class="lbTabs" id="pfTabs"></div>
+  <div id="pf_mine"></div>
+  <div id="pf_join" class="hidden"><input id="pfSearch" maxlength="40" placeholder="🔎 Nom du groupe, ville ou équipage…"><div id="pfJoinList" class="pfList"></div></div>
+  <div id="pf_create" class="hidden">
+    <div class="pfCreate">
+      <div class="pfGrid">
+        <label>Nom de l'équipage<input id="pfName" maxlength="30" placeholder="ex. Phoque"></label>
+        <label>Devise<input id="pfDevise" maxlength="60" placeholder="ex. Toujours prêts"></label>
+        <label class="pfCols">Couleurs du fanion<span><input type="color" id="pfC1"> en haut · <input type="color" id="pfC2"> en bas</span></label>
+      </div>
+      <div class="pfPrev" id="pfPrev"></div>
+    </div>
+    <div class="pfQ small">Emblème</div>
+    <div class="pfEmbs" id="pfEmbs"></div>
+    <button type="button" class="btn green small" id="pfCreate">✏️ Créer l'équipage</button>
+  </div>
+  <div id="pf_game" class="hidden"></div>
+  <div class="plotMsg" id="pfMsg"></div>
+  <div class="pfPrivacy">🔒 On ne te demande ni ton nom, ni ton âge, ni ton adresse. Si tu publies tes scores, ton <b>totem</b>, ton <b>groupe</b>, sa <b>ville</b> et ton <b>équipage</b> sont visibles par tous les joueurs. Ces informations restent sur ton appareil tant que tu ne publies rien.</div>
+  <div class="btnRow"><button class="btn sec" id="pfLater">Plus tard</button><button class="btn green" id="pfSave">💾 Enregistrer</button></div>
+</div></div>
+<!-- SOUTIEN -->
+<div id="kofi" class="overlay dim hidden"><div class="paper">
+  <h2>☕ Soutenir le jeu</h2>
+  <p>Le jeu du Cormoran est <b>gratuit et sans publicité</b>. L'héberger me coûte environ <b>10 € par mois</b>.</p>
+  <p>Objectif : <b>10 € de dons par mois au total</b>. Si quelques joueurs offrent un café de temps en temps, le jeu reste en ligne pour tous. Merci ! ⚓</p>
+  <div class="btnRow"><button class="btn sec" id="kofiClose">Fermer ✕</button><a class="btn green" id="kofiLink" target="_blank" rel="noopener noreferrer" href="#">☕ Faire un don sur Ko-fi</a></div>
 </div></div>
 <!-- TABLE À CARTES -->
 <div id="plot" class="overlay dim hidden"><div class="paper">
@@ -542,6 +613,9 @@ const LB_CONFIG = {
   url: 'https://bufpqsusoobsbseugkvz.supabase.co',
   key: 'sb_publishable_hDfJnhQtngSrrebBplOUlQ_zAhcD69o'
 };
+
+/* Page de soutien (pourboires) */
+const KOFI_URL = 'https://ko-fi.com/lolok92';
 'use strict';
 if (typeof THREE === 'undefined') {
   window.addEventListener('load', () => {
@@ -1261,13 +1335,14 @@ function makeScout(_shirt, _scarf, jacket = true) {
   add(g, new THREE.CylinderGeometry(0.1, 0.12, 0.14, 10), marinMat(2), 0, 1.38, 0);
   const v = add(g, triShape(0.2, 0.19), marinMat(3), 0, 1.345, 0.222); v.material.side = THREE.DoubleSide;
   for (const s of [-1, 1]) { const col = add(g, new THREE.BoxGeometry(0.13, 0.05, 0.03), navy, s * 0.08, 1.34, 0.2); col.rotation.z = s * -0.6; }
-  // bras : manche bleu marine retroussée au-dessus du coude, avant-bras rayés (marinière), main
+  // bras : manche bleu marine retroussée au-dessus du coude, juste 5 cm de marinière rayée au coude, avant-bras nu
   for (const s of [-1, 1]) {
     const arm = new THREE.Group(); arm.position.set(s * 0.27, 1.3, 0); arm.rotation.set(-0.28, 0, s * 0.13); g.add(arm);
     add(arm, new THREE.SphereGeometry(0.085, 8, 6), navy, 0, 0, 0);
-    add(arm, new THREE.CylinderGeometry(0.078, 0.075, 0.26, 8), navy, 0, -0.13, 0);
-    add(arm, new THREE.CylinderGeometry(0.09, 0.09, 0.07, 8), mstd(UNI.navyCuff), 0, -0.28, 0);
-    add(arm, new THREE.CylinderGeometry(0.066, 0.058, 0.26, 8), marinMat(4), 0, -0.44, 0);
+    add(arm, new THREE.CylinderGeometry(0.078, 0.075, 0.2, 8), navy, 0, -0.1, 0);
+    add(arm, new THREE.CylinderGeometry(0.09, 0.09, 0.07, 8), mstd(UNI.navyCuff), 0, -0.23, 0);
+    add(arm, new THREE.CylinderGeometry(0.072, 0.07, 0.05, 8), marinMat(1), 0, -0.29, 0);
+    add(arm, new THREE.CylinderGeometry(0.062, 0.055, 0.27, 8), skin, 0, -0.45, 0);
     add(arm, new THREE.SphereGeometry(0.06, 8, 6), skin, 0, -0.6, 0);
   }
   // gilet de sauvetage ouvert devant (laisse voir chemise et foulard)
@@ -1292,11 +1367,11 @@ function makeScout(_shirt, _scarf, jacket = true) {
   add(g, new THREE.SphereGeometry(0.19, 12, 9), skin, 0, 1.58, 0);
   add(g, new THREE.SphereGeometry(0.2, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), mstd(pick(['#5a3b22', '#2b1d12', '#c9973f', '#8a4b22'])), 0, 1.62, -0.01);
   for (const s of [-1, 1]) add(g, new THREE.SphereGeometry(0.022, 6, 4), mstd('#1a1a1a'), s * 0.065, 1.6, 0.175);
-  // bâchi : bandeau bleu marine, plateau blanc, pompon rouge
+  // bâchi : bandeau bleu marine, plateau blanc, pompon bleu (scouts marins)
   const bachi = new THREE.Group(); bachi.position.set(0, 1.74, -0.01); bachi.rotation.x = -0.12; g.add(bachi);
   add(bachi, new THREE.CylinderGeometry(0.19, 0.195, 0.07, 14), mstd(UNI.navy), 0, 0.02, 0);
   add(bachi, new THREE.CylinderGeometry(0.235, 0.2, 0.055, 16), mstd('#fbfbf8'), 0, 0.08, 0);
-  add(bachi, new THREE.SphereGeometry(0.048, 8, 6), mstd('#d62828'), 0, 0.125, 0);
+  add(bachi, new THREE.SphereGeometry(0.048, 8, 6), mstd('#2456c9'), 0, 0.125, 0);
   for (const s of [-1, 1]) { const r = add(bachi, new THREE.BoxGeometry(0.03, 0.14, 0.006), mstd(UNI.navy), s * 0.03, -0.04, -0.2); r.rotation.z = s * 0.2; }
   return g;
 }
@@ -3563,15 +3638,38 @@ const EMB = {
   cormoran: 'M9 52 L20 46 C24 38 32 33 39 34 C41 29 40 22 41 17 C42 11 47 8 51 10 C54 11 55 13 55 14 L61 14.5 C62 15 62 16.5 60.5 17 L56 17.5 C53 18 51 21 50 25 C49 31 51 36 49 42 C46 50 37 54 27 53 Z',
   fregate: 'M2 24 C12 22 21 22 28 29 L32 31 L36 29 C43 22 52 22 62 24 C53 27 45 30 39 36 L35 40 L39 54 L33 45 L32 42 L31 45 L25 54 L29 40 L25 36 C19 30 11 27 2 24 Z M30 30 C30 26 31 24 32 23 C33 24 34 26 34 30 Z',
   albatros: 'M1 30 C14 27 24 27 29 29 C29 24 30 21 32 19 C34 21 35 24 35 29 C40 27 50 27 63 30 C52 33 42 33 36 33 L34 42 L32 45 L30 42 L28 33 C22 33 12 33 1 30 Z',
-  narval: 'M2 24 L12 32 L2 42 L15 38 C21 46 33 47 44 44 C52 41 57 37 58 34 C57 28 51 24 42 23 C30 21 20 25 15 30 Z M56 30 L64 18 L58 32 Z'
+  narval: 'M2 24 L12 32 L2 42 L15 38 C21 46 33 47 44 44 C52 41 57 37 58 34 C57 28 51 24 42 23 C30 21 20 25 15 30 Z M56 30 L64 18 L58 32 Z',
+  mouette: 'M2 28 C10 21 18 21 26 28 C28 30 30 31 32 31 C34 31 36 30 38 28 C46 21 54 21 62 28 C54 26 46 28 40 34 C37 37 35 38 32 38 C29 38 27 37 24 34 C18 28 10 26 2 28 Z',
+  dauphin: 'M4 38 C10 30 22 24 36 24 L40 15 L44 25 C52 27 57 30 61 33 L55 35 C50 38 40 41 30 41 C24 41 18 40 13 38 L5 45 L7 36 Z',
+  orque: 'M3 40 C8 30 20 26 32 26 L35 10 L42 27 C52 29 59 33 61 37 C56 42 44 45 30 45 C22 45 15 43 11 41 L3 48 L6 39 Z',
+  phoque: 'M6 46 C8 37 16 31 28 31 C36 31 42 27 48 22 C52 19 57 20 58 25 C59 29 55 31 52 32 C50 39 44 45 34 47 L18 47 L10 52 L9 46 Z',
+  tortue: 'M32 18 C42 18 50 26 50 34 C50 42 42 48 32 48 C22 48 14 42 14 34 C14 26 22 18 32 18 Z M29 8 C29 5 35 5 35 8 L35 18 L29 18 Z M15 27 L4 20 L8 31 Z M49 27 L60 20 L56 31 Z M17 44 L8 53 L20 48 Z M47 44 L56 53 L44 48 Z',
+  pieuvre: 'M32 6 C44 6 50 15 50 25 C50 31 47 35 44 38 C46 44 50 50 56 52 C50 54 44 50 40 45 C40 51 42 56 46 60 C40 60 36 54 35 47 C34 53 33 58 32 62 C31 58 30 53 29 47 C28 54 24 60 18 60 C22 56 24 51 24 45 C20 50 14 54 8 52 C14 50 18 44 20 38 C17 35 14 31 14 25 C14 15 20 6 32 6 Z',
+  baleine: 'M4 34 C4 24 16 18 30 18 C44 18 54 24 56 32 L62 25 L60 34 L63 43 L56 38 C52 44 42 48 30 48 C14 48 4 42 4 34 Z',
+  requin: 'M2 36 C12 30 24 28 34 28 L39 13 L44 29 C52 30 58 33 62 36 C56 38 48 41 40 42 L42 49 L35 43 C26 44 16 42 8 40 L2 47 L4 38 Z'
 };
+const EMB_NAMES = { cormoran: 'Cormoran', fregate: 'Frégate', albatros: 'Albatros', narval: 'Narval', mouette: 'Mouette', dauphin: 'Dauphin', orque: 'Orque', phoque: 'Phoque', tortue: 'Tortue', pieuvre: 'Pieuvre', baleine: 'Baleine', requin: 'Requin' };
+/* nettoie un texte saisi par un joueur (pas de balises) */
+function cleanTxt(s, max) { return String(s == null ? '' : s).replace(/[<>&"`\\{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
+function cleanCol(c, d) { return /^#[0-9a-f]{6}$/i.test(c || '') ? c : d; }
+/* équipage personnalisé (créé ou rejoint) -> objet utilisable par les fanions */
+function crewFromRow(r) {
+  if (!r) return null;
+  return { id: 'perso', ref: r.id || r.ref || null, name: cleanTxt(r.name, 30) || 'Équipage', devise: cleanTxt(r.devise, 60), c1: cleanCol(r.c1, '#1f4fa8'), c2: cleanCol(r.c2, '#ffffff'),
+    emblem: EMB[r.emblem] ? r.emblem : 'cormoran', emb: EMB[EMB[r.emblem] ? r.emblem : 'cormoran'], groupe: cleanTxt(r.groupe, 60), ville: cleanTxt(r.ville, 40) };
+}
 const CREWS = [
   { id: 'fregate', name: 'Frégate', c1: '#1d3f8f', c2: '#9aa3ad', devise: 'Toujours d\'attaque', emb: EMB.fregate },
   { id: 'albatros', name: 'Albatros', c1: '#f07c1b', c2: '#ffffff', devise: 'Toujours plus alerte', emb: EMB.albatros },
   { id: 'narval', name: 'Narval', c1: '#2a6fd1', c2: '#ffffff', devise: 'Servir et protéger', emb: EMB.narval },
   { id: 'cormoran', name: 'Cormoran', c1: '#1f4fa8', c2: '#f2c200', devise: 'Oser pour gagner', emb: EMB.cormoran }
 ];
-function crew() { return CREWS.find(c => c.id === Save.d.crew) || CREWS[3]; }
+function profile() { return Save.d.profile || {}; }
+function crew() {
+  const p = profile();
+  if (p.crew) { if (!crew._c || crew._k !== JSON.stringify(p.crew)) { crew._k = JSON.stringify(p.crew); crew._c = crewFromRow(p.crew); } return crew._c; }
+  return CREWS.find(c => c.id === Save.d.crew) || CREWS[3];
+}
 
 /* fanion : triangle aux deux couleurs, oiseau blanc */
 const BIRD_PATH = 'M9 52 L20 46 C24 38 32 33 39 34 C41 29 40 22 41 17 C42 11 47 8 51 10 C54 11 55 13 55 14 L61 14.5 C62 15 62 16.5 60.5 17 L56 17.5 C53 18 51 21 50 25 C49 31 51 36 49 42 C46 50 37 54 27 53 Z';
@@ -3614,7 +3712,11 @@ function bindCrew() {
   }));
   renderCrewPick();
 }
-function crewLine() { const c = crew(); return `🚩 Équipage du <b>${c.name}</b> · « ${c.devise} »`; }
+function crewLine() {
+  const c = crew(), p = profile();
+  const grp = p.scout === 'oui' && p.groupe ? ` · ${esc(p.groupe)}${p.ville ? ' (' + esc(p.ville) + ')' : ''}` : '';
+  return `🚩 Équipage ${c.id === 'perso' ? '' : 'du '}<b>${esc(c.name)}</b>${grp}${c.devise ? ' · « ' + esc(c.devise) + ' »' : ''}`;
+}
 
 /* panneau de la troupe, au camp */
 function troopSignTex() {
@@ -3666,7 +3768,8 @@ const LB_MODES = [
   { id: 'arcade', icon: '⚡', label: 'Arcade', unit: 'pts' },
   { id: 'arcade_aide', icon: '💡', label: 'Arcade avec aide', unit: 'pts' },
   { id: 'etoiles', icon: '⭐', label: 'Étoiles', unit: '★' },
-  { id: 'crews', icon: '🚩', label: 'Équipages', unit: '★' }
+  { id: 'crews', icon: '🚩', label: 'Équipages', unit: '★' },
+  { id: 'groups', icon: '🏕', label: 'Groupes', unit: '★' }
 ];
 function lbKeyIsSecret(k) {
   if (/^sb_secret_/.test(k)) return true;
@@ -3703,8 +3806,11 @@ function lbPost(mode, score) {
   const best = L[mode] || 0; if (score > best) L[mode] = score; Save.write();
   if (!lbOn() || Save.d.lbOff || score <= 0) return Promise.resolve(false);
   const name = ((Save.d.totem || '').trim() || 'Moussaillon').slice(0, 24);
-  return lbFetchJSON('scores', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ pid: lbPid(), name, crew: crew().id, mode, score }) })
-    .then(() => true).catch(() => false);
+  const c = crew(), p = profile(), base = { pid: lbPid(), name, crew: c.id, mode, score };
+  const full = Object.assign({}, base, { crew_ref: c.id === 'perso' ? (c.ref || null) : null, groupe: p.scout === 'oui' ? (p.groupe || '') : '', ville: p.scout === 'oui' ? (p.ville || '') : '', scout: p.scout || '' });
+  // si la base n'a pas encore la mise à jour « équipages », on renvoie la version simple
+  return lbSend('scores', full).then(() => true)
+    .catch(e => e.status === 400 ? lbSend('scores', Object.assign(base, { crew: c.id === 'perso' ? 'cormoran' : c.id })).then(() => true).catch(() => false) : false);
 }
 function lbTotalStars() { return ZONES.reduce((a, z) => a + (Save.d.stars[z.def.id] || 0), 0); }
 /* appelé à la fin de chaque défi */
@@ -3728,15 +3834,20 @@ function closeLeader() {
   $('leader').classList.add('hidden');
   if ($('pauseMenu').classList.contains('hidden') && $('fleet').classList.contains('hidden')) G.pausedMenu = false;
 }
-function lbRow(i, r, me, unit) {
-  const c = CREWS.find(x => x.id === r.crew) || CREWS[3];
-  return `<tr class="${me ? 'me' : ''}"><td class="rk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td class="nm">${crewSVG(c, 28)} <span>${esc(String(r.name || '?'))}</span>${me ? ' <i>(toi)</i>' : ''}</td><td class="cw">${c.name}</td><td class="sc">${Number(r.score) || 0} ${unit}</td></tr>`;
+function lbCrewOf(r, map) { return (r.crew_ref && map[r.crew_ref]) || CREWS.find(x => x.id === r.crew) || { id: 'perso', name: 'Équipage', c1: '#888888', c2: '#ffffff', emb: EMB.cormoran, devise: '' }; }
+function lbRow(i, r, me, unit, map) {
+  const c = lbCrewOf(r, map), grp = r.groupe ? `<br><small>${esc(cleanTxt(r.groupe, 60))}${r.ville ? ' · ' + esc(cleanTxt(r.ville, 40)) : ''}</small>` : '';
+  return `<tr class="${me ? 'me' : ''}"><td class="rk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td class="nm">${crewSVG(c, 28)} <span>${esc(cleanTxt(r.name, 24) || '?')}</span>${me ? ' <i>(toi)</i>' : ''}</td><td class="cw">${esc(c.name)}${grp}</td><td class="sc">${Number(r.score) || 0} ${unit}</td></tr>`;
+}
+async function lbRows(src, limit) {
+  try { return await lbFetchJSON(`lb_best?mode=eq.${src}&order=score.desc&limit=${limit}&select=pid,name,crew,crew_ref,groupe,ville,score`); }
+  catch (e) { return await lbFetchJSON(`lb_best?mode=eq.${src}&order=score.desc&limit=${limit}&select=pid,name,crew,score`); }
 }
 async function renderLeader() {
   const mode = LB_MODES.find(x => x.id === LB_TAB) || LB_MODES[0];
   $('lbTabs').innerHTML = LB_MODES.map(x => `<button type="button" class="${x.id === mode.id ? 'on' : ''}" data-lb="${x.id}">${x.icon} ${x.label}</button>`).join('');
   const L = Save.d.lbLocal || {};
-  const mine = mode.id === 'crews' ? '' : `<div class="lbMine">Ton record sur cet appareil : <b>${L[mode.id === 'etoiles' ? 'etoiles' : mode.id] || (mode.id === 'etoiles' ? lbTotalStars() : 0)} ${mode.unit}</b></div>`;
+  const mine = mode.id === 'crews' || mode.id === 'groups' ? '' : `<div class="lbMine">Ton record sur cet appareil : <b>${L[mode.id === 'etoiles' ? 'etoiles' : mode.id] || (mode.id === 'etoiles' ? lbTotalStars() : 0)} ${mode.unit}</b></div>`;
   const body = $('lbBody');
   if (!lbOn()) {
     body.innerHTML = mine + `<div class="lbNote">🌐 Le classement en ligne n'est pas encore branché sur cette version du jeu. Tes records restent enregistrés sur cet appareil.</div>`;
@@ -3745,19 +3856,29 @@ async function renderLeader() {
   body.innerHTML = mine + '<div class="lbNote">Chargement du classement…</div>';
   const token = (renderLeader.tok = (renderLeader.tok || 0) + 1);
   try {
-    const src = mode.id === 'crews' ? 'etoiles' : mode.id;
-    const rows = await lbFetchJSON(`lb_best?mode=eq.${src}&order=score.desc&limit=${mode.id === 'crews' ? 1000 : 50}&select=pid,name,crew,score`);
+    const agg1 = mode.id === 'crews' || mode.id === 'groups', src = agg1 ? 'etoiles' : mode.id;
+    const rows = await lbRows(src, agg1 ? 1000 : 50);
+    const map = await crewsByIds([...new Set(rows.map(r => r.crew_ref).filter(Boolean))]);
     if (token !== renderLeader.tok) return;
-    const me = lbPid();
+    const me = lbPid(), medal = i => i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1;
     if (mode.id === 'crews') {
-      const agg = CREWS.map(c => ({ c, total: 0, n: 0 }));
-      for (const r of rows) { const a = agg.find(x => x.c.id === r.crew); if (a) { a.total += Number(r.score) || 0; a.n++; } }
-      agg.sort((a, b) => b.total - a.total);
-      body.innerHTML = `<table class="lbTable"><tbody>${agg.map((a, i) => `<tr class="${a.c === crew() ? 'me' : ''}"><td class="rk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td class="nm">${crewSVG(a.c, 34)} <span>${a.c.name}</span> <i>« ${a.c.devise} »</i></td><td class="cw">${a.n} joueur${a.n > 1 ? 's' : ''}</td><td class="sc">${a.total} ★</td></tr>`).join('')}</tbody></table><div class="lbNote">Total des étoiles gagnées par les membres de chaque équipage.</div>`;
+      const agg = {};
+      for (const r of rows) { const c = lbCrewOf(r, map), k = r.crew_ref || r.crew; const a = agg[k] = agg[k] || { c, grp: r.groupe || c.groupe || '', total: 0, n: 0, me: false }; a.total += Number(r.score) || 0; a.n++; if (r.pid === me) a.me = true; }
+      const list = Object.values(agg).sort((a, b) => b.total - a.total);
+      body.innerHTML = list.length ? `<table class="lbTable"><tbody>${list.map((a, i) => `<tr class="${a.me ? 'me' : ''}"><td class="rk">${medal(i)}</td><td class="nm">${crewSVG(a.c, 34)} <span>${esc(a.c.name)}</span>${a.c.devise ? ` <i>« ${esc(a.c.devise)} »</i>` : ''}</td><td class="cw">${a.grp ? esc(cleanTxt(a.grp, 60)) + '<br>' : ''}${a.n} joueur${a.n > 1 ? 's' : ''}</td><td class="sc">${a.total} ★</td></tr>`).join('')}</tbody></table><div class="lbNote">Total des étoiles gagnées par les membres de chaque équipage.</div>`
+        : '<div class="lbNote">Aucun équipage classé pour l\'instant.</div>';
+      return;
+    }
+    if (mode.id === 'groups') {
+      const agg = {};
+      for (const r of rows) { if (!r.groupe) continue; const k = (r.groupe + '|' + (r.ville || '')).toLowerCase(); const a = agg[k] = agg[k] || { g: r.groupe, v: r.ville || '', total: 0, n: 0, me: false }; a.total += Number(r.score) || 0; a.n++; if (r.pid === me) a.me = true; }
+      const list = Object.values(agg).sort((a, b) => b.total - a.total);
+      body.innerHTML = list.length ? `<table class="lbTable"><tbody>${list.map((a, i) => `<tr class="${a.me ? 'me' : ''}"><td class="rk">${medal(i)}</td><td class="nm">🏕 <span>${esc(cleanTxt(a.g, 60))}</span></td><td class="cw">${esc(cleanTxt(a.v, 40))}<br>${a.n} scout${a.n > 1 ? 's' : ''}</td><td class="sc">${a.total} ★</td></tr>`).join('')}</tbody></table><div class="lbNote">Total des étoiles des scouts de chaque groupe (renseigne ton groupe dans 🏕 Mon profil).</div>`
+        : '<div class="lbNote">Aucun groupe classé pour l\'instant : renseigne le tien dans 🏕 Mon profil !</div>';
       return;
     }
     if (!rows.length) { body.innerHTML = mine + '<div class="lbNote">Personne n\'a encore de score ici. À toi d\'ouvrir le bal !</div>'; return; }
-    body.innerHTML = mine + `<table class="lbTable"><tbody>${rows.map((r, i) => lbRow(i, r, r.pid === me, mode.unit)).join('')}</tbody></table>`;
+    body.innerHTML = mine + `<table class="lbTable"><tbody>${rows.map((r, i) => lbRow(i, r, r.pid === me, mode.unit, map)).join('')}</tbody></table>`;
   } catch (e) {
     if (token !== renderLeader.tok) return;
     body.innerHTML = mine + '<div class="lbNote">⚠️ Classement en ligne injoignable pour le moment (pas de réseau ?). Réessaie plus tard.</div>';
@@ -4031,6 +4152,174 @@ const M_PLOT = {
 };
 
 const PLOTX = 2200, PLOTZ = 1200, PLOTH = 0; // arche de la table à cartes
+
+/* =========================================================
+   FICHE « QUI ES-TU ? » + ÉQUIPAGES RÉELS + SOUTIEN KO-FI
+   ========================================================= */
+const MOUVEMENTS = ['Scouts et Guides de France', 'Scouts Unitaires de France', 'Guides et Scouts d\'Europe', 'Éclaireuses et Éclaireurs de France', 'Éclaireuses et Éclaireurs Unionistes de France', 'Scouts Musulmans de France', 'Éclaireuses Éclaireurs Israélites de France', 'Autre'];
+const BAD_WORDS = [/\bcon(ne|nard|nasse)?s?\b/, /merde/, /putain/, /\bputes?\b/, /salope/, /encul/, /\bniqu/, /\bbite/, /couille/, /chier/, /batard/, /\bfdp\b/, /\bpd\b/, /nazi/, /hitler/, /\bsexe?\b/, /porno/, /\bcul\b/];
+function isRude(s) { const t = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); return BAD_WORDS.some(r => r.test(t)); }
+
+/* ---------- appels Supabase ---------- */
+async function lbSend(path, body, rep) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(LB_CONFIG.url.replace(/\/$/, '') + '/rest/v1/' + path, { method: 'POST', signal: ctl.signal, body: JSON.stringify(body),
+      headers: Object.assign(lbHeaders(), { 'Content-Type': 'application/json', Prefer: rep ? 'return=representation' : 'return=minimal' }) });
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+    return rep ? r.json() : null;
+  } finally { clearTimeout(t); }
+}
+function pgSafe(q) { return cleanTxt(q, 40).replace(/[(),*%:.]/g, ' ').trim(); }
+async function crewsSearch(q) {
+  const s = encodeURIComponent('*' + pgSafe(q) + '*');
+  return lbFetchJSON(`crews?select=id,name,devise,c1,c2,emblem,groupe,ville,unite,mouvement&or=(groupe.ilike.${s},ville.ilike.${s},name.ilike.${s})&order=created_at.desc&limit=30`);
+}
+async function crewsByIds(ids) {
+  if (!ids.length || !lbOn()) return {};
+  try {
+    const rows = await lbFetchJSON(`crews?select=id,name,devise,c1,c2,emblem,groupe,ville&id=in.(${ids.map(encodeURIComponent).join(',')})`);
+    const m = {}; for (const r of rows) m[r.id] = crewFromRow(r); return m;
+  } catch (e) { return {}; }
+}
+
+/* ---------- état du formulaire ---------- */
+const PF = { tab: 'join', draft: null, emb: 'cormoran', c1: '#1f4fa8', c2: '#f2c200', results: [] };
+function openProfile() {
+  Snd.init();
+  const p = profile();
+  PF.draft = JSON.parse(JSON.stringify(p));
+  PF.tab = p.crew ? 'mine' : (p.scout === 'oui' ? 'join' : 'game');
+  $('pfMouv').innerHTML = '<option value="">— choisis —</option>' + MOUVEMENTS.map(m => `<option>${m}</option>`).join('');
+  const known = MOUVEMENTS.includes(p.mouvement || '') ? p.mouvement : (p.mouvement ? 'Autre' : '');
+  $('pfMouv').value = known || ''; $('pfMouvAutre').value = known === 'Autre' && p.mouvement !== 'Autre' ? (p.mouvement || '') : '';
+  $('pfGroupe').value = p.groupe || ''; $('pfVille').value = p.ville || ''; $('pfUnite').value = p.unite || '';
+  $('pfName').value = ''; $('pfDevise').value = ''; $('pfSearch').value = p.groupe || p.ville || '';
+  PF.results = [];
+  $('profile').classList.remove('hidden');
+  if (G.state === 'play') G.pausedMenu = true;
+  pfRender();
+  if (p.scout === 'oui' && $('pfSearch').value) pfSearch();
+}
+function closeProfile() {
+  $('profile').classList.add('hidden');
+  Save.d.profileAsked = true; Save.write();
+  if (G.state === 'play' && $('pauseMenu').classList.contains('hidden')) G.pausedMenu = false;
+}
+function pfRender() {
+  const d = PF.draft, scout = d.scout || '';
+  document.querySelectorAll('#pfScout button').forEach(b => b.classList.toggle('on', b.dataset.v === scout));
+  $('pfScoutBlock').classList.toggle('hidden', scout !== 'oui');
+  $('pfMouvAutre').classList.toggle('hidden', $('pfMouv').value !== 'Autre');
+  // onglets équipage
+  const tabs = scout === 'oui' ? [['join', '🔎 Rejoindre'], ['create', '✏️ Créer'], ['game', '🎲 Équipages du jeu']] : [['game', '🎲 Équipages du jeu']];
+  if (d.crew) tabs.unshift(['mine', '🚩 Mon équipage']);
+  if (!tabs.some(t => t[0] === PF.tab)) PF.tab = tabs[0][0];
+  $('pfTabs').innerHTML = tabs.map(t => `<button type="button" data-t="${t[0]}" class="${t[0] === PF.tab ? 'on' : ''}">${t[1]}</button>`).join('');
+  for (const k of ['mine', 'join', 'create', 'game']) $('pf_' + k).classList.toggle('hidden', k !== PF.tab);
+  if (PF.tab === 'mine' && d.crew) {
+    const c = crewFromRow(d.crew);
+    $('pf_mine').innerHTML = `<div class="pfCrew big">${crewSVG(c, 80)}<div><b>${esc(c.name)}</b>${c.devise ? `<i>« ${esc(c.devise)} »</i>` : ''}<span>${esc(c.groupe || '')}${c.ville ? ' · ' + esc(c.ville) : ''}</span></div></div>
+      <button type="button" class="btn sec small" id="pfLeave">Quitter cet équipage</button>`;
+    $('pfLeave').onclick = () => { PF.draft.crew = null; PF.tab = scout === 'oui' ? 'join' : 'game'; pfRender(); };
+  }
+  if (PF.tab === 'join') {
+    const online = lbOn();
+    $('pfJoinList').innerHTML = !online ? '<div class="lbNote">Recherche impossible : le classement en ligne n\'est pas branché sur cette version. Crée ton équipage à la place.</div>'
+      : PF.results === null ? '<div class="lbNote">Recherche…</div>'
+      : PF.results.length ? PF.results.map((r, i) => { const c = crewFromRow(r); return `<button type="button" class="pfCrew" data-i="${i}">${crewSVG(c, 46)}<div><b>${esc(c.name)}</b>${c.devise ? `<i>« ${esc(c.devise)} »</i>` : ''}<span>${esc(c.groupe)} · ${esc(c.ville)}</span></div></button>`; }).join('')
+      : '<div class="lbNote">Aucun équipage trouvé. Tape le nom de ton groupe ou ta ville, ou crée ton équipage.</div>';
+  }
+  if (PF.tab === 'create') {
+    $('pfEmbs').innerHTML = Object.keys(EMB).map(k => `<button type="button" data-e="${k}" class="${k === PF.emb ? 'on' : ''}" title="${EMB_NAMES[k]}"><svg viewBox="0 0 64 64" width="34" height="34"><path d="${EMB[k]}" fill="#0b2545"/></svg><small>${EMB_NAMES[k]}</small></button>`).join('');
+    $('pfC1').value = PF.c1; $('pfC2').value = PF.c2;
+    pfPreview();
+  }
+  if (PF.tab === 'game') {
+    $('pf_game').innerHTML = '<div class="crewPick light">' + CREWS.map(c => `<button type="button" class="crewBtn${!d.crew && Save.d.crew === c.id ? ' on' : ''}" data-gc="${c.id}">${crewSVG(c)}<b>${c.name}</b><i>« ${c.devise} »</i></button>`).join('') + '</div>';
+  }
+}
+function pfPreview() {
+  const c = { c1: PF.c1, c2: PF.c2, emb: EMB[PF.emb] };
+  $('pfPrev').innerHTML = crewSVG(c, 120) + `<div><b>${esc(cleanTxt($('pfName').value, 30) || 'Nom de l\'équipage')}</b><i>« ${esc(cleanTxt($('pfDevise').value, 60) || 'Votre devise')} »</i></div>`;
+}
+function pfMsg(t, cls) { $('pfMsg').innerHTML = t || ''; $('pfMsg').className = 'plotMsg ' + (cls || ''); }
+let pfSearchT = 0;
+async function pfSearch() {
+  if (!lbOn()) return pfRender();
+  const q = $('pfSearch').value; if (pgSafe(q).length < 2) { PF.results = []; return pfRender(); }
+  PF.results = null; pfRender();
+  const tok = ++pfSearchT;
+  try { const r = await crewsSearch(q); if (tok === pfSearchT) { PF.results = r; pfRender(); } }
+  catch (e) { if (tok === pfSearchT) { PF.results = []; pfRender(); pfMsg('⚠️ Recherche impossible pour le moment (réseau ?).', 'warn'); } }
+}
+function pfReadScout() {
+  const d = PF.draft;
+  const mv = $('pfMouv').value === 'Autre' ? cleanTxt($('pfMouvAutre').value, 60) || 'Autre' : $('pfMouv').value;
+  Object.assign(d, { mouvement: mv, groupe: cleanTxt($('pfGroupe').value, 60), ville: cleanTxt($('pfVille').value, 40), unite: cleanTxt($('pfUnite').value, 60) });
+}
+async function pfCreate() {
+  pfReadScout();
+  const d = PF.draft, name = cleanTxt($('pfName').value, 30), devise = cleanTxt($('pfDevise').value, 60);
+  if (name.length < 2) return pfMsg('Donne un nom à ton équipage.', 'warn');
+  if (d.groupe.length < 2 || d.ville.length < 2) return pfMsg('Indique d\'abord le nom et la ville de ton groupe (plus haut).', 'warn');
+  if ([name, devise, d.groupe, d.ville, d.unite].some(isRude)) return pfMsg('Oups, un mot n\'est pas très scout… Change-le !', 'warn');
+  const row = { creator: lbPid(), name, devise, c1: cleanCol(PF.c1, '#1f4fa8'), c2: cleanCol(PF.c2, '#ffffff'), emblem: PF.emb, mouvement: d.mouvement || '', groupe: d.groupe, ville: d.ville, unite: d.unite || '' };
+  if (!lbOn()) { d.crew = row; pfMsg('✅ Équipage créé sur cet appareil.', 'ok'); PF.tab = 'mine'; return pfRender(); }
+  $('pfCreate').disabled = true;
+  try {
+    const res = await lbSend('crews', row, true);
+    d.crew = Object.assign(row, { id: res && res[0] && res[0].id });
+    pfMsg('✅ Équipage créé ! Les autres membres pourront le rejoindre en cherchant ton groupe.', 'ok'); PF.tab = 'mine'; pfRender();
+  } catch (e) { pfMsg('⚠️ Impossible d\'enregistrer l\'équipage en ligne (réseau ?). Réessaie plus tard.', 'warn'); }
+  finally { $('pfCreate').disabled = false; }
+}
+function pfSave() {
+  const d = PF.draft;
+  if (!d.scout) return pfMsg('Réponds d\'abord : es-tu scout dans la vraie vie ?', 'warn');
+  if (d.scout === 'oui') { pfReadScout(); if ([d.groupe, d.ville, d.unite, d.mouvement].some(isRude)) return pfMsg('Oups, un mot n\'est pas très scout… Change-le !', 'warn'); }
+  else { d.mouvement = ''; d.groupe = ''; d.ville = ''; d.unite = ''; if (d.crew) d.crew = null; }
+  Save.d.profile = d; Save.d.profileAsked = true; Save.write();
+  crewFlagTex(); renderCrewPick(); renderProfileCard();
+  if (G.mission && G.mission.def.hub) renderObjs();
+  if (!$('pauseMenu').classList.contains('hidden')) $('pCarnet').innerHTML = carnetHTML();
+  Snd.ding(); closeProfile();
+  toast('🚩 Profil enregistré', 'good', crew().name, 2500);
+}
+function renderProfileCard() {
+  const c = crew(), p = profile();
+  const sub = p.scout === 'oui' ? [p.groupe, p.ville].filter(Boolean).map(esc).join(' · ') : p.scout ? 'Moussaillon de passage' : 'Dis-nous qui tu es !';
+  const html = `${crewSVG(c, 54)}<div><b>Équipage ${esc(c.name)}</b>${c.devise ? `<i>« ${esc(c.devise)} »</i>` : ''}<span>${sub}</span></div><button type="button" class="btn sec small pfOpen">🏕 Mon profil</button>`;
+  document.querySelectorAll('.profileCard').forEach(el => el.innerHTML = html);
+}
+function bindProfile() {
+  document.addEventListener('click', e => { if (e.target.closest('.pfOpen')) { Snd.click(); openProfile(); } });
+  $('pfScout').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; Snd.click(); PF.draft.scout = b.dataset.v; if (b.dataset.v === 'oui' && PF.tab === 'game' && !PF.draft.crew) PF.tab = 'join'; pfRender(); if (PF.tab === 'join') pfSearch(); });
+  $('pfMouv').onchange = () => pfRender();
+  $('pfTabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; Snd.click(); PF.tab = b.dataset.t; pfMsg(''); pfRender(); if (PF.tab === 'join') pfSearch(); });
+  $('pfSearch').addEventListener('input', () => { clearTimeout(pfSearch.t); pfSearch.t = setTimeout(pfSearch, 400); });
+  $('pfJoinList').addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'); if (!b) return; const r = PF.results[+b.dataset.i]; if (!r) return;
+    Snd.ding(); PF.draft.crew = r;
+    if (!$('pfGroupe').value) $('pfGroupe').value = r.groupe || ''; if (!$('pfVille').value) $('pfVille').value = r.ville || '';
+    if (!$('pfMouv').value && r.mouvement) { $('pfMouv').value = MOUVEMENTS.includes(r.mouvement) ? r.mouvement : 'Autre'; if (!MOUVEMENTS.includes(r.mouvement)) $('pfMouvAutre').value = r.mouvement; }
+    PF.tab = 'mine'; pfMsg('✅ Tu as rejoint l\'équipage ' + esc(cleanTxt(r.name, 30)) + ' ! N\'oublie pas d\'enregistrer.', 'ok'); pfRender();
+  });
+  $('pfEmbs').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b) return; PF.emb = b.dataset.e; pfRender(); });
+  $('pfC1').oninput = e => { PF.c1 = e.target.value; pfPreview(); };
+  $('pfC2').oninput = e => { PF.c2 = e.target.value; pfPreview(); };
+  $('pfName').oninput = pfPreview; $('pfDevise').oninput = pfPreview;
+  $('pfCreate').onclick = pfCreate;
+  $('pf_game').addEventListener('click', e => { const b = e.target.closest('[data-gc]'); if (!b) return; Snd.click(); Save.d.crew = b.dataset.gc; PF.draft.crew = null; pfRender(); });
+  $('pfSave').onclick = pfSave;
+  $('pfLater').onclick = () => { Snd.click(); closeProfile(); };
+  // soutien
+  document.addEventListener('click', e => { if (e.target.closest('.kofiOpen')) { Snd.click(); $('kofi').classList.remove('hidden'); } });
+  $('kofiClose').onclick = () => $('kofi').classList.add('hidden');
+  if (KOFI_URL) $('kofiLink').href = KOFI_URL; else document.querySelectorAll('.kofiOpen').forEach(b => b.classList.add('hidden'));
+  renderProfileCard();
+  if (!Save.d.profileAsked) setTimeout(() => { if (G.state === 'splash') openProfile(); }, 900);
+}
 /* =========================================================
    MISSIONS
    ========================================================= */
@@ -4846,7 +5135,7 @@ const M_HUB = {
     m.step = 0;
     if (first) setTimeout(announceBoats, 0);
     if (first) say([
-      `Bienvenue à bord, <b>${esc(totem())}</b>, de l'équipage du <b>${crew().name}</b> ! Votre devise : « ${crew().devise} ». Je suis Yann, ton chef de flottille. Ici, pas de salle de classe : on apprend en naviguant.`,
+      `Bienvenue à bord, <b>${esc(totem())}</b>, de l'équipage ${crew().id === 'perso' ? '' : 'du '}<b>${esc(crew().name)}</b>${profile().scout === 'oui' && profile().groupe ? ' (' + esc(profile().groupe) + ')' : ''} !${crew().devise ? ' Votre devise : « ' + esc(crew().devise) + ' ».' : ''} Je suis Yann, ton chef de flottille. Ici, pas de salle de classe : on apprend en naviguant.`,
       `La baie est semée d'<b>arches</b> : chacune ouvre un défi (entrée au port, cardinales, règles de barre…). Passe dessous pour le lancer.`,
       `En route, des <b>questions apparaîtront dans le ciel</b> : réponds en passant entre les bouées de la bonne couleur.`,
       `Chaque épreuve réussie te fait gagner un bateau : une <b>vedette</b>, puis les voiliers <b>Maxus 26</b> et <b>First 30</b> (bouton <b>🚤 Flotte</b>). Et écoute les <b>bulletins météo</b> : le temps change !`,
@@ -5066,7 +5355,7 @@ function zoneTitle(big, small) {
 }
 
 /* ---------- flux de jeu ---------- */
-function hideAllOverlays() { ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot'].forEach(id => $(id).classList.add('hidden')); }
+function hideAllOverlays() { ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi'].forEach(id => $(id).classList.add('hidden')); }
 function launchMission(def) {
   fadeTo(() => {
     hideAllOverlays(); radioClear(); skyClear();
@@ -5096,7 +5385,7 @@ function showResults(m) {
   const fl = m.faults.length ? `<h3 style="color:var(--bad);margin:14px 0 4px">À corriger (${m.faults.length})</h3>` + m.faults.map(f => `<div class="faultItem"><b>${esc(f.title)}</b><br>${f.exp}</div>`).join('') : '<div class="goodItem">✨ Aucune erreur : navigation exemplaire !</div>';
   const gl = m.goods.length ? `<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800;color:var(--good)">Réussites (${m.goods.length})</summary>${m.goods.map(g => `<div class="goodItem">✅ ${esc(g)}</div>`).join('')}</details>` : '';
   $('resBox').innerHTML = `
-    <h2>${m.success ? '🏁 Défi réussi !' : '⚠️ Défi échoué'}</h2>${m.success ? `<div class="resMotto">${crewSVG(crew(), 34)} ${crew().name} : « ${crew().devise} ! »</div>` : ''}
+    <h2>${m.success ? '🏁 Défi réussi !' : '⚠️ Défi échoué'}</h2>${m.success ? `<div class="resMotto">${crewSVG(crew(), 34)} ${esc(crew().name)}${crew().devise ? ' : « ' + esc(crew().devise) + ' ! »' : ''}</div>` : ''}
     <div class="sub">${def.icon} ${def.title}${m.endMsg ? ' — ' + m.endMsg : ''}</div>
     <div class="bigStars">${[1, 2, 3].map(i => i <= st ? '<b>★</b>' : '☆').join('')}</div>
     ${(() => { const nb = BOATS.find(b => boatUnlocked(b) && !(Save.d.boats || ['rib']).includes(b.id)); return nb ? `<div class="goodItem" style="text-align:center;font-size:17px">🎁 Nouvelle embarcation gagnée : <b>${nb.icon} ${nb.name}</b> ! Retrouve-la dans 🚤 Flotte.</div>` : ''; })()}
@@ -5191,7 +5480,7 @@ function bindUI() {
 function boot() {
   Save.load(); Snd.on = Save.d.sound !== false;
   try {
-    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); initSplashBoat();
+    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); initSplashBoat();
     Save.d.boats = Save.d.boats || ['rib']; setBoat(Save.d.boat || 'rib', true);
     if (!Snd.on) { $('soundBtn').textContent = '🔇 Muet'; $('btnSoundMenu').textContent = '🔇 Son coupé'; }
     setEnv('day');
