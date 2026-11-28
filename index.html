@@ -4,6 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Le jeu du Cormoran : oser pour gagner !</title>
+<meta name="description" content="Jeu 3D gratuit pour réviser le patron d'embarcation (permis côtier et hauturier) entre scouts marins : balisage, règles de barre, feux, courants, arcade et classement.">
+<meta name="theme-color" content="#0b2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Le jeu du Cormoran">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le jeu du Cormoran : oser pour gagner !">
+<meta property="og:description" content="Révise ton patron d'embarcation en 3D, entre scouts marins : balisage, règles de barre, feux, courants, arcade et classement. Gratuit, dans le navigateur.">
+<meta property="og:url" content="https://lolok92.github.io/cormo/">
+<meta property="og:image" content="https://lolok92.github.io/cormo/apercu.jpg">
+<meta property="og:image:secure_url" content="https://lolok92.github.io/cormo/apercu.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un scout marin sur son voilier devant l'île, titre Le jeu du Cormoran : oser pour gagner !">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le jeu du Cormoran : oser pour gagner !">
+<meta name="twitter:description" content="Révise ton patron d'embarcation en 3D, entre scouts marins.">
+<meta name="twitter:image" content="https://lolok92.github.io/cormo/apercu.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23f2b600'/%3E%3Cpath d='M9 52 L20 46 C24 38 32 33 39 34 C41 29 40 22 41 17 C42 11 47 8 51 10 C54 11 55 13 55 14 L61 14.5 C62 15 62 16.5 60.5 17 L56 17.5 C53 18 51 21 50 25 C49 31 51 36 49 42 C46 50 37 54 27 53 Z' fill='%2314213d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apercu.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -157,6 +177,9 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 .fTxt{flex:1;font-size:13.5px;line-height:1.4}.fTxt b{font-family:Fredoka;font-size:16px;color:var(--navy)}
 .fSpec{color:#6b5a35;font-weight:800;font-size:12.5px}
 .fTag{font-weight:800;font-size:13px;color:var(--green);white-space:nowrap}.fTag.lock{color:#8a7a5a}
+#menuBtn{width:100%;font-size:17px;padding:10px 8px;cursor:pointer;margin-bottom:2px;box-shadow:0 3px 0 #1d6436,0 0 0 3px #ffffffaa,0 6px 14px rgba(0,0,0,.35)}
+#menuBtn kbd{font-size:11px}
+.credit{font-size:11px;opacity:.6;margin-top:8px;text-align:center}
 #toolBtns kbd{font-size:10px;min-width:15px;padding:0 3px;margin-left:3px;vertical-align:1px}
 #instruments{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:10px 14px}
 #compass{width:150px;height:150px;display:block}
@@ -425,11 +448,12 @@ button.skyOpt{cursor:pointer}button.skyOpt:hover{background:#fff;border-color:#9
     <div class="mapInfo"><span id="mapScale">N ↑</span><span id="posInfo"></span></div>
   </div>
   <div id="toolBtns">
+    <button class="btn green" id="menuBtn" data-act="pause" title="Menu : fiches, carnet, profil, classement… (touche P ou Échap)">🏠 Menu<kbd>P</kbd></button>
     <div class="row"><button class="btn small" data-act="neutral" title="Couper les gaz (touche X)">⏹ Point mort<kbd>X</kbd></button><button class="btn small" data-act="action" title="Lancer le défi, alerter, récupérer… (touche E)">⚡ Action<kbd>E</kbd></button></div>
     <div class="row"><button class="btn sec small" data-act="map" title="Carte marine (touche M)">🗺 Carte<kbd>M</kbd></button><button class="btn sec small" data-act="cam" title="Changer de vue (touche C)">🎥 Caméra<kbd>C</kbd></button></div>
     <div class="row"><button class="btn sec small" data-act="warp" title="Accélérer le temps (touche T)"><span id="warpBtn">⏩ x1</span><kbd>T</kbd></button><button class="btn sec small" data-act="horn" title="Corne de brume (touche K)">📯 Corne<kbd>K</kbd></button></div>
     <div class="row"><button class="btn small" data-act="fleet" id="fleetBtn" title="Choisir ton embarcation (touche B)">🚤 Flotte<kbd>B</kbd></button><button class="btn sec small" data-act="sail" id="sailBtn" title="Hisser / affaler les voiles (touche V)"><span id="sailTxt">⛵ Voiles</span><kbd>V</kbd></button></div>
-    <div class="row"><button class="btn sec small" data-act="sound" title="Couper / remettre le son (touche S)"><span id="soundBtn">🔊 Son</span><kbd>S</kbd></button><button class="btn sec small" data-act="pause" title="Pause (touche P ou Échap)">⏸ Pause<kbd>P</kbd></button></div>
+    <div class="row"><button class="btn sec small" data-act="sound" title="Couper / remettre le son (touche S)"><span id="soundBtn">🔊 Son</span><kbd>S</kbd></button></div>
   </div>
   <div id="bottomCenter">
     <div id="prompt" class="hidden"></div>
@@ -483,11 +507,12 @@ button.skyOpt{cursor:pointer}button.skyOpt:hover{background:#fff;border-color:#9
     <div class="totemRow"><label for="totemIn">🏕 Ton totem</label><input id="totemIn" maxlength="24" placeholder="Loutre Agile"></div>
     <div class="keys">
       <span><kbd>↑</kbd> accélérer · <kbd>↓</kbd> ralentir puis reculer · <kbd>←</kbd> <kbd>→</kbd> barrer</span>
-      <span>🖱️ Tout le reste avec les boutons à droite de l'écran, ou leurs raccourcis : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd> pause · <kbd>1</kbd>–<kbd>4</kbd> réponses</span>
+      <span>🖱️ Tout le reste avec les boutons à droite de l'écran, ou leurs raccourcis : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd> menu · <kbd>1</kbd>–<kbd>4</kbd> réponses</span>
     </div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
     <label class="helpTog"><input type="checkbox" id="arcHelpIn"> 💡 Activer l'aide en arcade (consignes affichées)</label>
+    <p class="credit">Crédit : Laurent Kennel</p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -495,7 +520,7 @@ button.skyOpt{cursor:pointer}button.skyOpt:hover{background:#fff;border-color:#9
 <div id="results" class="overlay dim hidden"><div class="paper" id="resBox"></div></div>
 <!-- PAUSE -->
 <div id="pauseMenu" class="overlay dim hidden"><div class="paper">
-  <h2>⏸ Pause</h2><div class="sub" id="pSub">Le bateau t'attend.</div>
+  <h2>🏠 Menu</h2><div class="sub" id="pSub">Le jeu est en pause, le bateau t'attend.</div>
   <div class="btnRow" style="justify-content:flex-start">
     <button class="btn green" id="pResume">▶ Reprendre</button>
     <button class="btn sec" id="pAbort">🏳 Quitter ce défi</button>
@@ -510,11 +535,12 @@ button.skyOpt{cursor:pointer}button.skyOpt:hover{background:#fff;border-color:#9
   <div class="totemRow" style="margin-top:12px"><label for="pTotem">🏕 Ton totem</label><input id="pTotem" maxlength="24" placeholder="Loutre Agile"></div>
   <div class="lessonBox"><h4>Commandes</h4>
     <b>Barre</b> : <kbd>↑</kbd> accélérer · <kbd>↓</kbd> ralentir puis reculer · <kbd>←</kbd> <kbd>→</kbd> barrer.<br>
-    <b>Boutons à droite de l'écran ou raccourcis</b> : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> accélérer le temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd>/<kbd>Échap</kbd> pause.<br>
+    <b>Boutons à droite de l'écran ou raccourcis</b> : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> accélérer le temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd>/<kbd>Échap</kbd> menu.<br>
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
   <div class="btnRow"><button class="btn sec small" id="btnReset">♻ Effacer ma progression</button></div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel</div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -530,9 +556,10 @@ button.skyOpt{cursor:pointer}button.skyOpt:hover{background:#fff;border-color:#9
   <div id="pfScoutBlock" class="hidden">
     <div class="pfGrid">
       <label>Mouvement<select id="pfMouv"></select><input id="pfMouvAutre" class="hidden" maxlength="60" placeholder="Nom du mouvement"></label>
-      <label>Nom du groupe<input id="pfGroupe" maxlength="60" placeholder="ex. Groupe Saint Jean Baptiste"></label>
-      <label>Ville du groupe<input id="pfVille" maxlength="40" placeholder="ex. Nantes"></label>
-      <label>Unité <small>(facultatif)</small><input id="pfUnite" maxlength="60" placeholder="ex. Troupe Saint Yves"></label>
+      <label>Nom du groupe<input id="pfGroupe" list="dlGroupe" autocomplete="off" maxlength="60" placeholder="Choisis dans la liste ou tape-le"></label>
+      <label>Ville du groupe<input id="pfVille" list="dlVille" autocomplete="off" maxlength="40" placeholder="ex. Nantes"></label>
+      <label>Unité <small>(facultatif)</small><input id="pfUnite" list="dlUnite" autocomplete="off" maxlength="60" placeholder="Choisis dans la liste ou tape-la"></label>
+      <datalist id="dlGroupe"></datalist><datalist id="dlVille"></datalist><datalist id="dlUnite"></datalist>
     </div>
   </div>
   <div class="pfQ">Ton équipage</div>
@@ -3578,7 +3605,7 @@ function arcPool(m) {
 }
 const M_ARCADE = {
   id: 'arcade', icon: '⚡', title: 'Arcade', tag: 'Réflexes',
-  desc: 'Pas de questions ni de consignes : des situations en rafale, de jour, de nuit et dans la brume. 3 vies ! (aide activable dans ⏸ Pause)',
+  desc: 'Pas de questions ni de consignes : des situations en rafale, de jour, de nuit et dans la brume. 3 vies ! (aide activable dans 🏠 Menu)',
   env: 'day', noWarp: true, noClamp: true,
   setup(m) {
     arcSwapBoat();
@@ -3590,7 +3617,7 @@ const M_ARCADE = {
   start(m) {
     m.step = 0; arcHUD(m);
     say([arcHard()
-      ? `⚡ <b>Arcade</b> : aucune consigne ne s'affiche. À toi de reconnaître les marques, les feux et les situations. Seule une flèche ⚓ t'indique le port. 3 vies ❤️, bon vent ! (Tu peux activer l'aide dans ⏸ Pause.)`
+      ? `⚡ <b>Arcade</b> : aucune consigne ne s'affiche. À toi de reconnaître les marques, les feux et les situations. Seule une flèche ⚓ t'indique le port. 3 vies ❤️, bon vent ! (Tu peux activer l'aide dans 🏠 Menu.)`
       : `⚡ <b>Mode arcade</b> ! Ça va vite : cardinales, ports, zones de baignade, plongeurs, croisements de jour, de nuit et dans la brume. Pas de questions : <b>manœuvre</b> ! Chaque erreur coûte une vie ❤️. ← → pour barrer, ↓ pour ralentir.`]);
   },
   update(m, dt) {
@@ -4183,6 +4210,45 @@ async function crewsByIds(ids) {
   } catch (e) { return {}; }
 }
 
+/* ---------- suggestions : groupes, villes et unités déjà connus ---------- */
+const PFS = { groups: [], loading: false };
+async function pfLoadSuggest() {
+  if (!lbOn() || PFS.loading) return; PFS.loading = true;
+  try {
+    const rows = await lbFetchJSON('crews?select=groupe,ville,unite,mouvement&order=created_at.desc&limit=1000');
+    let more = []; try { more = await lbFetchJSON('lb_best?select=groupe,ville&groupe=neq.&limit=1000'); } catch (e) { }
+    const map = {};
+    for (const r of rows.concat(more)) {
+      const g = cleanTxt(r.groupe, 60); if (g.length < 2) continue;
+      const e = map[g.toLowerCase()] = map[g.toLowerCase()] || { groupe: g, villes: {}, unites: {}, mouvement: '' };
+      const v = cleanTxt(r.ville, 40), u = cleanTxt(r.unite, 60), mv = cleanTxt(r.mouvement, 60);
+      if (v) e.villes[v] = 1; if (u) e.unites[u] = 1; if (mv && !e.mouvement) e.mouvement = mv;
+    }
+    PFS.groups = Object.values(map).sort((a, b) => a.groupe.localeCompare(b.groupe, 'fr'));
+    pfFillLists();
+  } catch (e) { } finally { PFS.loading = false; }
+}
+function pfOpt(v, label) { const o = document.createElement('option'); o.value = v; if (label) o.label = label; return o; }
+function pfGroupMatch() { const g = cleanTxt($('pfGroupe').value, 60).toLowerCase(); return PFS.groups.find(e => e.groupe.toLowerCase() === g); }
+function pfFillLists() {
+  $('dlGroupe').replaceChildren(...PFS.groups.map(e => pfOpt(e.groupe, Object.keys(e.villes).join(', '))));
+  const villes = new Set(); PFS.groups.forEach(e => Object.keys(e.villes).forEach(v => villes.add(v)));
+  $('dlVille').replaceChildren(...[...villes].sort((a, b) => a.localeCompare(b, 'fr')).map(v => pfOpt(v)));
+  const cur = pfGroupMatch();
+  const unites = cur ? Object.keys(cur.unites) : [...new Set(PFS.groups.flatMap(e => Object.keys(e.unites)))];
+  $('dlUnite').replaceChildren(...unites.sort((a, b) => a.localeCompare(b, 'fr')).map(u => pfOpt(u, cur ? null : '')));
+}
+function pfOnGroup() {
+  const e = pfGroupMatch();
+  if (e) {
+    const vs = Object.keys(e.villes);
+    if (!$('pfVille').value && vs.length === 1) $('pfVille').value = vs[0];
+    if (!$('pfMouv').value && e.mouvement) { const known = MOUVEMENTS.includes(e.mouvement); $('pfMouv').value = known ? e.mouvement : 'Autre'; if (!known) $('pfMouvAutre').value = e.mouvement; $('pfMouvAutre').classList.toggle('hidden', known); }
+    if (!$('pfUnite').value && Object.keys(e.unites).length === 1) $('pfUnite').value = Object.keys(e.unites)[0];
+  }
+  pfFillLists();
+}
+
 /* ---------- état du formulaire ---------- */
 const PF = { tab: 'join', draft: null, emb: 'cormoran', c1: '#1f4fa8', c2: '#f2c200', results: [] };
 function openProfile() {
@@ -4197,6 +4263,7 @@ function openProfile() {
   $('pfName').value = ''; $('pfDevise').value = ''; $('pfSearch').value = p.groupe || p.ville || '';
   PF.results = [];
   $('profile').classList.remove('hidden');
+  pfLoadSuggest();
   if (G.state === 'play') G.pausedMenu = true;
   pfRender();
   if (p.scout === 'oui' && $('pfSearch').value) pfSearch();
@@ -4296,6 +4363,8 @@ function bindProfile() {
   document.addEventListener('click', e => { if (e.target.closest('.pfOpen')) { Snd.click(); openProfile(); } });
   $('pfScout').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; Snd.click(); PF.draft.scout = b.dataset.v; if (b.dataset.v === 'oui' && PF.tab === 'game' && !PF.draft.crew) PF.tab = 'join'; pfRender(); if (PF.tab === 'join') pfSearch(); });
   $('pfMouv').onchange = () => pfRender();
+  $('pfGroupe').addEventListener('change', pfOnGroup);
+  $('pfGroupe').addEventListener('input', () => { clearTimeout(pfOnGroup.t); pfOnGroup.t = setTimeout(pfFillLists, 250); });
   $('pfTabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; Snd.click(); PF.tab = b.dataset.t; pfMsg(''); pfRender(); if (PF.tab === 'join') pfSearch(); });
   $('pfSearch').addEventListener('input', () => { clearTimeout(pfSearch.t); pfSearch.t = setTimeout(pfSearch, 400); });
   $('pfJoinList').addEventListener('click', e => {
@@ -5139,7 +5208,7 @@ const M_HUB = {
       `La baie est semée d'<b>arches</b> : chacune ouvre un défi (entrée au port, cardinales, règles de barre…). Passe dessous pour le lancer.`,
       `En route, des <b>questions apparaîtront dans le ciel</b> : réponds en passant entre les bouées de la bonne couleur.`,
       `Chaque épreuve réussie te fait gagner un bateau : une <b>vedette</b>, puis les voiliers <b>Maxus 26</b> et <b>First 30</b> (bouton <b>🚤 Flotte</b>). Et écoute les <b>bulletins météo</b> : le temps change !`,
-      `Commence par l'<b>École de pilotage</b>, l'arche droit devant toi. Tu peux aussi faire les défis <b>dans l'ordre que tu veux</b> : clique sur l'un d'eux dans le <b>carnet de bord</b> (en haut à gauche) pour y aller directement. La flèche magenta du compas t'indique le défi conseillé. Le bouton <b>⏸ Pause</b> donne accès aux fiches de révision.`
+      `Commence par l'<b>École de pilotage</b>, l'arche droit devant toi. Tu peux aussi faire les défis <b>dans l'ordre que tu veux</b> : clique sur l'un d'eux dans le <b>carnet de bord</b> (en haut à gauche) pour y aller directement. La flèche magenta du compas t'indique le défi conseillé. Le bouton <b>🏠 Menu</b> donne accès aux fiches de révision.`
     ]);
     else {
       checkBadge();
