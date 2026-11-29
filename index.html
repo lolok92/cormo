@@ -117,6 +117,16 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 .plotAns input{width:80px;font:inherit;padding:5px 8px;border-radius:8px;border:2px solid var(--rope);background:#fff}
 #leader{z-index:44}
 #profile,#kofi{z-index:44}
+#leagues{z-index:46}#leagueInvite{z-index:47}
+#leagues .paper,#leagueInvite .paper{width:min(600px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
+.lbLeague{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.lbLeague button{font:inherit;font-weight:800;font-size:12.5px;border:2px solid var(--sand2);background:#fffaf0;color:#6b5a35;border-radius:20px;padding:4px 11px;cursor:pointer}
+.lbLeague button.on{background:#f2a900;color:#fff;border-color:#f2a900}.lbLeague button.add{border-style:dashed}
+.lgRow{background:#fff;border:2px solid var(--sand2);border-radius:12px;padding:8px 10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.lgName{flex:1;min-width:160px;display:flex;flex-direction:column}.lgName b{font-family:Fredoka;font-size:16px;color:var(--navy)}.lgName span{font-size:12px;color:#6b5a35}
+.lgBtns{display:flex;gap:6px;flex-wrap:wrap}
+.lgLink{width:100%;font:inherit;font-size:12px;padding:5px 8px;border-radius:8px;border:1px dashed var(--rope);background:#fffaf0;color:var(--ink)}
+.lgForm{display:flex;gap:8px}.lgForm input{flex:1;font:inherit;font-weight:700;padding:7px 10px;border-radius:9px;border:2px solid var(--sand2);background:#fff;color:var(--ink);min-width:0}
 #profile .paper,#kofi .paper{width:min(680px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
 #kofi p{line-height:1.5}#kofiLink{text-decoration:none;display:inline-block}
 .pfQ{font-family:Fredoka;font-weight:600;font-size:16px;color:var(--navy);margin:12px 0 6px}.pfQ.small{font-size:14px;margin-top:8px}
@@ -586,8 +596,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
       <span>🖱️ Tout le reste avec les boutons à droite de l'écran, ou leurs raccourcis : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd> menu · <kbd>1</kbd>–<kbd>4</kbd> réponses</span>
     </div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
-    <div class="smallRow"><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <label class="helpTog"><input type="checkbox" id="arcHelpIn"> 💡 Activer l'aide en arcade (consignes affichées)</label>
+    <div class="smallRow"><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
     <p class="credit">Crédit : Laurent Kennel</p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
@@ -602,8 +611,8 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <button class="btn sec" id="pAbort">🏳 Quitter ce défi</button>
     <button class="btn sec" id="pLessons">📘 Fiches de révision</button>
     <button class="btn sec" id="btnSoundMenu">🔊 Son activé</button>
-    <button class="btn sec" id="pArcHelp">💡 Aide arcade : désactivée</button>
     <button class="btn sec" id="pLeader">🏆 Classement</button>
+    <button class="btn sec leaguesOpen">🏅 Ligues</button>
     <button class="btn sec kofiOpen">☕ Soutenir le jeu</button>
   </div>
   <div class="lessonBox" id="pCarnet"></div>
@@ -678,9 +687,30 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   <div class="plotAns hidden" id="plotAns"></div>
   <div class="btnRow"><button class="btn sec small" id="plotHelp">💡 Aide</button><button class="btn sec small" id="plotQuit">Quitter</button><button class="btn green hidden" id="plotNext">Exercice suivant ➜</button></div>
 </div></div>
+<!-- LIGUES -->
+<div id="leagues" class="overlay dim hidden"><div class="paper">
+  <h2>🏅 Mes ligues</h2>
+  <div class="sub">Une ligue, c'est un classement rien qu'entre amis, en plus du classement général.</div>
+  <div id="lgOffline" class="lbNote hidden">🌐 Les ligues ne fonctionnent que sur le site du jeu (classement en ligne).</div>
+  <div id="lgList"></div>
+  <div id="lgForms">
+    <div class="pfQ small">➕ Créer une ligue</div>
+    <div class="lgForm"><input id="lgNewName" maxlength="40" placeholder="ex. Les moussaillons du jeudi"><button type="button" class="btn green small" id="lgCreate">Créer</button></div>
+    <div class="pfQ small">🔑 Rejoindre avec un lien ou un code</div>
+    <div class="lgForm"><input id="lgCode" maxlength="120" placeholder="Colle le lien ou le code reçu"><button type="button" class="btn sec small" id="lgJoin">Rejoindre</button></div>
+  </div>
+  <div class="plotMsg" id="lgMsg"></div>
+  <div class="btnRow"><button class="btn sec" id="lgClose">Fermer ✕</button></div>
+</div></div>
+<div id="leagueInvite" class="overlay dim hidden"><div class="paper">
+  <h2>🏅 Invitation</h2>
+  <p>On t'invite à rejoindre la ligue <b id="lgInvName"></b> pour comparer vos scores !</p>
+  <div class="btnRow"><button class="btn sec" id="lgInvNo">Non merci</button><button class="btn green" id="lgInvYes">Rejoindre la ligue</button></div>
+</div></div>
 <!-- LEADERBOARD -->
 <div id="leader" class="overlay dim hidden"><div class="paper">
   <h2>🏆 Classement</h2>
+  <div class="lbLeague" id="lbLeague"></div>
   <div class="lbTabs" id="lbTabs"></div>
   <div id="lbBody"></div>
   <div class="btnRow" style="justify-content:space-between;align-items:center"><label class="lbPub"><input type="checkbox" id="lbPublish" checked> Publier mes scores (sous mon totem)</label><button class="btn sec" id="lbClose">Fermer ✕</button></div>
@@ -2913,7 +2943,7 @@ function newMission(def, extra = {}) {
   clearDynamic();
   G.mission = Object.assign({ def, objs: [], faults: [], goods: [], score: 0, cool: {}, t0: 0, flags: {}, step: -1, done: false, quiz: { n: 0, ok: 0 } }, extra);
   G.t = 0; setEnv(def.env || 'day');
-  if (!def.hub && def.sailOK && !def.lockSail && !P.sail && P.boat && P.boat.kind === 'sail') setTimeout(() => toast('⛵ Cette épreuve peut se faire à la voile', 'info', 'Bouton ⛵ Voiles (touche V)', 4000), 1200);
+  if (!def.hub && def.sailOK && !def.lockSail && !P.sail && P.boat && P.boat.kind === 'sail') setTimeout(() => toast('⛵ Fais cette épreuve à la voile : +1 étoile bonus !', 'info', 'Bouton ⛵ Voiles (touche V)', 4500), 1200);
   if (!def.hub && P.sail && !def.sailOK) { P.sail = false; P.thr = 0; updateSailBtn(); setTimeout(() => toast('⚙️ Voiles affalées : cette épreuve se fait au moteur', 'info', def.motorWhy, 4500), 1200); }
   for (const z of ZONES) if (z.arch) z.arch.visible = !!def.hub;
   $('mTitle').textContent = def.icon + ' ' + def.title;
@@ -2928,6 +2958,9 @@ function finishMission(success, msg) {
   Snd.engine(0, 0, false);
   let stars = 0;
   if (success) stars = m.def.stars ? m.def.stars(m) : (m.faults.length === 0 ? 3 : m.faults.length <= 2 ? 2 : 1);
+  // bonus voile : épreuve faite surtout à la voile = +1 étoile
+  m.sailBonus = !!(success && m.def.sailOK && !m.def.hub && (m.tAll || 0) > 15 && (m.tSail || 0) >= 0.6 * m.tAll);
+  if (m.sailBonus) stars = Math.min(3, stars + 1);
   m.stars = stars;
   if (!m.def.free) {
     const id = m.def.id;
@@ -2945,6 +2978,7 @@ const clock = new THREE.Clock();
 function step(dt) {
   const m = G.mission;
   G.t += dt;
+  if (m.def.sailOK && !m.def.hub && !m.done) { m.tAll = (m.tAll || 0) + dt; if (P.sail) m.tSail = (m.tSail || 0) + dt; }
   updatePlayer(dt);
   for (const a of [...G.ais]) updateAI(a, dt);
   checkZones(dt); checkGates();
@@ -3113,7 +3147,7 @@ function sailTip(auto) {
   if (!Save.d.sailTip) {
     Save.d.sailTip = true; Save.write();
     say([`⛵ Voiles hissées ! Ici on navigue au vent (${w}). <b>↑ ↓</b> règlent la toile, <b>← →</b> la barre. La <b>flèche blanche</b> du compas montre d'où vient le vent, et le bandeau au-dessus des instruments ton allure.`,
-      `À moins de 40° du vent, les voiles faseyent et le bateau s'arrête : abats, ou tire des bords pour remonter au vent. Dans la brise, réduis la toile avec ↓. Le bouton <b>⚙️ Moteur</b> (touche V) affale les voiles.`]);
+      `À moins de 40° du vent, les voiles faseyent et le bateau s'arrête : abats, ou tire des bords pour remonter au vent. Dans la brise, réduis la toile avec ↓. Le bouton <b>⚙️ Moteur</b> (touche V) affale les voiles.`, `⭐ Bonus : une épreuve faite <b>à la voile</b> rapporte <b>une étoile de plus</b> !`]);
   } else if (auto) toast('⛵ Voiles hissées', 'info', `${w.replace(/<\/?b>/g, '')} · ↑ pour border la toile · ⚙️ Moteur pour affaler`, 3500);
 }
 function updateSailBtn() {
@@ -3342,14 +3376,7 @@ const ARC_ENC = {
     e: 'Le navire qui vient de TRIBORD est prioritaire sur toi (règle 15) ; celui de bâbord doit s\'écarter de toi. Ralentis franchement ou viens sur tribord pour passer derrière celui de tribord, sans couper sa route.' }
 };
 function arcEnc(id) { return ARC_ENC[id] || ENCOUNTERS.find(e => e.id === id); }
-function arcHard() { return !!(G.mission && G.mission.def.id === 'arcade' && !Save.d.arcHelp); }
-function setArcHelp(on) {
-  Save.d.arcHelp = !!on; Save.write();
-  const lbl = on ? '💡 Aide arcade : activée' : '💡 Aide arcade : désactivée';
-  if ($('pArcHelp')) $('pArcHelp').textContent = lbl;
-  if ($('arcHelpIn')) $('arcHelpIn').checked = !!on;
-  if (G.mission && G.mission.def.id === 'arcade') { G.mission.hudKey = null; arcHUD(G.mission); }
-}
+function arcHard() { return true; }   // l'arcade se joue toujours sans consignes
 
 /* ---------- bateau & interface ---------- */
 function arcSwapBoat() {
@@ -3372,7 +3399,7 @@ function arcBanner(big, small, col, info) {
 }
 function arcHUD(m) {
   const hearts = '❤️'.repeat(Math.max(0, m.lives)) + '🖤'.repeat(Math.max(0, 3 - m.lives));
-  const txt = [hearts + ' &nbsp;Vies' + (arcHard() ? ' · sans aide' : ' · 💡 aide'), `Combo <b>x${m.combo}</b> · ${m.ok} réussie${m.ok > 1 ? 's' : ''}`, `⚡ Niveau ${m.lvl + 1} · ${Math.round(P.boat.maxKn)} nds max`];
+  const txt = [hearts + ' &nbsp;Vies' + '', `Combo <b>x${m.combo}</b> · ${m.ok} réussie${m.ok > 1 ? 's' : ''}`, `⚡ Niveau ${m.lvl + 1} · ${Math.round(P.boat.maxKn)} nds max`];
   const key = txt.join('|'); if (key === m.hudKey) return; m.hudKey = key;
   m.objs = txt.map(t => ({ t, st: 'arc' })); renderObjs();
 }
@@ -3698,7 +3725,7 @@ function arcPool(m) {
 }
 const M_ARCADE = {
   id: 'arcade', icon: '⚡', title: 'Arcade', tag: 'Réflexes',
-  desc: 'Pas de questions ni de consignes : des situations en rafale, de jour, de nuit et dans la brume. 3 vies ! (aide activable dans 🏠 Menu)',
+  desc: 'Pas de questions ni de consignes : des situations en rafale, de jour, de nuit et dans la brume. 3 vies !',
   env: 'day', noWarp: true, noClamp: true,
   setup(m) {
     arcSwapBoat();
@@ -3710,7 +3737,7 @@ const M_ARCADE = {
   start(m) {
     m.step = 0; arcHUD(m);
     say([arcHard()
-      ? `⚡ <b>Arcade</b> : aucune consigne ne s'affiche. À toi de reconnaître les marques, les feux et les situations. Seule une flèche ⚓ t'indique le port. 3 vies ❤️, bon vent ! (Tu peux activer l'aide dans 🏠 Menu.)`
+      ? `⚡ <b>Arcade</b> : aucune consigne ne s'affiche. À toi de reconnaître les marques, les feux et les situations. Seule une flèche ⚓ t'indique le port. 3 vies ❤️, bon vent !`
       : `⚡ <b>Mode arcade</b> ! Ça va vite : cardinales, ports, zones de baignade, plongeurs, croisements de jour, de nuit et dans la brume. Pas de questions : <b>manœuvre</b> ! Chaque erreur coûte une vie ❤️. ← → pour barrer, ↓ pour ralentir.`]);
   },
   update(m, dt) {
@@ -3886,7 +3913,6 @@ function updateSplash(dt) {
    ========================================================= */
 const LB_MODES = [
   { id: 'arcade', icon: '⚡', label: 'Arcade', unit: 'pts' },
-  { id: 'arcade_aide', icon: '💡', label: 'Arcade avec aide', unit: 'pts' },
   { id: 'etoiles', icon: '⭐', label: 'Étoiles', unit: '★' },
   { id: 'crews', icon: '🚩', label: 'Équipages', unit: '★' },
   { id: 'groups', icon: '🏕', label: 'Groupes', unit: '★' }
@@ -3935,7 +3961,7 @@ function lbPost(mode, score) {
 function lbTotalStars() { return ZONES.reduce((a, z) => a + (Save.d.stars[z.def.id] || 0), 0); }
 /* appelé à la fin de chaque défi */
 function lbAfterMission(m) {
-  if (m.def.id === 'arcade') lbPost(Save.d.arcHelp ? 'arcade_aide' : 'arcade', m.score);
+  if (m.def.id === 'arcade') lbPost('arcade', m.score);
   const st = lbTotalStars();
   if (st > (Save.d.lbStars || 0)) { Save.d.lbStars = st; Save.write(); lbPost('etoiles', st); }
 }
@@ -3959,12 +3985,21 @@ function lbRow(i, r, me, unit, map) {
   const c = lbCrewOf(r, map), grp = r.groupe ? `<br><small>${esc(cleanTxt(r.groupe, 60))}${r.ville ? ' · ' + esc(cleanTxt(r.ville, 40)) : ''}</small>` : '';
   return `<tr class="${me ? 'me' : ''}"><td class="rk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td class="nm">${crewSVG(c, 28)} <span>${esc(cleanTxt(r.name, 24) || '?')}</span>${me ? ' <i>(toi)</i>' : ''}</td><td class="cw">${esc(c.name)}${grp}</td><td class="sc">${Number(r.score) || 0} ${unit}</td></tr>`;
 }
-async function lbRows(src, limit) {
-  try { return await lbFetchJSON(`lb_best?mode=eq.${src}&order=score.desc&limit=${limit}&select=pid,name,crew,crew_ref,groupe,ville,score`); }
-  catch (e) { return await lbFetchJSON(`lb_best?mode=eq.${src}&order=score.desc&limit=${limit}&select=pid,name,crew,score`); }
+let LB_LEAGUE = null;
+async function lbRows(src, limit, pids) {
+  const f = pids ? `&pid=in.(${pids.map(encodeURIComponent).join(',')})` : '';
+  try { return await lbFetchJSON(`lb_best?mode=eq.${src}${f}&order=score.desc&limit=${limit}&select=pid,name,crew,crew_ref,groupe,ville,score`); }
+  catch (e) { return await lbFetchJSON(`lb_best?mode=eq.${src}${f}&order=score.desc&limit=${limit}&select=pid,name,crew,score`); }
+}
+function renderLeagueBar() {
+  const lg = myLeagues(); if (LB_LEAGUE && !lg.some(x => x.id === LB_LEAGUE)) LB_LEAGUE = null;
+  $('lbLeague').innerHTML = !lbOn() ? '' : `<button type="button" class="${!LB_LEAGUE ? 'on' : ''}" data-lg="">🌍 Tout le monde</button>` +
+    lg.map(L => `<button type="button" class="${LB_LEAGUE === L.id ? 'on' : ''}" data-lg="${esc(L.id)}">🏅 ${esc(L.name)}</button>`).join('') +
+    '<button type="button" class="leaguesOpen add">➕ Ligues</button>';
 }
 async function renderLeader() {
   const mode = LB_MODES.find(x => x.id === LB_TAB) || LB_MODES[0];
+  renderLeagueBar();
   $('lbTabs').innerHTML = LB_MODES.map(x => `<button type="button" class="${x.id === mode.id ? 'on' : ''}" data-lb="${x.id}">${x.icon} ${x.label}</button>`).join('');
   const L = Save.d.lbLocal || {};
   const mine = mode.id === 'crews' || mode.id === 'groups' ? '' : `<div class="lbMine">Ton record sur cet appareil : <b>${L[mode.id === 'etoiles' ? 'etoiles' : mode.id] || (mode.id === 'etoiles' ? lbTotalStars() : 0)} ${mode.unit}</b></div>`;
@@ -3977,7 +4012,13 @@ async function renderLeader() {
   const token = (renderLeader.tok = (renderLeader.tok || 0) + 1);
   try {
     const agg1 = mode.id === 'crews' || mode.id === 'groups', src = agg1 ? 'etoiles' : mode.id;
-    const rows = await lbRows(src, agg1 ? 1000 : 50);
+    let pids = null;
+    if (LB_LEAGUE) {
+      pids = await leagueMembers(LB_LEAGUE);
+      if (token !== renderLeader.tok) return;
+      if (!pids.length) { body.innerHTML = mine + '<div class="lbNote">Personne dans cette ligue pour l\'instant : invite tes amis avec 🔗 dans ➕ Ligues !</div>'; return; }
+    }
+    const rows = await lbRows(src, agg1 ? 1000 : 50, pids);
     const map = await crewsByIds([...new Set(rows.map(r => r.crew_ref).filter(Boolean))]);
     if (token !== renderLeader.tok) return;
     const me = lbPid(), medal = i => i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1;
@@ -4006,6 +4047,7 @@ async function renderLeader() {
 }
 function bindLeader() {
   $('lbClose').onclick = closeLeader;
+  $('lbLeague').addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if (!b) return; Snd.click(); LB_LEAGUE = b.dataset.lg || null; renderLeader(); });
   $('lbTabs').addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (!b) return; Snd.click(); LB_TAB = b.dataset.lb; renderLeader(); });
   $('lbPublish').onchange = e => { Save.d.lbOff = !e.target.checked; Save.write(); };
   for (const id of ['btnLeader', 'pLeader']) if ($(id)) $(id).onclick = () => { Snd.click(); openLeader(); };
@@ -4481,6 +4523,118 @@ function bindProfile() {
   if (KOFI_URL) $('kofiLink').href = KOFI_URL; else document.querySelectorAll('.kofiOpen').forEach(b => b.classList.add('hidden'));
   renderProfileCard();
   if (!Save.d.profileAsked) setTimeout(() => { if (G.state === 'splash') openProfile(); }, 900);
+}
+
+/* =========================================================
+   LIGUES : classement entre amis, lien d'invitation
+   ========================================================= */
+const SITE_URL = 'https://lolok92.github.io/cormo/';
+function myLeagues() { return (Save.d.leagues = Save.d.leagues || []); }
+function leagueLink(code) {
+  const here = /^https:/.test(location.protocol) && !/claude\.ai|claudeusercontent/.test(location.host) ? location.origin + location.pathname : SITE_URL;
+  return here + '?ligue=' + encodeURIComponent(code);
+}
+function leagueCodeClean(c) { return String(c || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16); }
+function randCode() { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < 7; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+async function leagueByCode(code) {
+  const c = leagueCodeClean(code); if (c.length < 4) return null;
+  const r = await lbFetchJSON(`leagues?select=id,code,name&code=eq.${c}`);
+  return r && r[0] ? { id: r[0].id, code: r[0].code, name: cleanTxt(r[0].name, 40) } : null;
+}
+async function joinLeague(L) {
+  if (!myLeagues().some(x => x.id === L.id)) { myLeagues().push({ id: L.id, code: L.code, name: cleanTxt(L.name, 40) }); Save.write(); }
+  try { await lbSend('league_members', { league_id: L.id, pid: lbPid() }); }
+  catch (e) { if (e.status !== 409) throw e; }   // déjà membre
+}
+function leaveLeague(id) { Save.d.leagues = myLeagues().filter(x => x.id !== id); Save.write(); if (LB_LEAGUE === id) LB_LEAGUE = null; }
+async function createLeague(name) {
+  for (let i = 0; i < 4; i++) {
+    const code = randCode();
+    try { const r = await lbSend('leagues', { code, name, creator: lbPid() }, true); const L = { id: r[0].id, code: r[0].code, name }; await joinLeague(L); return L; }
+    catch (e) { if (e.status !== 409) throw e; }
+  }
+  throw new Error('code');
+}
+async function leagueMembers(id) {
+  const r = await lbFetchJSON(`league_members?select=pid&league_id=eq.${encodeURIComponent(id)}&limit=1000`);
+  return r.map(x => x.pid).filter(p => /^[A-Za-z0-9-]{8,40}$/.test(p));
+}
+async function shareLeague(L) {
+  const url = leagueLink(L.code), text = `Rejoins ma ligue « ${L.name} » dans Le jeu du Cormoran ⚓`;
+  if (navigator.share) { try { await navigator.share({ title: 'Le jeu du Cormoran', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('🔗 Lien d\'invitation copié !', 'good', 'Colle-le dans un message à tes amis.', 3000); }
+  catch (e) { toast('Copie le lien affiché sous la ligue', 'info', null, 3000); }
+}
+
+/* ---------- panneau des ligues ---------- */
+function openLeagues() {
+  Snd.init(); $('leagues').classList.remove('hidden');
+  if (G.state === 'play') G.pausedMenu = true;
+  $('lgMsg').innerHTML = ''; renderLeagues();
+}
+function closeLeagues() { $('leagues').classList.add('hidden'); if (!$('leader').classList.contains('hidden')) renderLeader(); if (G.state === 'play' && $('pauseMenu').classList.contains('hidden') && $('leader').classList.contains('hidden')) G.pausedMenu = false; }
+function lgMsg(t, cls) { $('lgMsg').innerHTML = t || ''; $('lgMsg').className = 'plotMsg ' + (cls || ''); }
+function renderLeagues() {
+  const on = lbOn(), list = myLeagues();
+  $('lgOffline').classList.toggle('hidden', on);
+  $('lgForms').classList.toggle('hidden', !on);
+  $('lgList').innerHTML = list.length ? list.map(L => `<div class="lgRow"><div class="lgName">🏅 <b>${esc(L.name)}</b><span>code : ${esc(L.code)}</span></div>
+      <div class="lgBtns"><button type="button" class="btn green small" data-lg-share="${esc(L.id)}">🔗 Inviter</button><button type="button" class="btn sec small" data-lg-board="${esc(L.id)}">📊 Classement</button><button type="button" class="btn sec small" data-lg-leave="${esc(L.id)}" title="Quitter cette ligue">✕</button></div>
+      <input class="lgLink" readonly value="${esc(leagueLink(L.code))}"></div>`).join('')
+    : '<div class="lbNote">Tu n\'es encore dans aucune ligue. Crée la tienne ou rejoins celle d\'un ami avec son lien ou son code.</div>';
+}
+async function checkInvite() {
+  let code = null;
+  try { code = new URLSearchParams(location.search).get('ligue'); } catch (e) { }
+  if (!code || !lbOn()) return;
+  try { history.replaceState(null, '', location.pathname); } catch (e) { }
+  try {
+    const L = await leagueByCode(code); if (!L) return toast('Lien de ligue inconnu ou expiré', 'info', null, 3000);
+    if (myLeagues().some(x => x.id === L.id)) return toast('🏅 Tu es déjà dans la ligue « ' + esc(L.name) + ' »', 'info', null, 3000);
+    PENDING_LEAGUE = L;
+    $('lgInvName').textContent = L.name;
+    $('leagueInvite').classList.remove('hidden');
+  } catch (e) { }
+}
+let PENDING_LEAGUE = null;
+function bindLeagues() {
+  document.addEventListener('click', e => { if (e.target.closest('.leaguesOpen')) { Snd.click(); openLeagues(); } });
+  $('lgClose').onclick = closeLeagues;
+  $('lgList').addEventListener('click', async e => {
+    const s = e.target.closest('[data-lg-share]'), b = e.target.closest('[data-lg-board]'), l = e.target.closest('[data-lg-leave]');
+    const find = id => myLeagues().find(x => x.id === id);
+    if (s) { Snd.click(); const L = find(s.dataset.lgShare); if (L) shareLeague(L); }
+    if (b) { Snd.click(); LB_LEAGUE = b.dataset.lgBoard; closeLeagues(); openLeader(); }
+    if (l) {
+      if (l.dataset.arm !== '1') { l.dataset.arm = '1'; l.textContent = 'Quitter ?'; setTimeout(() => { l.dataset.arm = ''; l.textContent = '✕'; }, 3000); return; }
+      leaveLeague(l.dataset.lgLeave); renderLeagues(); lgMsg('Tu as quitté la ligue sur cet appareil.', 'info');
+    }
+  });
+  $('lgList').addEventListener('focusin', e => { if (e.target.classList.contains('lgLink')) e.target.select(); });
+  $('lgCreate').onclick = async () => {
+    const name = cleanTxt($('lgNewName').value, 40);
+    if (name.length < 2) return lgMsg('Donne un nom à ta ligue.', 'warn');
+    if (isRude(name)) return lgMsg('Oups, un mot n\'est pas très scout… Change-le !', 'warn');
+    $('lgCreate').disabled = true;
+    try { const L = await createLeague(name); $('lgNewName').value = ''; renderLeagues(); lgMsg(`✅ Ligue « ${esc(L.name)} » créée ! Clique sur 🔗 Inviter pour envoyer le lien à tes amis.`, 'ok'); Snd.ding(); }
+    catch (e) { lgMsg('⚠️ Impossible de créer la ligue (réseau ?). Réessaie plus tard.', 'warn'); }
+    finally { $('lgCreate').disabled = false; }
+  };
+  $('lgJoin').onclick = async () => {
+    const code = leagueCodeClean($('lgCode').value.replace(/.*ligue=/, ''));
+    if (code.length < 4) return lgMsg('Colle le lien ou tape le code de la ligue.', 'warn');
+    try {
+      const L = await leagueByCode(code); if (!L) return lgMsg('Aucune ligue avec ce code.', 'warn');
+      await joinLeague(L); $('lgCode').value = ''; renderLeagues(); lgMsg(`✅ Bienvenue dans la ligue « ${esc(L.name)} » !`, 'ok'); Snd.ding();
+    } catch (e) { lgMsg('⚠️ Impossible de rejoindre la ligue (réseau ?).', 'warn'); }
+  };
+  $('lgInvYes').onclick = async () => {
+    const L = PENDING_LEAGUE; $('leagueInvite').classList.add('hidden'); if (!L) return;
+    try { await joinLeague(L); toast('🏅 Bienvenue dans la ligue « ' + esc(L.name) + ' » !', 'good', 'Retrouve-la dans 🏆 Classement.', 3500); Snd.ding(); }
+    catch (e) { toast('Impossible de rejoindre la ligue pour le moment', 'bad', null, 3000); }
+  };
+  $('lgInvNo').onclick = () => { $('leagueInvite').classList.add('hidden'); PENDING_LEAGUE = null; };
+  setTimeout(checkInvite, 1200);
 }
 /* =========================================================
    MISSIONS
@@ -5517,7 +5671,7 @@ function zoneTitle(big, small) {
 }
 
 /* ---------- flux de jeu ---------- */
-function hideAllOverlays() { ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi'].forEach(id => $(id).classList.add('hidden')); }
+function hideAllOverlays() { ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi', 'leagues', 'leagueInvite'].forEach(id => $(id).classList.add('hidden')); }
 function launchMission(def) {
   fadeTo(() => {
     hideAllOverlays(); radioClear(); skyClear();
@@ -5549,6 +5703,7 @@ function showResults(m) {
   $('resBox').innerHTML = `
     <h2>${m.success ? '🏁 Défi réussi !' : '⚠️ Défi échoué'}</h2>${m.success ? `<div class="resMotto">${crewSVG(crew(), 34)} ${esc(crew().name)}${crew().devise ? ' : « ' + esc(crew().devise) + ' ! »' : ''}</div>` : ''}
     <div class="sub">${def.icon} ${def.title}${m.endMsg ? ' — ' + m.endMsg : ''}</div>
+    ${m.sailBonus ? '<div class="goodItem" style="text-align:center;font-size:16px">⛵ Bonus voile : <b>+1 étoile</b> pour avoir fait l\'épreuve à la voile !</div>' : ''}
     <div class="bigStars">${[1, 2, 3].map(i => i <= st ? '<b>★</b>' : '☆').join('')}</div>
     ${(() => { const nb = BOATS.find(b => boatUnlocked(b) && !(Save.d.boats || ['rib']).includes(b.id)); return nb ? `<div class="goodItem" style="text-align:center;font-size:17px">🎁 Nouvelle embarcation gagnée : <b>${nb.icon} ${nb.name}</b> ! Retrouve-la dans 🚤 Flotte.</div>` : ''; })()}
     <div class="resScore">Score : ${m.score} pts · Durée : ${fmtTime(G.t - m.t0)}</div>${quizLine}
@@ -5558,7 +5713,7 @@ function showResults(m) {
   $('results').classList.remove('hidden');
   $('rHub').onclick = () => { Snd.click(); resumeHub(); };
   $('rAgain').onclick = () => { Snd.click(); launchMission(def); };
-  $('rLead').onclick = () => { Snd.click(); openLeader(def.id === 'arcade' ? (Save.d.arcHelp ? 'arcade_aide' : 'arcade') : 'etoiles'); };
+  $('rLead').onclick = () => { Snd.click(); openLeader(def.id === 'arcade' ? 'arcade' : 'etoiles'); };
   $('rLes').onclick = () => { Snd.click(); openLessons(); };
   $('rHub').focus();
 }
@@ -5611,9 +5766,6 @@ function bindUI() {
   $('totemIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnStart').click(); });
   $('btnStart').onclick = () => { Snd.init(); Snd.click(); fadeTo(() => startHub(true)); };
   $('btnArcade').onclick = () => { Snd.init(); Snd.click(); launchMission(M_ARCADE); };
-  $('arcHelpIn').onchange = e => setArcHelp(e.target.checked);
-  $('pArcHelp').onclick = () => { Snd.click(); setArcHelp(!Save.d.arcHelp); };
-  setArcHelp(!!Save.d.arcHelp);
   const zoneClick = e => { const el = e.target.closest('[data-z]'); if (el) openZone(+el.dataset.z); };
   $('objList').addEventListener('click', e => { if (G.mission && G.mission.def.hub && !G.pausedMenu) zoneClick(e); });
   $('pCarnet').addEventListener('click', zoneClick);
@@ -5642,7 +5794,7 @@ function bindUI() {
 function boot() {
   Save.load(); Snd.on = Save.d.sound !== false;
   try {
-    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); initSplashBoat();
+    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); initSplashBoat();
     Save.d.boats = Save.d.boats || ['rib']; setBoat(Save.d.boat || 'rib', true);
     if (!Snd.on) { $('soundBtn').textContent = '🔇 Muet'; $('btnSoundMenu').textContent = '🔇 Son coupé'; }
     setEnv('day');
