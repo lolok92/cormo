@@ -119,7 +119,14 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 #profile,#kofi{z-index:44}
 .sailStar{opacity:.22;filter:grayscale(1);margin-left:3px;font-size:.92em}.sailStar.on{opacity:1;filter:none}
 .bigStars .sailStar{font-size:.8em}
-#leagues{z-index:46}#leagueInvite{z-index:47}
+#leagues{z-index:46}#leagueInvite{z-index:47}#who{z-index:45}
+#who .paper{width:min(560px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
+.whoRow{cursor:pointer}.whoRow.cur{cursor:default;border-color:var(--good);background:#f1fbf4}.whoRow svg{flex:none}
+.whoCur{font-weight:800;color:var(--good);font-size:13px}
+.lgForm .codeIn{flex:0 0 92px;text-transform:uppercase;letter-spacing:3px;text-align:center;font-family:monospace;font-size:17px}
+.cloudLine{font-size:13px;color:#e9eef8;margin:-6px 0 12px;line-height:1.5}.cloudLine.light{color:#6b5a35;margin-top:-4px}
+.cloudLine span{display:block;opacity:.8;font-size:12px}
+.codeTag{font-family:monospace;font-size:17px;letter-spacing:3px;background:#f2c200;color:#14213d;padding:1px 7px;border-radius:6px}
 #leagues .paper,#leagueInvite .paper{width:min(600px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
 .lbLeague{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
 .lbLeague button{font:inherit;font-weight:800;font-size:12.5px;border:2px solid var(--sand2);background:#fffaf0;color:#6b5a35;border-radius:20px;padding:4px 11px;cursor:pointer}
@@ -132,6 +139,11 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 #profile .paper,#kofi .paper{width:min(680px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
 #kofi p{line-height:1.5}#kofiLink{text-decoration:none;display:inline-block}
 .pfQ{font-family:Fredoka;font-weight:600;font-size:16px;color:var(--navy);margin:12px 0 6px}.pfQ.small{font-size:14px;margin-top:8px}
+.pfFoulard{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pfFcols{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:#6b5a35}.pfFcols label{display:flex;align-items:center;gap:6px}
+.pfFcols input{width:42px;height:28px;padding:0;border:none;background:none;cursor:pointer}
+.pfFsw{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:180px}
+.pfFsw button{border:2px solid var(--sand2);background:#fff;border-radius:8px;padding:2px 4px;cursor:pointer;line-height:0}.pfFsw button.on{border-color:var(--green);background:#eaf6ee}
 .pfChoices{display:flex;gap:8px;flex-wrap:wrap}
 .pfChoices button{font:inherit;font-weight:800;padding:8px 16px;border-radius:20px;border:2px solid var(--sand2);background:#fff;color:var(--navy);cursor:pointer}
 .pfChoices button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -592,7 +604,8 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <p class="tag">Patron d'embarcation · scouts marins</p>
     <p>Navigue dans la baie de Port-Louvet. Rejoins les <b>arches</b> pour découvrir les défis, et réponds aux <b>questions qui apparaissent dans le ciel</b> en passant entre les bonnes bouées.</p>
     <div class="profileCard"></div>
-    <div class="totemRow"><label for="totemIn">🏕 Ton totem</label><input id="totemIn" maxlength="24" placeholder="Loutre Agile"></div>
+    <div class="totemRow"><label for="totemIn">🏕 Ton totem</label><input id="totemIn" maxlength="24" placeholder="Loutre Agile"><button type="button" class="btn sec small whoOpen">👥 Changer de joueur</button></div>
+    <div class="cloudLine"></div>
     <div class="keys">
       <span><kbd>↑</kbd> accélérer · <kbd>↓</kbd> ralentir puis reculer · <kbd>←</kbd> <kbd>→</kbd> barrer</span>
       <span>🖱️ Tout le reste avec les boutons à droite de l'écran, ou leurs raccourcis : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd> menu · <kbd>1</kbd>–<kbd>4</kbd> réponses</span>
@@ -619,7 +632,8 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   </div>
   <div class="lessonBox" id="pCarnet"></div>
   <div class="profileCard light"></div>
-  <div class="totemRow" style="margin-top:12px"><label for="pTotem">🏕 Ton totem</label><input id="pTotem" maxlength="24" placeholder="Loutre Agile"></div>
+  <div class="totemRow" style="margin-top:12px"><label for="pTotem">🏕 Ton totem</label><input id="pTotem" maxlength="24" placeholder="Loutre Agile"><button type="button" class="btn sec small whoOpen">👥 Changer de joueur</button></div>
+  <div class="cloudLine light"></div>
   <div class="lessonBox"><h4>Commandes</h4>
     <b>Barre</b> : <kbd>↑</kbd> accélérer · <kbd>↓</kbd> ralentir puis reculer · <kbd>←</kbd> <kbd>→</kbd> barrer.<br>
     <b>Boutons à droite de l'écran ou raccourcis</b> : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> accélérer le temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd>/<kbd>Échap</kbd> menu.<br>
@@ -640,6 +654,8 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   <div class="sub">Pour te retrouver avec ton groupe et ton équipage dans le jeu et au classement.</div>
   <div class="pfQ">Es-tu scout dans la vraie vie ?</div>
   <div class="pfChoices" id="pfScout"><button type="button" data-v="oui">⚜️ Oui</button><button type="button" data-v="non">Non</button><button type="button" data-v="bientot">Pas encore</button></div>
+  <div class="pfQ">Ton foulard</div>
+  <div class="pfFoulard"><div id="pfFPrev"></div><div class="pfFcols"><label>Foulard <input type="color" id="pfF1"></label><label>Liseré <input type="color" id="pfF2"></label></div><div class="pfFsw" id="pfFsw"></div></div>
   <div id="pfScoutBlock" class="hidden">
     <div class="pfGrid">
       <label>Mouvement<select id="pfMouv"></select><input id="pfMouvAutre" class="hidden" maxlength="60" placeholder="Nom du mouvement"></label>
@@ -708,6 +724,19 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   <h2>🏅 Invitation</h2>
   <p>On t'invite à rejoindre la ligue <b id="lgInvName"></b> pour comparer vos scores !</p>
   <div class="btnRow"><button class="btn sec" id="lgInvNo">Non merci</button><button class="btn green" id="lgInvYes">Rejoindre la ligue</button></div>
+</div></div>
+<!-- QUI JOUE ? -->
+<div id="who" class="overlay dim hidden"><div class="paper">
+  <h2>👥 Qui joue ?</h2>
+  <div class="sub">Chaque matelot garde sa propre progression sur cet appareil.</div>
+  <div id="whoList"></div>
+  <div class="btnRow" style="justify-content:flex-start"><button type="button" class="btn green small" id="whoNew">➕ Nouveau matelot</button></div>
+  <div id="whoCloud">
+    <div class="pfQ small">🔑 Retrouver ma partie commencée sur un autre appareil</div>
+    <div class="lgForm"><input id="whoName" maxlength="24" placeholder="Ton totem"><input id="whoCode" class="codeIn" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false"><button type="button" class="btn sec small" id="whoRestore">Retrouver</button></div>
+  </div>
+  <div class="plotMsg" id="whoMsg"></div>
+  <div class="btnRow"><button type="button" class="btn sec" id="whoClose">Fermer ✕</button></div>
 </div></div>
 <!-- LEADERBOARD -->
 <div id="leader" class="overlay dim hidden"><div class="paper">
@@ -804,11 +833,18 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const $ = id => document.getElementById(id);
 
 /* ---------- sauvegarde (localStorage protégé) ---------- */
+/* plusieurs joueurs sur le même appareil : un emplacement par joueur */
+const Players = {
+  idx() { try { const j = JSON.parse(localStorage.getItem('pe_players_v1')); if (j && Array.isArray(j.list) && j.list.length) return j; } catch (e) { } return { cur: 'p0', list: ['p0'] }; },
+  setIdx(j) { try { localStorage.setItem('pe_players_v1', JSON.stringify(j)); } catch (e) { } },
+  key(id) { return id === 'p0' ? 'pe_save_v1' : 'pe_save_v1_' + id; },
+  read(id) { try { return JSON.parse(localStorage.getItem(this.key(id))) || {}; } catch (e) { return {}; } }
+};
 const Save = {
   d: { totem: '', stars: {}, best: {}, sound: true },
-  load() { try { const s = localStorage.getItem('pe_save_v1'); if (s) Object.assign(this.d, JSON.parse(s)); } catch (e) { } },
-  write() { try { localStorage.setItem('pe_save_v1', JSON.stringify(this.d)); } catch (e) { } },
-  reset() { this.d = { totem: this.d.totem, stars: {}, best: {}, sound: this.d.sound }; this.write(); }
+  load() { try { const s = localStorage.getItem(Players.key(Players.idx().cur)); if (s) Object.assign(this.d, JSON.parse(s)); } catch (e) { } },
+  write() { try { localStorage.setItem(Players.key(Players.idx().cur), JSON.stringify(this.d)); } catch (e) { } if (typeof cloudSoon === 'function') cloudSoon(); },
+  reset() { this.d = { totem: this.d.totem, stars: {}, best: {}, sound: this.d.sound, cloud: this.d.cloud, rev: this.d.rev }; this.write(); }
 };
 
 /* ---------- audio (WebAudio, synthétisé) ---------- */
@@ -1473,7 +1509,9 @@ function marinMat(rep) {
 function triShape(w, h) { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, -h); s.closePath(); return new THREE.ShapeGeometry(s); }
 function makeScout(_shirt, _scarf, jacket = true) {
   const g = new THREE.Group();
-  const navy = mstd(UNI.navy), skin = mstd(UNI.skin, { flatShading: false }), green = mstd(UNI.green, { side: THREE.DoubleSide }), white = mstd(UNI.white, { side: THREE.DoubleSide });
+  // foulard : couleurs choisies dans le profil pour l'équipage du joueur (appel sans argument), vert/blanc sinon
+  const fc = (_scarf == null && typeof foulardColors === 'function') ? foulardColors() : { c1: UNI.green, c2: UNI.white };
+  const navy = mstd(UNI.navy), skin = mstd(UNI.skin, { flatShading: false }), green = mstd(fc.c1, { side: THREE.DoubleSide }), white = mstd(fc.c2, { side: THREE.DoubleSide });
   // short bleu marine, jambes nues, chaussettes et chaussures
   add(g, new THREE.BoxGeometry(0.44, 0.2, 0.3), mstd(UNI.navy), 0, 0.8, 0);
   for (const s of [-1, 1]) {
@@ -1511,12 +1549,12 @@ function makeScout(_shirt, _scarf, jacket = true) {
     add(g, new THREE.BoxGeometry(0.2, 0.03, 0.03), mstd('#222'), 0, 1.02, 0.24);
   }
   // foulard vert à liseré blanc : roulé autour du cou, pointe dans le dos, bague devant
-  const roll = add(g, new THREE.TorusGeometry(0.125, 0.035, 6, 16), mstd(UNI.green), 0, 1.355, 0); roll.rotation.x = Math.PI / 2;
+  const roll = add(g, new THREE.TorusGeometry(0.125, 0.035, 6, 16), mstd(fc.c1), 0, 1.355, 0); roll.rotation.x = Math.PI / 2;
   const tw = add(g, triShape(0.38, 0.32), white, 0, 1.37, back); tw.rotation.x = 0.12;
   const tg = add(g, triShape(0.32, 0.27), green, 0, 1.36, back - 0.006); tg.rotation.x = 0.12;
-  for (const s of [-1, 1]) { const e = add(g, new THREE.CylinderGeometry(0.02, 0.016, 0.17, 5), mstd(UNI.green), s * 0.045, 1.27, 0.228); e.rotation.z = -s * 0.32; }
+  for (const s of [-1, 1]) { const e = add(g, new THREE.CylinderGeometry(0.02, 0.016, 0.17, 5), mstd(fc.c1), s * 0.045, 1.27, 0.228); e.rotation.z = -s * 0.32; }
   add(g, new THREE.TorusGeometry(0.035, 0.014, 5, 10), mstd('#7a4a24'), 0, 1.2, 0.235);
-  for (const s of [-1, 1]) add(g, new THREE.CylinderGeometry(0.02, 0.012, 0.12, 5), mstd(UNI.green), s * 0.02, 1.12, 0.24);
+  for (const s of [-1, 1]) add(g, new THREE.CylinderGeometry(0.02, 0.012, 0.12, 5), mstd(fc.c1), s * 0.02, 1.12, 0.24);
   // tête
   add(g, new THREE.SphereGeometry(0.19, 12, 9), skin, 0, 1.58, 0);
   add(g, new THREE.SphereGeometry(0.2, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), mstd(pick(['#5a3b22', '#2b1d12', '#c9973f', '#8a4b22'])), 0, 1.62, -0.01);
@@ -3232,10 +3270,12 @@ function animateSails() {
 /* ---------- interface : flotte ---------- */
 function openFleet() {
   Snd.init();
-  const n = wins(), here = inHub();
-  $('fleetSub').innerHTML = `Épreuves réussies : <b>${n}</b>. ` + (here ? 'Choisis ton embarcation.' : 'Tu pourras changer de bateau en revenant dans la baie (hors défi).');
+  const arc = !!(G.mission && G.mission.def.id === 'arcade' && !G.mission.done);
+  const mis = !!(G.mission && !G.mission.def.hub && !arc && !G.mission.done);
+  const n = wins(), here = !!G.mission;
+  $('fleetSub').innerHTML = `Épreuves réussies : <b>${n}</b>. ` + (arc ? 'En arcade : un voilier = arcade à la voile (+50 % de points), un bateau à moteur = semi-rigide de course.' : mis ? 'Changer de bateau <b>recommence l\'épreuve</b> avec ce bateau (un voilier part voiles hautes si l\'épreuve se fait à la voile).' : 'Choisis ton embarcation.');
   $('fleetList').innerHTML = BOATS.map(b => {
-    const ok = boatUnlocked(b), cur = P.boat === b;
+    const ok = boatUnlocked(b), cur = P.boat === b || (arc && G.prevBoat === b.id);
     const spec = b.kind === 'sail' ? `Voile jusqu'à ${fmtNum(b.sailKn, 1)} nds · moteur ${fmtNum(b.engKn, 1)} nds` : `Moteur · ${b.maxKn} nds max`;
     const btn = cur ? '<span class="fTag">✔ À bord</span>' : !ok ? `<span class="fTag lock">🔒 Réussis ${b.need} épreuve${b.need > 1 ? 's' : ''}</span>` : here ? `<button class="btn green small" data-boat="${b.id}">Embarquer</button>` : '<span class="fTag">Disponible</span>';
     return `<div class="fCard${ok ? '' : ' locked'}${cur ? ' cur' : ''}"><div class="fIco">${ok ? b.icon : '🔒'}</div><div class="fTxt"><b>${b.name}</b><div class="fSpec">${spec}</div><div>${b.desc}</div></div><div class="fAct">${btn}</div></div>`;
@@ -3248,7 +3288,17 @@ function bindFleet() {
   $('fleetClose').onclick = closeFleet;
   $('fleetList').addEventListener('click', e => {
     const b = e.target.closest('[data-boat]'); if (!b) return;
-    closeFleet(); setBoat(b.dataset.boat);
+    closeFleet();
+    const m = G.mission;
+    if (m && m.def.id === 'arcade' && !m.done) return arcSetBoat(b.dataset.boat);
+    if (m && !m.def.hub && !m.done) {
+      // en épreuve : on recommence l'épreuve avec le nouveau bateau
+      const def = m.def; setBoat(b.dataset.boat, true);
+      if (P.boat.kind === 'sail' && def.sailOK) { P.sail = true; P.thr = 0; updateSailBtn(); }
+      toast(P.boat.icon + ' ' + P.boat.name.replace(/ «.*/, '') + ' : l\'épreuve recommence', 'info', null, 2500);
+      return launchMission(def);
+    }
+    setBoat(b.dataset.boat);
   });
 }
 function announceBoats() {
@@ -3414,6 +3464,25 @@ function arcSwapBoat() {
   G.prevBoat = P.boat.id;
   scene.remove(P.mesh); P.mesh = makePlayerBoat(); scene.add(P.mesh);
   P.boat = Object.assign({}, ARC_BOAT); P.sail = false; updateSailBtn();
+}
+/* changer de bateau en pleine partie d'arcade (menu 🚤 Flotte) */
+function arcSetBoat(id) {
+  const m = G.mission, b = BOATS.find(x => x.id === id && boatUnlocked(x)); if (!m || !b) return;
+  const x = P.x, z = P.z, h = P.h;
+  if (b.kind === 'sail') {
+    G.prevBoat = null; P.boat = null; setBoat(id, true);
+    m.sailMode = true; if (!m.wx) arcWeather(m, WX.started ? WX.cur : 'beau', true);
+    P.sail = true; P.thr = 0.85; P.cruise = 0; updateSailBtn();
+    toast('⛵ Arcade à la voile : +50 % de points', 'good', b.name, 3000);
+  } else {
+    Save.d.boat = id; Save.write();
+    if (!G.prevBoat) { G.prevBoat = id; scene.remove(P.mesh); P.mesh = makePlayerBoat(); scene.add(P.mesh); }
+    else G.prevBoat = id;
+    P.boat = Object.assign({}, ARC_BOAT, { maxKn: Math.min(40, ARC_BOAT.maxKn + m.lvl * 2.5) });
+    m.sailMode = false; P.sail = false; P.thr = 1; updateSailBtn();
+    toast('⚡ Arcade au moteur : semi-rigide de course', 'info', null, 2500);
+  }
+  P.x = x; P.z = z; P.h = h; updatePlayerMesh(0); m.hudKey = null; arcHUD(m); crewFlagTex();
 }
 function arcRestoreBoat() {
   if (!G.prevBoat) return;
@@ -3939,8 +4008,25 @@ function makeTroopSign(sc = 1) {
 
 /* accueil : un scout passe sur son Maxus 26 */
 const SPL = { mesh: null, x0: -712, x1: -646, z: 332, x: -690, cam: { x: -648, y: 4, z: 374 }, look: { x: -708, y: 4.5, z: 300 } };
+const FOULARDS = [['#1f7a3e', '#f7f7f2', 'Vert, liseré blanc'], ['#18264a', '#f7f7f2', 'Marine, liseré blanc'], ['#c8102e', '#f7f7f2', 'Rouge, liseré blanc'], ['#1f5fbf', '#f2c200', 'Bleu, liseré jaune'], ['#f2c200', '#1f5fbf', 'Jaune, liseré bleu'], ['#6b2fa0', '#f7f7f2', 'Violet, liseré blanc'], ['#f07c1b', '#18264a', 'Orange, liseré marine'], ['#7a4a24', '#f2c200', 'Brun, liseré jaune']];
+function foulardColors() { const f = (Save.d.profile || {}).foulard || {}; return { c1: cleanCol(f.c1, UNI.green), c2: cleanCol(f.c2, UNI.white) }; }
+function foulardSVG(c1, c2, w = 56) { return `<svg viewBox="0 0 60 46" width="${w}" height="${Math.round(w * 46 / 60)}" aria-hidden="true"><polygon points="2,2 58,2 30,44" fill="${c2}" stroke="#0003"/><polygon points="9,6 51,6 30,35" fill="${c1}"/><rect x="24" y="2" width="12" height="6" rx="3" fill="#7a4a24"/></svg>`; }
+/* reconstruit l'équipage à bord (nouvelles couleurs de foulard) */
+function rebuildCrewMeshes() {
+  if (P.mesh && P.boat) {
+    const vis = P.mesh.userData.crew.map(c => c.visible);
+    const make = P.boat.make || makePlayerBoat;
+    scene.remove(P.mesh); P.mesh = make(); scene.add(P.mesh);
+    P.mesh.userData.crew.forEach((c, i) => c.visible = vis[i] !== false);
+    updatePlayerMesh(0);
+  }
+  if (SPL.mesh) { scene.remove(SPL.mesh); buildSplashYacht(); }
+}
 function initSplashBoat() {
   const beach = makeTroopSign(1.7); beach.position.set(-700, 0.3, 283); scene.add(beach);
+  buildSplashYacht();
+}
+function buildSplashYacht() {
   const y = makeYacht('maxus'); const u = y.userData;
   u.crew[1].visible = false; u.crew[2].visible = false;
   u.sails.forEach(s => s.visible = true); u.furled.forEach(s => s.visible = false);
@@ -4451,6 +4537,7 @@ function openProfile() {
   Snd.init();
   const p = profile();
   PF.draft = JSON.parse(JSON.stringify(p));
+  PF.draft.foulard = foulardColors();
   PF.tab = p.crew ? 'mine' : (p.scout === 'oui' ? 'join' : 'game');
   $('pfMouv').innerHTML = '<option value="">— choisis —</option>' + MOUVEMENTS.map(m => `<option>${m}</option>`).join('');
   const known = MOUVEMENTS.includes(p.mouvement || '') ? p.mouvement : (p.mouvement ? 'Autre' : '');
@@ -4469,8 +4556,15 @@ function closeProfile() {
   Save.d.profileAsked = true; Save.write();
   if (G.state === 'play' && $('pauseMenu').classList.contains('hidden')) G.pausedMenu = false;
 }
+function pfRenderFoulard() {
+  const f = PF.draft.foulard;
+  $('pfFPrev').innerHTML = foulardSVG(f.c1, f.c2, 70);
+  $('pfF1').value = f.c1; $('pfF2').value = f.c2;
+  $('pfFsw').innerHTML = FOULARDS.map(([a, b, n]) => `<button type="button" title="${n}" data-f1="${a}" data-f2="${b}" class="${a === f.c1 && b === f.c2 ? 'on' : ''}">${foulardSVG(a, b, 30)}</button>`).join('');
+}
 function pfRender() {
   const d = PF.draft, scout = d.scout || '';
+  pfRenderFoulard();
   document.querySelectorAll('#pfScout button').forEach(b => b.classList.toggle('on', b.dataset.v === scout));
   $('pfScoutBlock').classList.toggle('hidden', scout !== 'oui');
   $('pfMouvAutre').classList.toggle('hidden', $('pfMouv').value !== 'Autre');
@@ -4542,7 +4636,9 @@ function pfSave() {
   if (!d.scout) return pfMsg('Réponds d\'abord : es-tu scout dans la vraie vie ?', 'warn');
   if (d.scout === 'oui') { pfReadScout(); if ([d.groupe, d.ville, d.unite, d.mouvement].some(isRude)) return pfMsg('Oups, un mot n\'est pas très scout… Change-le !', 'warn'); }
   else { d.mouvement = ''; d.groupe = ''; d.ville = ''; d.unite = ''; if (d.crew) d.crew = null; }
+  const fOld = JSON.stringify(foulardColors());
   Save.d.profile = d; Save.d.profileAsked = true; Save.write();
+  if (JSON.stringify(foulardColors()) !== fOld) rebuildCrewMeshes();
   crewFlagTex(); renderCrewPick(); renderProfileCard();
   if (G.mission && G.mission.def.hub) renderObjs();
   if (!$('pauseMenu').classList.contains('hidden')) $('pCarnet').innerHTML = carnetHTML();
@@ -4575,6 +4671,9 @@ function bindProfile() {
   $('pfC2').oninput = e => { PF.c2 = e.target.value; pfPreview(); };
   $('pfName').oninput = pfPreview; $('pfDevise').oninput = pfPreview;
   $('pfCreate').onclick = pfCreate;
+  $('pfF1').oninput = e => { PF.draft.foulard.c1 = cleanCol(e.target.value, UNI.green); pfRenderFoulard(); };
+  $('pfF2').oninput = e => { PF.draft.foulard.c2 = cleanCol(e.target.value, UNI.white); pfRenderFoulard(); };
+  $('pfFsw').addEventListener('click', e => { const b = e.target.closest('[data-f1]'); if (!b) return; Snd.click(); PF.draft.foulard = { c1: b.dataset.f1, c2: b.dataset.f2 }; pfRenderFoulard(); });
   $('pf_game').addEventListener('click', e => { const b = e.target.closest('[data-gc]'); if (!b) return; Snd.click(); Save.d.crew = b.dataset.gc; PF.draft.crew = null; pfRender(); });
   $('pfSave').onclick = pfSave;
   $('pfLater').onclick = () => { Snd.click(); closeProfile(); };
@@ -4583,7 +4682,7 @@ function bindProfile() {
   $('kofiClose').onclick = () => $('kofi').classList.add('hidden');
   if (KOFI_URL) $('kofiLink').href = KOFI_URL; else document.querySelectorAll('.kofiOpen').forEach(b => b.classList.add('hidden'));
   renderProfileCard();
-  if (!Save.d.profileAsked) setTimeout(() => { if (G.state === 'splash') openProfile(); }, 900);
+  if (!Save.d.profileAsked) setTimeout(() => { if (G.state === 'splash' && $('who').classList.contains('hidden')) openProfile(); }, 900);
 }
 
 /* =========================================================
@@ -4805,6 +4904,175 @@ function applyCamFX(dt) {
     const a = 0.035 * FX.sf * FX.sf + 0.18 * FX.slam;
     if (a > 0.002) { camera.position.x += (Math.random() - 0.5) * a; camera.position.y += (Math.random() - 0.5) * a + FX.slam * 0.12; camera.position.z += (Math.random() - 0.5) * a; }
   } else if (G.state === 'play' && !(m && m.def.id === 'night') && Math.abs(camera.fov - 58) > 0.05) { camera.fov = 58; camera.updateProjectionMatrix(); }
+}
+
+/* =========================================================
+   JOUEURS : plusieurs matelots sur un même appareil
+   + code de sauvegarde à 4 caractères (avec le totem) pour
+   retrouver sa partie sur un autre appareil
+   ========================================================= */
+const CLOUD = { t: null, busy: false, ready: false };
+const CODE_RE = /^[A-Z2-9]{4}$/;
+function cloudKey(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, ''); }
+function cloudData() { const d = JSON.parse(JSON.stringify(Save.d)); delete d.cloud; return d; }
+function cloudHash(d) { const j = JSON.stringify(Object.assign({}, d, { rev: 0, cloud: 0 })); let h = 0; for (let i = 0; i < j.length; i++) h = (h * 31 + j.charCodeAt(i)) | 0; return h; }
+function cloudSecret() { const a = new Uint8Array(18); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }
+function saveRaw() { try { localStorage.setItem(Players.key(Players.idx().cur), JSON.stringify(Save.d)); } catch (e) { } }   // sans relancer de synchro
+async function lbRpc(fn, body) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(LB_CONFIG.url.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', signal: ctl.signal, body: JSON.stringify(body), headers: Object.assign(lbHeaders(), { 'Content-Type': 'application/json' }) });
+    const txt = await r.text();
+    if (!r.ok) { let m = ''; try { m = JSON.parse(txt).message || ''; } catch (e) { } const e = new Error(m || 'HTTP ' + r.status); e.status = r.status; throw e; }
+    return txt ? JSON.parse(txt) : null;
+  } finally { clearTimeout(t); }
+}
+
+/* fusion de deux sauvegardes du même joueur : on garde le meilleur de chaque */
+function cloudMerge(loc, rem) {
+  loc = loc || {}; const d = Object.assign({}, loc, rem);
+  const maxObj = (a, b) => { const o = Object.assign({}, a || {}); for (const k in b || {}) o[k] = Math.max(o[k] || 0, b[k] || 0); return o; };
+  const orObj = (a, b) => { const o = Object.assign({}, a || {}); for (const k in b || {}) o[k] = !!(o[k] || b[k]); return o; };
+  d.stars = maxObj(loc.stars, rem.stars); d.best = maxObj(loc.best, rem.best); d.lbLocal = maxObj(loc.lbLocal, rem.lbLocal);
+  d.sailStars = orObj(loc.sailStars, rem.sailStars);
+  d.lbStars = Math.max(loc.lbStars || 0, rem.lbStars || 0);
+  d.boats = [...new Set([...(loc.boats || []), ...(rem.boats || [])])];
+  const L = [...(rem.leagues || [])]; for (const x of loc.leagues || []) if (!L.some(y => y.id === x.id)) L.push(x); d.leagues = L;
+  d.rev = Math.max(loc.rev || 0, rem.rev || 0);
+  return d;
+}
+
+/* envoi de la sauvegarde (quelques secondes après chaque changement) */
+function cloudSoon() { if (!CLOUD.ready) return; clearTimeout(CLOUD.t); CLOUD.t = setTimeout(cloudSync, 3000); }
+async function cloudSync() {
+  if (!lbOn() || CLOUD.busy) return;
+  const name = (Save.d.totem || '').trim(); if (cloudKey(name).length < 2) return;
+  const c = Save.d.cloud || {}, d = cloudData(), h = cloudHash(d);
+  if (c.code && c.h === h) return;
+  CLOUD.busy = true;
+  try {
+    const rev = (Save.d.rev || 0) + 1; d.rev = rev;
+    const secret = c.secret || cloudSecret();
+    const code = await lbRpc('save_put', { p_code: c.code || null, p_secret: secret, p_name: name, p_data: d });
+    if (typeof code === 'string' && CODE_RE.test(code)) {
+      Save.d.rev = rev; Save.d.cloud = { code, secret, h, name }; saveRaw(); renderCloud();
+      if (!c.code) toast('🔑 Ton code de sauvegarde : ' + code, 'good', 'Avec ton totem, il te permet de retrouver ta partie sur un autre appareil. Note-le !', 6000);
+    }
+  } catch (e) {
+    if (/code déjà pris/.test(e.message)) { Save.d.cloud = {}; saveRaw(); cloudSoon(); }   // code inconnu côté serveur : on en refait un
+  } finally { CLOUD.busy = false; }
+}
+/* au démarrage : récupère ce qui a été joué sur un autre appareil */
+async function cloudPull() {
+  const c = Save.d.cloud || {};
+  try {
+    if (lbOn() && c.code) {
+      const r = await lbRpc('save_get', { p_code: c.code, p_name: c.name || Save.d.totem || '' });
+      if (r && r.data && (r.data.rev || 0) > (Save.d.rev || 0)) {
+        const keep = Save.d.cloud, d = cloudMerge(Save.d, r.data); d.cloud = keep;
+        if (G.state === 'splash') { Save.d = d; saveRaw(); try { sessionStorage.setItem('pe_who', '1'); } catch (e) { } location.reload(); return; }
+        Object.assign(Save.d, d); saveRaw();
+      }
+    }
+  } catch (e) { }
+  CLOUD.ready = true; renderCloud(); cloudSoon();
+}
+
+/* ---------- les matelots de cet appareil ---------- */
+function starsOf(d) { return Object.values(d.stars || {}).reduce((a, b) => a + (b || 0), 0) + Object.values(d.sailStars || {}).filter(Boolean).length; }
+function isBlankSave(d) { return !(d.cloud && d.cloud.code) && !starsOf(d) && !d.lbStars && !(d.lbLocal && Object.keys(d.lbLocal).length); }
+function playerList() {
+  const j = Players.idx();
+  return j.list.map(id => {
+    const d = id === j.cur ? Save.d : Players.read(id), keep = Save.d;
+    let svg = ''; try { Save.d = d; svg = crewSVG(crew(), 40); } finally { Save.d = keep; }
+    return { id, cur: id === j.cur, name: (d.totem || '').trim(), stars: starsOf(d), code: d.cloud && d.cloud.code, svg };
+  });
+}
+async function switchPlayer(id) {
+  clearTimeout(CLOUD.t); Save.write();
+  if (CLOUD.ready) { try { await cloudSync(); } catch (e) { } }
+  const j = Players.idx(); j.cur = id; Players.setIdx(j);
+  try { sessionStorage.setItem('pe_who', '1'); } catch (e) { }
+  location.reload();
+}
+function newPlayer() {
+  const j = Players.idx(), id = 'p' + Date.now().toString(36);
+  j.list.push(id); Players.setIdx(j);
+  try { localStorage.setItem(Players.key(id), JSON.stringify({ totem: '', stars: {}, best: {}, sound: Save.d.sound })); } catch (e) { }
+  return switchPlayer(id);
+}
+function deletePlayer(id) {
+  const j = Players.idx(); if (id === j.cur) return;
+  j.list = j.list.filter(x => x !== id); Players.setIdx(j);
+  try { localStorage.removeItem(Players.key(id)); } catch (e) { }
+}
+async function restorePlayer(name, code) {
+  const r = await lbRpc('save_get', { p_code: code, p_name: name });
+  if (!r || !r.data) return false;
+  const j = Players.idx();
+  let id = j.list.find(x => { const s = x === j.cur ? Save.d : Players.read(x); return s.cloud && s.cloud.code === code; });
+  if (!id && isBlankSave(Save.d)) id = j.cur;
+  if (!id) { id = 'p' + Date.now().toString(36); j.list.push(id); Players.setIdx(j); }
+  const loc = id === j.cur ? Save.d : Players.read(id), d = cloudMerge(isBlankSave(loc) ? {} : loc, r.data);
+  d.cloud = { code, secret: r.secret, h: cloudHash(r.data), name };
+  if (id === j.cur) { Save.d = d; saveRaw(); try { sessionStorage.setItem('pe_who', '1'); } catch (e) { } location.reload(); }
+  else { try { localStorage.setItem(Players.key(id), JSON.stringify(d)); } catch (e) { } await switchPlayer(id); }
+  return true;
+}
+
+/* ---------- écran « Qui joue ? » ---------- */
+function openWho() {
+  Snd.init(); $('who').classList.remove('hidden');
+  if (G.state === 'play') G.pausedMenu = true;
+  whoMsg(''); renderWho();
+}
+function closeWho() { $('who').classList.add('hidden'); if (G.state === 'splash' && !Save.d.profileAsked) setTimeout(openProfile, 200); if (G.state === 'play' && $('pauseMenu').classList.contains('hidden')) G.pausedMenu = false; }
+function whoMsg(t, cls) { $('whoMsg').innerHTML = t || ''; $('whoMsg').className = 'plotMsg ' + (cls || ''); }
+function renderWho() {
+  $('whoList').innerHTML = playerList().map(p => `<div class="lgRow whoRow${p.cur ? ' cur' : ''}"${p.cur ? '' : ` data-who-go="${p.id}"`}>${p.svg}
+    <div class="lgName"><b>${p.name ? esc(p.name) : '<i>Matelot sans totem</i>'}</b><span>★ ${p.stars}${p.code ? ` · 🔑 ${esc(p.code)}` : ''}</span></div>
+    <div class="lgBtns">${p.cur ? '<span class="whoCur">⚓ À la barre</span>' : `<button type="button" class="btn green small" data-who-go="${p.id}">▶ Jouer</button><button type="button" class="btn sec small" data-who-del="${p.id}" title="Retirer de cet appareil">✕</button>`}</div></div>`).join('');
+  $('whoCloud').classList.toggle('hidden', !lbOn());
+}
+function renderCloud() {
+  const c = Save.d.cloud || {}, has = cloudKey(Save.d.totem).length >= 2;
+  const html = !lbOn() ? '' : c.code
+    ? `🔑 Ton code de sauvegarde : <b class="codeTag">${esc(c.code)}</b><span>Avec ton totem, il te permet de retrouver ta partie sur un autre appareil.</span>`
+    : has ? '🔑 Ton code de sauvegarde arrive…' : '🔑 Choisis ton totem pour obtenir un code de sauvegarde.';
+  document.querySelectorAll('.cloudLine').forEach(el => el.innerHTML = html);
+}
+function bindPlayers() {
+  document.addEventListener('click', e => { if (e.target.closest('.whoOpen')) { Snd.click(); openWho(); } });
+  $('whoClose').onclick = () => { Snd.click(); closeWho(); };
+  $('whoNew').onclick = () => { Snd.click(); newPlayer(); };
+  $('whoList').addEventListener('click', e => {
+    const del = e.target.closest('[data-who-del]');
+    if (del) {
+      e.stopPropagation();
+      if (del.dataset.arm !== '1') { del.dataset.arm = '1'; del.textContent = 'Retirer ?'; setTimeout(() => { del.dataset.arm = ''; del.textContent = '✕'; }, 3000); return; }
+      const p = playerList().find(x => x.id === del.dataset.whoDel);
+      deletePlayer(del.dataset.whoDel); renderWho();
+      whoMsg(p && p.code ? `Matelot retiré de cet appareil. Sa partie reste récupérable avec son totem et le code <b>${esc(p.code)}</b>.` : 'Matelot retiré de cet appareil.', 'info');
+      return;
+    }
+    const go = e.target.closest('[data-who-go]'); if (go) { Snd.click(); whoMsg('⏳ Changement de matelot…', 'info'); switchPlayer(go.dataset.whoGo); }
+  });
+  $('whoCode').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); });
+  $('whoRestore').onclick = async () => {
+    const name = $('whoName').value.trim(), code = $('whoCode').value.toUpperCase();
+    if (cloudKey(name).length < 2) return whoMsg('Écris ton totem, exactement comme dans ta partie.', 'warn');
+    if (!CODE_RE.test(code)) return whoMsg('Le code fait 4 caractères (lettres et chiffres).', 'warn');
+    $('whoRestore').disabled = true; whoMsg('⏳ Recherche de ta partie…', 'info');
+    try { if (!(await restorePlayer(name, code))) whoMsg('Aucune partie avec ce totem et ce code. Vérifie l\'orthographe de ton totem.', 'warn'); }
+    catch (e) { whoMsg(/essais/.test(e.message) ? '⛔ Trop d\'essais ratés. Réessaie dans une heure.' : '⚠️ Impossible de joindre le serveur (réseau ?).', 'warn'); }
+    finally { $('whoRestore').disabled = false; }
+  };
+  $('whoCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('whoRestore').click(); });
+  let fromSwitch = false; try { fromSwitch = !!sessionStorage.getItem('pe_who'); sessionStorage.removeItem('pe_who'); } catch (e) { }
+  if (Players.idx().list.length > 1 && !fromSwitch) setTimeout(() => { if (G.state === 'splash') openWho(); }, 500);
+  renderCloud();
+  setTimeout(cloudPull, 600);
 }
 /* =========================================================
    MISSIONS
@@ -5223,15 +5491,20 @@ function objText(m) { G.mission.objs[0].t = 'Identifie 10 feux (au moins 6 juste
    M6 — HOMME À LA MER
    --------------------------------------------------------- */
 const M_MOB = {
-  id: 'mob', icon: '🛟', title: 'Homme à la mer !', tag: 'Côtier', motorWhy: 'La manœuvre travaillée ici est celle du bateau à moteur (point mort, hélice).',
+  id: 'mob', icon: '🛟', title: 'Homme à la mer !', tag: 'Côtier', sailOK: true, lockSail: true,
   desc: 'Un équipier passe par-dessus bord. Réagis immédiatement et récupère-le en sécurité.',
-  learn: ['Alerte & bouée', 'Retour vers la victime', 'Approche face au vent, hélice débrayée'],
+  learn: ['Alerte & bouée', 'Retour vers la victime', 'Approche face au vent, hélice débrayée', 'À la voile : retour au près, voiles choquées'],
   env: 'day',
-  setup(m) { WAVE.amp = 0.6; G.windFrom = 240; resetPlayer(-200, 900, 180, 7, 0.58); m.fallAt = rand(9, 16); },
+  setup(m) {
+    WAVE.amp = 0.6; G.windFrom = 240; G.windKn = 14;
+    m.sailMode = P.sail && P.boat.kind === 'sail';
+    if (m.sailMode) resetPlayer(-200, 900, 180, 3, 0.8); else resetPlayer(-200, 900, 180, 7, 0.58);
+    m.fallAt = rand(9, 16);
+  },
   start(m) {
     setObjs(['Fais route vers la flottille (au sud)']); setTarget(-200, 2600, 40, 'Flottille', false); G.hideTarget = false; m.step = 1; m.t1 = G.t;
     say([
-      `On rejoint la flottille au sud. Mer un peu formée, vent de sud-ouest de 15 nœuds : <b>tout le monde se tient</b> !`,
+      m.sailMode ? `On rejoint la flottille au sud, <b>à la voile</b>, au bon plein. Mer un peu formée, vent de sud-ouest de 14 nœuds : <b>tout le monde se tient</b> !` : `On rejoint la flottille au sud. Mer un peu formée, vent de sud-ouest de 15 nœuds : <b>tout le monde se tient</b> !`,
       `Fais route au sud. Et sois vigilant·e : en mer, l'imprévu arrive vite…`
     ]);
   },
@@ -5244,7 +5517,9 @@ const M_MOB = {
       const lb = makeLifebuoy(); lb.position.set(m.v.x + 2.5, 0.1, m.v.z + 1.5); G.dyn.add(lb); m.lb = lb;
       toast('📣 « UN HOMME À LA MER ! »', 'good', 'Bouée lancée, position MOB marquée sur la carte. Un équipier ne le quitte pas des yeux.', 5000);
       Snd.horn(0.6);
-      setObjs(['Alerte « Un homme à la mer ! »', 'Fais demi-tour et reviens vers la victime', 'Approche lentement (< 3 nds à 30 m)', 'Point mort pour l\'approche finale (hélice !)', 'Stoppe près de lui et récupère-le (⚡ Action)']);
+      if (m.sailMode) setObjs(['Alerte « Un homme à la mer ! »', 'Éloigne-toi un peu, puis vire de bord pour revenir', 'Reviens au près ou au bon plein (pas au portant)', 'Choque les voiles : arrive presque arrêté (< 1,5 nds)', 'Récupère-le, de préférence sous le vent (⚡ Action)']);
+      else setObjs(['Alerte « Un homme à la mer ! »', 'Fais demi-tour et reviens vers la victime', 'Approche lentement (< 3 nds à 30 m)', 'Point mort pour l\'approche finale (hélice !)', 'Stoppe près de lui et récupère-le (⚡ Action)']);
+      m.h0 = P.h;
       objDone(0);
       setTarget(m.v.x, m.v.z, 6, 'Équipier à l\'eau', false);
     }
@@ -5255,7 +5530,10 @@ const M_MOB = {
       const tt = G.t - m.fallT;
       good('Équipier récupéré en ' + Math.round(tt) + ' s', 120);
       const rel = Math.abs(norm180(G.windFrom - P.h));
-      if (rel < 70) good('Approche face au vent', 40); else toast('Astuce : approche-toi face au vent : le bateau dérive moins et tu contrôles mieux ta vitesse.', 'info', null, 4500);
+      if (m.sailMode) {
+        const lee = (m.v.x - P.x) * hx(G.windFrom + 180) + (m.v.z - P.z) * hz(G.windFrom + 180) > -1;
+        if (lee) good('Récupéré sous le vent : le bateau dérive vers lui et l\'abrite', 40); else toast('Astuce : récupère ton équipier sous le vent du bateau : la gîte abaisse le franc-bord et le bateau dérive vers lui.', 'info', null, 5000);
+      } else if (rel < 70) good('Approche face au vent', 40); else toast('Astuce : approche-toi face au vent : le bateau dérive moins et tu contrôles mieux ta vitesse.', 'info', null, 4500);
       m.recT = tt;
       say([`Ouf ! Il est à bord, trempé mais en forme. On le sèche, on le réchauffe, et on prévient la terre si besoin (VHF canal 16).`], () => finishMission(true), { last: 'Terminer' });
     }
@@ -5264,7 +5542,7 @@ const M_MOB = {
     if (m.step === 1 && G.t - m.t1 > m.fallAt) {
       m.step = 2; m.fallT = G.t;
       const c = P.mesh.userData.crew[1]; c.visible = false;
-      const v = makeScout('#b03a2e', '#1f6b3a', true); v.rotation.x = -0.3;
+      const v = makeScout(null, null, true); v.rotation.x = -0.3;
       const vx = P.x + hx(P.h + 90) * 2.5, vz = P.z + hz(P.h + 90) * 2.5;
       G.dyn.add(v); m.v = { x: vx, z: vz, mesh: v };
       Snd.splash(); shake(0.4);
@@ -5286,6 +5564,19 @@ const M_MOB = {
       const d = dist(P.x, P.z, m.v.x, m.v.z), kn = Math.abs(P.u) / KN;
       if (d > 45 || t > 15) m.flags.away = true;
       if (!m.flags.away) return;
+      if (m.sailMode) {
+        const a = Math.abs(twaNow());
+        if (Math.abs(norm180(P.h - m.h0)) > 100 || d > 80) m.flags.turned = true;
+        if (m.flags.turned && d < 90) objDone(1);
+        if (d < 35 && a >= 35 && a <= 95) objDone(2);
+        if (d < 30 && a > 110 && kn > 2 && !m.flags.portant) { m.flags.portant = true; fault('portant', 'Approche au portant !', 'Au portant (vent arrière, grand largue), un voilier ne peut pas s\'arrêter : même voiles choquées, le vent le pousse. On revient au près ou au bon plein, et on choque les voiles pour s\'arrêter.', 40, 0); }
+        if (d < 10 && kn < 1.5 && P.thr < 0.25) objDone(3);
+        if (d < 30 && kn > 3 && !m.flags.fast) { m.flags.fast = true; fault('fast', 'Approche trop rapide (' + fmtNum(kn, 1) + ' nds)', 'À la voile, on arrive au près ou au bon plein et on choque les voiles assez tôt (↓) pour casser la vitesse : on doit s\'arrêter à côté de lui sans le dépasser.', 40, 0); }
+        if (d < 3 && kn > 2) { fault('hit', 'Tu as percuté ton équipier !', 'Approche beaucoup trop rapide. Choque les voiles bien plus tôt.', 150, 0); return finishMission(false, 'Ton équipier a été percuté… Recommence en arrivant au près, voiles choquées.'); }
+        m.canPick = d < 7.5 && kn < 1.2;
+        showPrompt(m.canPick ? 'Clique ici ou sur <b>⚡ Action</b> pour hisser ton équipier à bord' : (d < 30 ? 'Approche finale : au près, <b>choque les voiles</b> (↓) pour arriver presque arrêté' : null));
+        return;
+      }
       if (d < 70) objDone(1);
       if (d < 30 && kn < 3) objDone(2);
       if (d < 9 && Math.abs(P.thr) < 0.03) objDone(3);
@@ -5297,7 +5588,7 @@ const M_MOB = {
     }
   },
   stars(m) { const f = m.faults.length; return f === 0 && m.recT < 120 ? 3 : f <= 1 ? 2 : 1; },
-  lesson: `<h4>À retenir</h4>1) Crier « Un homme à la mer ! » 2) Lancer la bouée 3) Un équipier le montre du bras sans le quitter des yeux 4) MOB sur le GPS 5) Demi-tour, retour lent, face au vent 6) <b>Point mort près de la victime</b> 7) Récupérer par l'arrière du bord… moteur stoppé. Prévenir le CROSS (VHF 16) si besoin.`
+  lesson: `<h4>À retenir</h4>1) Crier « Un homme à la mer ! » 2) Lancer la bouée 3) Un équipier le montre du bras sans le quitter des yeux 4) MOB sur le GPS 5) Demi-tour, retour lent, face au vent 6) <b>Point mort près de la victime</b> 7) Récupérer par l'arrière du bord… moteur stoppé. Prévenir le CROSS (VHF 16) si besoin.<br><b>À la voile</b> : on s'éloigne un peu, on vire de bord, on revient au <b>près ou au bon plein</b> (jamais au portant) et on <b>choque les voiles</b> pour s'arrêter à côté de lui, de préférence <b>sous le vent</b>.`
 };
 
 /* ---------------------------------------------------------
@@ -5841,7 +6132,7 @@ function zoneTitle(big, small) {
 }
 
 /* ---------- flux de jeu ---------- */
-function hideAllOverlays() { ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi', 'leagues', 'leagueInvite'].forEach(id => $(id).classList.add('hidden')); }
+function hideAllOverlays() { ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi', 'leagues', 'leagueInvite', 'who'].forEach(id => $(id).classList.add('hidden')); }
 function launchMission(def) {
   fadeTo(() => {
     hideAllOverlays(); radioClear(); skyClear();
@@ -5930,7 +6221,7 @@ function openLessons(id) {
 
 /* ---------- initialisation ---------- */
 function bindUI() {
-  const setTotem = v => { Save.d.totem = v.slice(0, 24); Save.write(); };
+  const setTotem = v => { Save.d.totem = v.slice(0, 24); Save.write(); renderCloud(); };
   $('totemIn').addEventListener('input', e => setTotem(e.target.value));
   $('pTotem').addEventListener('input', e => setTotem(e.target.value));
   $('totemIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnStart').click(); });
@@ -5964,7 +6255,7 @@ function bindUI() {
 function boot() {
   Save.load(); Snd.on = Save.d.sound !== false;
   try {
-    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); initSplashBoat();
+    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); initSplashBoat();
     Save.d.boats = Save.d.boats || ['rib']; setBoat(Save.d.boat || 'rib', true);
     if (!Snd.on) { $('soundBtn').textContent = '🔇 Muet'; $('btnSoundMenu').textContent = '🔇 Son coupé'; }
     setEnv('day');
