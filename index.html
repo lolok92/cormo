@@ -120,6 +120,42 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 .sailStar{opacity:.22;filter:grayscale(1);margin-left:3px;font-size:.92em}.sailStar.on{opacity:1;filter:none}
 .bigStars .sailStar{font-size:.8em}
 #leagues{z-index:46}#leagueInvite{z-index:47}#who{z-index:45}
+#fishUI{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;user-select:none;-webkit-user-select:none}
+body.fishing #targetInfo,body.fishing #sky,body.fishing #prompt{display:none!important}
+#fishMain{min-width:200px;touch-action:none}#fishMain:disabled{opacity:.55}
+#fishMain.bite{background:#d64545;border-color:#a02e2e;animation:fishBite .22s infinite alternate}
+@keyframes fishBite{to{transform:scale(1.08)}}
+.fishBtns{display:flex;gap:8px;align-items:center}
+#fishScore{font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 3px #000}
+#fishMsg{font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 5px #000;min-height:24px;text-align:center;opacity:0;transition:opacity .3s}#fishMsg.on{opacity:1}
+#fishPow{width:62%;height:14px;border-radius:7px;background:#0007;border:2px solid #fff;overflow:hidden}#fishPow i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fbf71,#ffd34d,#d64545)}
+#fishBar{width:100%;display:flex;flex-direction:column;gap:5px}
+#fishTrack{position:relative;height:36px;border-radius:18px;background:linear-gradient(#2a77a8,#0f3d5c);border:3px solid #f4e9d3;overflow:hidden;box-shadow:0 4px 14px #0006}
+#fishZone{position:absolute;top:0;bottom:0;background:rgba(255,211,77,.4);border-left:3px solid #ffd34d;border-right:3px solid #ffd34d}
+#fishZone.in{background:rgba(47,191,113,.55);border-color:#2fbf71}
+#fishIcon{position:absolute;top:50%;transform:translate(-50%,-50%) scaleX(-1);font-size:23px;line-height:1}
+#fishProg{height:9px;border-radius:5px;background:#0007;overflow:hidden}#fishProg i{display:block;height:100%;width:30%;background:#2fbf71}
+#fishCard{cursor:pointer;background:#fbf5e6;color:var(--ink);border:3px solid var(--rope);border-radius:16px;padding:10px 16px 12px;text-align:center;box-shadow:0 10px 30px #0007;max-width:360px;animation:fishPop .35s}
+@keyframes fishPop{from{transform:scale(.6);opacity:0}}
+#fishCard h3{margin:2px 0;font-family:Fredoka;color:var(--navy);font-size:22px}#fishCard p{margin:6px 0;font-size:14px;line-height:1.4}
+.fcNew{display:inline-block;background:#d64545;color:#fff;font-weight:800;border-radius:8px;padding:1px 10px;font-size:13px}
+.fcMeta{font-weight:700;font-size:14px}.fcSmall{font-size:13px;color:#1f6fb0;font-weight:700;margin-top:4px}
+.fcPts{font-family:Fredoka;font-weight:700;color:var(--good);font-size:18px}.fcBonus{font-weight:800;color:#d08a00}
+.r0{color:#666}.r1{color:#6b5a35}.r2{color:#1f6fb0}.r3{color:#8a3bb0}.r4{color:#d08a00;font-weight:800}
+#isleBox{background:#fbf5e6;border:3px solid var(--rope);border-radius:16px;padding:8px 10px 10px;box-shadow:0 10px 30px #0007;width:min(440px,100%);color:var(--ink)}
+.ibHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ibHead b{font-family:Fredoka;color:var(--navy);font-size:18px}
+#ibClose{border:0;background:#0001;border-radius:8px;font-size:16px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+#ibCv{width:100%;height:auto;border-radius:10px;display:block}
+#ibItems{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:7px}#ibItems:empty{display:none}
+.ibItem{font:inherit;font-weight:800;font-size:13px;border:2px solid var(--sand2);background:#fff;border-radius:10px;padding:5px 9px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--ink)}
+.ibItem span{font-size:20px}.ibItem:disabled{opacity:.35;cursor:default}
+#ibTxt{text-align:center;font-size:13px;font-weight:700;color:#6b5a35;margin-top:5px;min-height:16px}
+body.mob #isleBox{padding:6px 8px}body.mob .ibItem{font-size:12px;padding:4px 7px}
+#fishCol{z-index:45}#fishCol .paper{width:min(760px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
+.fcHead{font-weight:700;margin-bottom:10px}.fcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.fcCell{background:#fff;border:2px solid var(--sand2);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.fcCell b{font-family:Fredoka;color:var(--navy);font-size:14px}.fcCell span{font-size:12px;color:#6b5a35}.fcCell.unk{background:#f2ede0}.fcCell.unk b{color:#999}
+body.mob #fishMain{min-width:150px;font-size:17px;padding:9px 14px}body.mob #fishCard{max-width:92vw;padding:8px 12px}body.mob #fishCard p{font-size:13px}
 #who .paper{width:min(560px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
 .whoRow{cursor:pointer}.whoRow.cur{cursor:default;border-color:var(--good);background:#f1fbf4}.whoRow svg{flex:none}
 .whoCur{font-weight:800;color:var(--good);font-size:13px}
@@ -559,6 +595,15 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div id="prompt" class="hidden"></div>
     <div id="targetInfo" class="panel hidden"></div>
     <div id="sky" class="hidden"><div class="cloud" id="skyBox"></div></div>
+    <div id="fishUI" class="hidden">
+      <div id="isleBox" class="hidden"><div class="ibHead"><b id="ibTitle"></b><button type="button" id="ibClose" title="Arrêter">✕</button></div><canvas id="ibCv" width="420" height="210"></canvas><div id="ibItems"></div><div id="ibTxt"></div></div>
+      <div id="fishCard" class="hidden"></div>
+      <div id="fishMsg"></div>
+      <div id="fishPow" class="hidden"><i></i></div>
+      <div id="fishBar" class="hidden"><div id="fishTrack"><div id="fishZone"></div><div id="fishIcon">🐟</div></div><div id="fishProg"><i></i></div></div>
+      <div class="fishBtns"><button type="button" class="btn sec" id="fishColBtn" title="Ma collection">📖</button><button type="button" class="btn green big" id="fishMain">🎣 Lancer</button><button type="button" class="btn sec" id="fishWalk" title="Se promener sur l'île">🚶</button><button type="button" class="btn sec" id="fishBack" title="Rembarquer">🚤</button></div>
+      <div id="fishScore"></div>
+    </div>
   </div>
   <div id="infoCard" class="panel hidden"></div>
   <div id="instruments" class="panel">
@@ -625,6 +670,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <button class="btn green" id="pResume">▶ Reprendre</button>
     <button class="btn sec" id="pAbort">🏳 Quitter ce défi</button>
     <button class="btn sec" id="pLessons">📘 Fiches de révision</button>
+    <button class="btn sec fishColOpen hidden" id="pFish">🎣 Ma collection</button>
     <button class="btn sec" id="btnSoundMenu">🔊 Son activé</button>
     <button class="btn sec" id="pLeader">🏆 Classement</button>
     <button class="btn sec leaguesOpen">🏅 Ligues</button>
@@ -724,6 +770,12 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   <h2>🏅 Invitation</h2>
   <p>On t'invite à rejoindre la ligue <b id="lgInvName"></b> pour comparer vos scores !</p>
   <div class="btnRow"><button class="btn sec" id="lgInvNo">Non merci</button><button class="btn green" id="lgInvYes">Rejoindre la ligue</button></div>
+</div></div>
+<!-- COLLECTION DE PÊCHE -->
+<div id="fishCol" class="overlay dim hidden"><div class="paper">
+  <h2>🎣 Ma collection</h2>
+  <div id="fishColBody"></div>
+  <div class="btnRow"><button type="button" class="btn sec" id="fishColClose">Fermer ✕</button></div>
 </div></div>
 <!-- QUI JOUE ? -->
 <div id="who" class="overlay dim hidden"><div class="paper">
@@ -2256,6 +2308,9 @@ function buildWorld() {
     for (let i = 0; i < r / 5; i++) { const a = rand(0, 6.28), rr = rand(5, r - 12); trees.push([x + Math.cos(a) * rr, 7, z + Math.sin(a) * rr, rand(0.8, 1.3)]); }
   });
 
+  /* --- l'Île au Poisson --- */
+  buildFishIsland(trees);
+
   /* --- arbres du continent --- */
   for (let i = 0; i < 360; i++) {
     const x = rand(-2400, 2400), z = rand(-1900, -900);
@@ -2395,6 +2450,7 @@ function onKey(k, e) {
   if (G.state !== 'play') return;
   if (G.pausedMenu) return;
   if (k === 'enter') { radioNext(); return; }
+  if (fishKey(k, e)) return;
   if (k >= '1' && k <= '4') { skyKey(+k - 1); return; }
   const m = G.mission;
   switch (k) {
@@ -2701,6 +2757,7 @@ function showPrompt(txt) { const p = $('prompt'); if (txt) { p.innerHTML = txt; 
 const _v = new THREE.Vector3();
 function snapCamera() { updateCamera(1, true); }
 function updateCamera(dt, snap = false) {
+  if (FISH.on) { fishCamera(dt, snap); return; }
   const c = G.cam;
   if (!c.drag && G.rt - c.lastDrag > 2.5 && c.mode !== 1) c.yaw *= Math.max(0, 1 - dt * 0.8);
   const k = snap ? 1 : 1 - Math.exp(-dt * 5);
@@ -2887,6 +2944,7 @@ function drawChart(g, W, H, cx, cz, scale, big) {
   for (const l of WORLD.lands) {
     g.beginPath(); l.pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.closePath();
     g.fillStyle = l.kind === 'pontoon' ? '#9b6b3f' : '#f3e3b0'; g.fill(); g.strokeStyle = '#6d5f3d'; g.lineWidth = big ? 1.5 : 1.2; g.stroke();
+    if (l.eye) { g.fillStyle = '#1b2b3b'; g.beginPath(); g.arc(X(l.eye[0]), Y(l.eye[1]), Math.max(1.6, 7 / scale), 0, 7); g.fill(); }
   }
   // zones
   for (const f of WORLD.forbidden) {
@@ -2913,7 +2971,7 @@ function drawChart(g, W, H, cx, cz, scale, big) {
     const px = NM * 0.25 / scale; g.fillStyle = '#0b2545'; g.fillRect(W - 30 - px, H - 34, px, 6); g.fillText('0,25 mille (463 m)', W - 30 - px, H - 40);
     // noms
     g.font = 'bold 14px Fredoka, sans-serif'; g.fillStyle = '#6d5f3d';
-    [['Port-Louvet', 0, -1150], ["Île aux Mouettes", -800, 150], ['Roches du Loup', 450, 95], ['Anse aux Phoques', -720, -930], ['Basse du Héron', 150, 690]].forEach(n => { g.textAlign = 'center'; g.fillText(n[0], X(n[1]), Y(n[2])); });
+    [['Port-Louvet', 0, -1150], ["Île aux Mouettes", -800, 150], ['Roches du Loup', 450, 95], ['Anse aux Phoques', -720, -930], ['Basse du Héron', 150, 690], ['Île au Poisson', -1250, 390]].forEach(n => { g.textAlign = 'center'; g.fillText(n[0], X(n[1]), Y(n[2])); });
     g.textAlign = 'left';
   }
   // bouées
@@ -4055,7 +4113,8 @@ const LB_MODES = [
   { id: 'arcade', icon: '⚡', label: 'Arcade', unit: 'pts' },
   { id: 'etoiles', icon: '⭐', label: 'Étoiles', unit: '★' },
   { id: 'crews', icon: '🚩', label: 'Équipages', unit: '★' },
-  { id: 'groups', icon: '🏕', label: 'Groupes', unit: '★' }
+  { id: 'groups', icon: '🏕', label: 'Groupes', unit: '★' },
+  { id: 'peche', icon: '🏝', label: 'Île', unit: 'pts', secret: true }
 ];
 function lbKeyIsSecret(k) {
   if (/^sb_secret_/.test(k)) return true;
@@ -4147,7 +4206,7 @@ function renderLeagueBar() {
 async function renderLeader() {
   const mode = LB_MODES.find(x => x.id === LB_TAB) || LB_MODES[0];
   renderLeagueBar();
-  $('lbTabs').innerHTML = LB_MODES.map(x => `<button type="button" class="${x.id === mode.id ? 'on' : ''}" data-lb="${x.id}">${x.icon} ${x.label}</button>`).join('');
+  $('lbTabs').innerHTML = LB_MODES.filter(x => !x.secret || Save.d.fish || Save.d.camp).map(x => `<button type="button" class="${x.id === mode.id ? 'on' : ''}" data-lb="${x.id}">${x.icon} ${x.label}</button>`).join('');
   const L = Save.d.lbLocal || {};
   const mine = mode.id === 'crews' || mode.id === 'groups' ? '' : `<div class="lbMine">Ton record sur cet appareil : <b>${L[mode.id === 'etoiles' ? 'etoiles' : mode.id] || (mode.id === 'etoiles' ? lbTotalStars() : 0)} ${mode.unit}</b></div>`;
   const body = $('lbBody');
@@ -5074,6 +5133,802 @@ function bindPlayers() {
   renderCloud();
   setTimeout(cloudPull, 600);
 }
+
+/* =========================================================
+   L'ÎLE AU POISSON : on accoste au ponton, les scouts sautent
+   à terre et pêchent. Collection de prises, quelques points.
+   (volontairement pas expliqué dans le jeu : à découvrir !)
+   ========================================================= */
+const FI = { x: -1250, z: 450, A: 95, B: 46 };
+const FDOCK = [[-1128, 448.4, -1092.5, 451.6], [-1092.5, 443, -1089.5, 457]];   // ponton : [x0, z0, x1, z1]
+function fishPoly(g) {
+  const { x, z, A, B } = FI, a = A + g, pts = [];
+  for (let d = -150; d <= 150; d += 7.5) {
+    const r = d * D2R, nose = 1 + 0.12 * Math.pow(Math.cos(r / 2), 12);
+    const fin = d > -125 && d < -35 ? 0.32 * Math.sin((d + 125) / 90 * Math.PI) : 0;   // nageoire dorsale
+    const pec = d > 60 && d < 110 ? 0.14 * Math.sin((d - 60) / 50 * Math.PI) : 0;      // nageoire ventrale
+    pts.push([x + Math.cos(r) * a * nose, z + Math.sin(r) * (B + g) * (1 + fin + pec)]);
+  }
+  pts.push([x - A - 78 - g, z + 64 + g], [x - A - 40 + g * 0.4, z], [x - A - 78 - g, z - 64 - g]);
+  return pts;
+}
+const FCAMP = { x: -1255, z: 452 };
+function fishPole(p, a, b, r = 0.09, mat) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), L = A.distanceTo(B);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.85, r, L, 6), mat || mstd('#a5794b'));
+  m.position.copy(A).add(B).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+  p.add(m); return m;
+}
+function fishLash(p, x, y, z) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.04, 5, 10), mstd('#e8dcc0')); t.position.set(x, y, z); t.rotation.x = Math.PI / 2; p.add(t); }
+function buildFishIsland(trees) {
+  FISH.beachMesh = addLand(fishPoly(14), 2.6, '#e8d6a8', '#d7c08c', { name: "l'Île au Poisson" });
+  WORLD.lands[WORLD.lands.length - 1].eye = [FI.x + FI.A * 0.66, FI.z - FI.B * 0.22];
+  FISH.bodyMesh = addLand(fishPoly(0), 2, '#7fae5a', '#8f8373', { bevel: true, noCollide: true });
+  FISH.walkPts = fishPoly(12); FISH.obs = [];
+  const obs = (x, z, r) => FISH.obs.push({ x, z, r });
+  const ey = WORLD.lands.find(l => l.eye).eye, top = 2.06, C = FCAMP;
+  FISH.eye = { x: ey[0], z: ey[1] }; obs(ey[0] + 1, ey[1], 9.5);
+  // l'œil : une mare
+  const e1 = new THREE.Mesh(new THREE.CircleGeometry(9, 24), mstd('#f4f1ea')); e1.rotation.x = -Math.PI / 2; e1.position.set(ey[0], top, ey[1]); scene.add(e1);
+  const e2 = new THREE.Mesh(new THREE.CircleGeometry(5, 20), mstd('#1d4f73')); e2.rotation.x = -Math.PI / 2; e2.position.set(ey[0] + 1.5, top + 0.02, ey[1]); scene.add(e2);
+  // arbres (pas dans la clairière du camp)
+  const inner = fishPoly(-8);
+  for (let i = 0; i < 40; i++) {
+    const x = FI.x + rand(-95, 30), z = FI.z + rand(-40, 40);
+    if (dist(x, z, C.x, C.z) < 34 || dist(x, z, ey[0], ey[1]) < 16 || !pip(x, z, inner)) continue;
+    trees.push([x, 2, z, rand(0.7, 1.2)]); obs(x, z, 0.9);
+  }
+  const g = new THREE.Group(); scene.add(g);
+  // feu de camp
+  const fire = new THREE.Group(); fire.position.set(C.x, top, C.z); g.add(fire);
+  for (let i = 0; i < 4; i++) { const l = add(fire, new THREE.CylinderGeometry(0.12, 0.12, 1.6, 5), mstd('#5a3b22'), 0, 0.15, 0); l.rotation.z = Math.PI / 2; l.rotation.y = i * Math.PI / 4; }
+  for (let i = 0; i < 9; i++) add(fire, new THREE.DodecahedronGeometry(0.3, 0), mstd('#777'), Math.cos(i / 9 * 6.28) * 1.15, 0.1, Math.sin(i / 9 * 6.28) * 1.15);
+  const flames = [];
+  for (let i = 0; i < 3; i++) flames.push(add(fire, new THREE.ConeGeometry(0.4 - i * 0.1, 1.3 - i * 0.2, 6), new THREE.MeshBasicMaterial({ color: ['#ff6a00', '#ffb000', '#fff070'][i] }), 0, 0.7, 0));
+  WORLD.fires.push(flames);
+  const fl = new THREE.PointLight('#ff8a2a', 1.2, 30, 2); fl.position.set(C.x, top + 2.5, C.z); scene.add(fl);
+  obs(C.x, C.z, 1.7);
+  for (let i = 0; i < 4; i++) {   // rondins pour la veillée
+    const a = i / 4 * 6.28 + 0.4, lg = add(g, new THREE.CylinderGeometry(0.3, 0.3, 2.6, 6), mstd('#7a5432'), C.x + Math.cos(a) * 4.6, top + 0.3, C.z + Math.sin(a) * 4.6);
+    lg.rotation.z = Math.PI / 2; lg.rotation.y = -a + Math.PI / 2; obs(C.x + Math.cos(a) * 4.6, C.z + Math.sin(a) * 4.6, 1.2);
+  }
+  // tentes de patrouille, ouvertes vers le feu
+  ['#3f7d3a', '#c27a2c', '#2f5d8a', '#8a3b2e'].forEach((col, i) => {
+    const a = Math.PI * (0.95 + i * 0.27), x = C.x + Math.cos(a) * 15, z = C.z + Math.sin(a) * 15, t = makeTent(col);
+    t.position.set(x, top, z); t.rotation.y = Math.atan2(C.x - x, C.z - z); g.add(t); obs(x, z, 2.4);
+  });
+  // froissartage : table de patrouille
+  { const tx = C.x + 13, tz = C.z + 9, T = new THREE.Group(); T.position.set(tx, top, tz); T.rotation.y = 0.3; g.add(T);
+    for (const sx of [-1.3, 1.3]) for (const sz of [-0.75, 0.75]) { fishPole(T, [sx, 0, sz], [sx * 1.05, 1.15, sz], 0.08); fishLash(T, sx * 1.04, 0.95, sz); }
+    for (const sz of [-0.75, 0.75]) fishPole(T, [-1.6, 0.95, sz], [1.6, 0.95, sz], 0.07);
+    for (let k = -6; k <= 6; k++) fishPole(T, [k * 0.2, 1.0, -0.95], [k * 0.2, 1.0, 0.95], 0.085, mstd('#b98b5a'));
+    for (const sz of [-1.6, 1.6]) { fishPole(T, [-1.5, 0.45, sz], [1.5, 0.45, sz], 0.08); for (const sx of [-1.3, 1.3]) fishPole(T, [sx, 0, sz * 0.47], [sx, 0.45, sz], 0.06); }
+    obs(tx, tz, 2.6); }
+  // froissartage : vaisselier sur trépied
+  { const vx = C.x + 12, vz = C.z - 11, V = new THREE.Group(); V.position.set(vx, top, vz); g.add(V);
+    const feet = [0, 1, 2].map(i => [Math.cos(i * 2.094) * 1.1, 0, Math.sin(i * 2.094) * 1.1]);
+    for (const f of feet) fishPole(V, f, [0, 2.6, 0], 0.07); fishLash(V, 0, 2.35, 0);
+    for (const h of [0.7, 1.4]) { const k = 1 - h / 2.6; const s = new THREE.Mesh(new THREE.CylinderGeometry(1.1 * k, 1.1 * k, 0.06, 3), mstd('#b98b5a')); s.position.y = h; V.add(s); }
+    add(V, new THREE.CylinderGeometry(0.15, 0.12, 0.25, 8), mstd('#c8102e'), 0.3, 0.86, 0); add(V, new THREE.CylinderGeometry(0.18, 0.18, 0.12, 8), mstd('#888'), -0.2, 1.48, 0.1);
+    obs(vx, vz, 1.6); }
+  // mât des couleurs avec le fanion de l'équipage
+  { const mx = C.x - 16, mz = C.z - 9;
+    fishPole(g, [mx, top, mz], [mx, top + 8, mz], 0.1, mstd('#e8e0d0'));
+    for (let i = 0; i < 3; i++) { const a = i * 2.094; fishPole(g, [mx + Math.cos(a) * 1.6, top, mz + Math.sin(a) * 1.6], [mx, top + 2.4, mz], 0.06); }
+    fishLash(g, mx, top + 2.3, mz);
+    const f = makeFlag(crewFlagTex(), 1.8, 0.95); f.position.set(mx, top + 7.4, mz); g.add(f); WORLD.fishFlag = f; obs(mx, mz, 1.8); }
+  // portique d'entrée au bout du ponton
+  { const px = -1157, pz = 450, P2 = new THREE.Group(); P2.position.set(px, 0, pz); g.add(P2);
+    for (const s of [-1, 1]) { fishPole(P2, [0, top - 0.3, s * 2.4], [0, top + 4.2, s * 2.1], 0.12); fishPole(P2, [-1.2, top - 0.3, s * 3.2], [0, top + 2.8, s * 2.2], 0.08); fishPole(P2, [1.2, top - 0.3, s * 3.2], [0, top + 2.8, s * 2.2], 0.08); fishLash(P2, 0, top + 2.7, s * 2.2); obs(px, pz + s * 2.6, 0.9); }
+    fishPole(P2, [0, top + 3.9, -3.2], [0, top + 3.9, 3.2], 0.1); fishLash(P2, 0, top + 3.9, 2.2); fishLash(P2, 0, top + 3.9, -2.2);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.9), new THREE.MeshBasicMaterial({ map: textTex('⚜ CAMP DU POISSON ⚜', 512, 128, '#f4e9d3', '#1f4d2b', 'bold 44px Fredoka, sans-serif'), side: THREE.DoubleSide }));
+    sg.position.set(0.15, top + 3.35, 0); sg.rotation.y = Math.PI / 2; P2.add(sg); }
+  // cabane de pêcheur et casiers
+  const hut = makeHouse(5, 4, 3, '#2f5d8a', '#e9dcc3'); hut.position.set(-1205, top, 476); hut.rotation.y = 0.2; scene.add(hut); obs(-1205, 476, 3.6);
+  const pot = mstd('#6b4a2b');
+  for (let i = 0; i < 4; i++) { const c = add(scene, new THREE.CylinderGeometry(0.5, 0.6, 0.6, 8, 1, true), pot, -1140 + i * 1.3, 0.9, 441 + (i % 2)); c.material.side = THREE.DoubleSide; }
+  // ponton
+  const wood = mstd('#9b6b3f');
+  add(scene, new THREE.BoxGeometry(44, 0.5, 3), wood, -1114, 0.6, 450);
+  add(scene, new THREE.BoxGeometry(3, 0.5, 14), wood, -1091, 0.6, 450);
+  for (let x = -1126; x <= -1094; x += 6.5) for (const s of [-1.8, 1.8]) add(scene, new THREE.CylinderGeometry(0.18, 0.18, 3, 5), mstd('#6b4a2b'), x, 0.3, 450 + s);
+  for (const [x0, z0, x1, z1] of FDOCK) WORLD.lands.push({ pts: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], name: 'le ponton', kind: 'pontoon' });
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshBasicMaterial({ map: textTex('🎣 🐟', 256, 128, '#f4e9d3', '#2f5d8a', 'bold 64px sans-serif'), side: THREE.DoubleSide }));
+  sg.position.set(-1131, 2.4, 446.8); sg.rotation.y = Math.PI / 2; scene.add(sg);
+  add(scene, new THREE.CylinderGeometry(0.08, 0.08, 1.8, 5), wood, -1131, 1.3, 446.8);
+  campSetupWorld(flames, fl);
+}
+
+/* ---------- les espèces ---------- */
+// r : 0 déchet · 1 commun · 2 peu commun · 3 rare · 4 légendaire · min : taille minimale de capture (cm)
+const FISHES = [
+  { id: 'maquereau', n: 'Maquereau', r: 1, s: [18, 42], min: 20, c1: '#2f6f8f', c2: '#a9dbe3', sh: 'fish', p: 'stripes', f: "Il chasse en bancs près de la surface : le roi de la pêche d'été." },
+  { id: 'lieu', n: 'Lieu jaune', r: 1, s: [20, 60], min: 30, c1: '#8a7a3a', c2: '#d9c779', sh: 'fish', f: "Sa mâchoire inférieure dépasse : il guette ses proies près des roches." },
+  { id: 'vieille', n: 'Vieille', r: 1, s: [15, 45], c1: '#3f8a4a', c2: '#e0703a', sh: 'fish', h: 14, p: 'spots', f: "Ce labre multicolore vit dans les algues. Elle naît femelle et peut devenir mâle !" },
+  { id: 'chinchard', n: 'Chinchard', r: 1, s: [12, 35], min: 15, c1: '#5f7f95', c2: '#d5e1e8', sh: 'fish', f: "Une rangée d'écailles dures court tout le long de son flanc." },
+  { id: 'gobie', n: 'Gobie', r: 1, s: [5, 12], c1: '#8b7d5a', c2: '#c9b98a', sh: 'fish', h: 9, p: 'spots', f: "Ses nageoires ventrales forment une ventouse : il se colle aux rochers." },
+  { id: 'bar', n: 'Bar (loup)', r: 2, s: [25, 78], min: 42, c1: '#7d8c99', c2: '#e6ebef', sh: 'fish', f: "Le prédateur star de nos côtes. Taille minimale : 42 cm, sinon on le relâche." },
+  { id: 'daurade', n: 'Daurade royale', r: 2, s: [18, 50], min: 23, c1: '#9aa6ad', c2: '#f2c200', sh: 'fish', h: 15, p: 'band', f: "Le bandeau doré entre ses yeux lui a donné son nom." },
+  { id: 'orphie', n: 'Orphie', r: 2, s: [30, 75], c1: '#2f7a6a', c2: '#cfe9e2', sh: 'long', f: "Ses arêtes sont… vertes ! Elle bondit hors de l'eau quand on la ferre." },
+  { id: 'mulet', n: 'Mulet', r: 2, s: [25, 60], c1: '#5d6d78', c2: '#c3ccd2', sh: 'fish', p: 'stripes', f: "Il broute les algues des ports. Très méfiant, il boude souvent les appâts." },
+  { id: 'seiche', n: 'Seiche', r: 2, s: [10, 30], c1: '#9c7b5c', c2: '#e9d8c4', sh: 'squid', f: "Ce n'est pas un poisson mais un mollusque ! Elle crache de l'encre." },
+  { id: 'rouget', n: 'Rouget barbet', r: 2, s: [10, 32], min: 15, c1: '#d0564a', c2: '#f4c2a5', sh: 'fish', f: "Ses deux barbillons lui servent à fouiller le sable." },
+  { id: 'sole', n: 'Sole', r: 3, s: [18, 42], min: 24, c1: '#8b6f4e', c2: '#c8ad86', sh: 'flat', f: "Ses deux yeux sont du même côté : elle vit posée sur le fond." },
+  { id: 'turbot', n: 'Turbot', r: 3, s: [25, 60], min: 30, c1: '#6f6a55', c2: '#a89f7d', sh: 'flat', h: 22, p: 'spots', f: "Un poisson plat qui change de couleur pour se cacher sur le sable." },
+  { id: 'stpierre', n: 'Saint-Pierre', r: 3, s: [20, 50], c1: '#a19470', c2: '#e3d9b8', sh: 'fish', h: 19, p: 'dot', f: "La tache noire sur son flanc serait l'empreinte du pouce de saint Pierre." },
+  { id: 'congre', n: 'Congre', r: 3, s: [60, 160], c1: '#3d4a52', c2: '#9aa5ab', sh: 'long', f: "Il se cache dans les épaves et les trous de rochers. Gare aux dents !" },
+  { id: 'raie', n: 'Raie bouclée', r: 3, s: [40, 90], c1: '#8f7b5f', c2: '#d3c2a2', sh: 'ray', p: 'spots', f: "Son dos est hérissé de petites épines en forme de boucles." },
+  { id: 'bouteille', n: 'Bouteille à la mer', r: 3, s: [30, 30], c1: '#3e8f5c', c2: '#f4ecd2', sh: 'bottle', junk: true, f: "Un message à l'intérieur : « Toujours prêt ! », signé un scout marin de 1952." },
+  { id: 'lune', n: 'Poisson-lune', r: 4, s: [80, 180], c1: '#8d9aa3', c2: '#dfe5e8', sh: 'round', f: "Le plus lourd des poissons osseux : il peut dépasser 2 tonnes !" },
+  { id: 'thon', n: 'Thon rouge', r: 4, s: [100, 230], c1: '#1f3b5c', c2: '#c9d6e0', sh: 'fish', p: 'fins', f: "Il dépasse les 70 km/h : un vrai sous-marin de course." },
+  { id: 'botte', n: 'Vieille botte', r: 0, s: [28, 28], c1: '#2f3a2a', c2: '#5b6b4a', sh: 'boot', junk: true, f: "Un déchet de moins dans la mer. Bien joué, éco-matelot ! ♻️" }
+];
+const FRAR = ['déchet', 'commun', 'peu commun', 'rare', 'légendaire'];
+const FPTS = [4, 6, 15, 40, 120];
+
+function fishSVG(f, w = 90, known = true) {
+  const c1 = known ? f.c1 : '#5a6a7c', c2 = known ? f.c2 : '#5a6a7c', h = f.h || 11, op = known ? 1 : 0.35;
+  let b = '';
+  const eye = (x, y) => known ? `<circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/><circle cx="${x + 0.6}" cy="${y}" r="1.4" fill="#111"/>` : '';
+  switch (f.sh) {
+    case 'long': b = `<path d="M6 25 L14 19 L14 31 Z" fill="${c1}"/><ellipse cx="52" cy="25" rx="42" ry="5.5" fill="${c1}"/><ellipse cx="52" cy="27" rx="38" ry="2.6" fill="${c2}"/>${f.id === 'orphie' ? `<path d="M92 24 L99 25 L92 26 Z" fill="${c1}"/>` : ''}${eye(84, 23.5)}`; break;
+    case 'flat': b = `<ellipse cx="48" cy="25" rx="34" ry="${h + 6}" fill="${c2}"/><ellipse cx="48" cy="25" rx="30" ry="${h + 2}" fill="${c1}"/><path d="M12 25 L3 18 L3 32 Z" fill="${c1}"/>${eye(70, 19)}${eye(74, 26)}`; break;
+    case 'ray': b = `<path d="M50 4 L90 24 L50 40 L10 24 Z" fill="${c1}"/><path d="M50 40 L50 49" stroke="${c1}" stroke-width="2.5"/>${known ? '<circle cx="44" cy="14" r="2" fill="#111"/><circle cx="56" cy="14" r="2" fill="#111"/>' : ''}`; break;
+    case 'round': b = `<path d="M50 2 L58 14 L42 14 Z M50 48 L58 36 L42 36 Z" fill="${c1}"/><ellipse cx="50" cy="25" rx="24" ry="17" fill="${c1}"/><ellipse cx="52" cy="30" rx="18" ry="8" fill="${c2}"/><rect x="25" y="16" width="5" height="18" rx="2" fill="${c2}"/>${eye(64, 21)}`; break;
+    case 'squid': b = `<ellipse cx="40" cy="25" rx="27" ry="12" fill="${c1}"/><ellipse cx="40" cy="25" rx="29" ry="14" fill="none" stroke="${c2}" stroke-width="2.5"/>${[18, 21, 24, 27, 30, 33].map((y, i) => `<path d="M66 ${y + 2} Q82 ${y + (i - 2.5) * 2} 92 ${y + (i - 2.5) * 3}" stroke="${c1}" stroke-width="2" fill="none"/>`).join('')}${eye(60, 21)}`; break;
+    case 'boot': b = `<path d="M30 4 L52 4 L52 30 L84 34 Q92 36 90 46 L28 46 Z" fill="${c1}"/><rect x="28" y="40" width="62" height="6" fill="${c2}"/><rect x="28" y="4" width="24" height="5" fill="${c2}"/>`; break;
+    case 'bottle': b = `<g transform="rotate(-18 50 25)"><rect x="18" y="14" width="50" height="22" rx="7" fill="${c1}" opacity=".85"/><rect x="66" y="20" width="16" height="10" fill="${c1}" opacity=".85"/><rect x="81" y="19" width="6" height="12" fill="#8a5a2b"/>${known ? `<rect x="28" y="19" width="28" height="12" fill="${c2}" transform="rotate(4 42 25)"/>` : ''}</g>`; break;
+    default:
+      b = `<path d="M18 25 L3 ${25 - h} L8 25 L3 ${25 + h} Z" fill="${c1}"/><path d="M40 ${25 - h + 1} Q50 ${25 - h - 9} 62 ${25 - h + 2} Z" fill="${c1}"/><ellipse cx="50" cy="25" rx="34" ry="${h}" fill="${c1}"/><ellipse cx="52" cy="${25 + h * 0.35}" rx="28" ry="${h * 0.5}" fill="${c2}"/>`;
+      if (known && f.p === 'stripes') for (let i = 0; i < 6; i++) b += `<path d="M${30 + i * 7} ${25 - h + 2} q3 5 0 ${h * 0.7}" stroke="#163042" stroke-width="1.6" fill="none" opacity=".7"/>`;
+      if (known && f.p === 'spots') for (let i = 0; i < 8; i++) b += `<circle cx="${28 + (i * 37) % 44}" cy="${25 - h * 0.4 + (i * 13) % (h * 0.9)}" r="1.7" fill="${c2}" opacity=".85"/>`;
+      if (known && f.p === 'band') b += `<rect x="72" y="${25 - h + 2}" width="4" height="${h * 0.9}" rx="2" fill="${c2}"/>`;
+      if (known && f.p === 'dot') b += `<circle cx="50" cy="23" r="4" fill="#111"/>`;
+      if (known && f.p === 'fins') b += `<path d="M66 ${25 - h} l4 -5 l2 5 M30 ${25 + h} l3 4 l3 -4" stroke="${c2}" stroke-width="2" fill="none"/>`;
+      if (known && f.id === 'rouget') b += `<path d="M83 29 l6 4 M83 30 l5 6" stroke="${c1}" stroke-width="1.2"/>`;
+      b += eye(74, 22);
+  }
+  return `<svg viewBox="0 0 100 50" width="${w}" height="${w / 2}" style="opacity:${op}" aria-hidden="true">${b}</svg>`;
+}
+
+/* ---------- état ---------- */
+const FISH = { on: false, ph: 'off', t: 0, men: [], rod: null, line: null, bob: null, hold: false, gone: false };
+function fishSave() { return (Save.d.fish = Save.d.fish || { pts: 0, n: 0, c: {} }); }
+function fishDockDist(x, z) {
+  let best = 1e9;
+  for (const [x0, z0, x1, z1] of FDOCK) { const dx = Math.max(x0 - x, 0, x - x1), dz = Math.max(z0 - z, 0, z - z1); best = Math.min(best, Math.hypot(dx, dz)); }
+  return best;
+}
+/* appelé par la navigation libre : renvoie true quand la pêche a la main */
+function fishHub(m, dt) {
+  if (FISH.on) { fishUpdate(dt); return true; }
+  const ok = dist(P.x, P.z, -1110, 450) < 60 && fishDockDist(P.x, P.z) < P.mesh.userData.beam / 2 + 4.5 && Math.abs(P.u) / KN < 1.5;
+  if (ok !== !!m.fishDock) { m.fishDock = ok; m.near = undefined; showPrompt(ok ? '⚓ Débarquer sur le ponton' : null); }
+  return ok;
+}
+
+/* ---------- balade sur l'île ---------- */
+const _fray = new THREE.Raycaster(), _fdown = new THREE.Vector3(0, -1, 0);
+const FWALK = [[-1137, 448.4, -1092.5, 451.6], [-1092.5, 443, -1089.5, 457]];   // ponton côté piétons (jusqu'à la plage)
+function fishOnDock(x, z, m = 0) { return FWALK.some(([x0, z0, x1, z1]) => x > x0 - m && x < x1 + m && z > z0 - m && z < z1 + m); }
+function fishGroundY(x, z) {
+  if (fishOnDock(x, z)) return 0.85;
+  _fray.set(new THREE.Vector3(x, 30, z), _fdown);
+  const h = _fray.intersectObjects([FISH.bodyMesh, FISH.beachMesh], false)[0];
+  return h ? h.point.y : 0.6;
+}
+function fishWalkable(x, z) {
+  if (!(fishOnDock(x, z) || pip(x, z, FISH.walkPts))) return false;
+  return !FISH.obs.some(o => dist(x, z, o.x, o.z) < o.r);
+}
+function fishNearDock(w) { const p = (w || FISH.men[0]).mesh.position; return fishOnDock(p.x, p.z, 7); }
+function fishStroll() {
+  FISH.ph = 'stroll'; FISH.wh = 270; FISH.trail = [];
+  if (FISH.rod) FISH.rod.visible = false; if (FISH.rod2) FISH.rod2.visible = false;
+  const p = FISH.men[0].mesh.position; FISH.wh = fishOnDock(p.x, p.z) ? 270 : FISH.wh;
+  fishSetUI();
+}
+function fishStrollStep(dt) {
+  const k = G.keys, men = FISH.men, w = men[0].mesh, p = w.position;
+  const fw = (k.ArrowUp ? 1 : 0) - (k.ArrowDown ? 0.6 : 0), tr = (k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0);
+  FISH.wh = norm360(FISH.wh + tr * 150 * dt);
+  const sp = 3.4 * fw * dt, nx = p.x + hx(FISH.wh) * sp, nz = p.z + hz(FISH.wh) * sp;
+  let moved = false;
+  if (fw && fishWalkable(nx, nz)) { p.x = nx; p.z = nz; moved = true; }
+  else if (fw && fishWalkable(nx, p.z)) { p.x = nx; moved = true; }
+  else if (fw && fishWalkable(p.x, nz)) { p.z = nz; moved = true; }
+  w.rotation.y = Math.atan2(hx(FISH.wh), hz(FISH.wh));
+  p.y = fishGroundY(p.x, p.z) + (moved ? Math.abs(Math.sin(G.rt * 9)) * 0.07 : 0);
+  const tl = FISH.trail, last = tl[tl.length - 1];
+  if (!last || dist(last.x, last.z, p.x, p.z) > 0.3) { tl.push({ x: p.x, z: p.z }); if (tl.length > 60) tl.shift(); }
+  // les copains suivent
+  men.slice(1).forEach((f, i) => {
+    const q = f.mesh.position, tg = tl[Math.max(0, tl.length - 1 - (i + 1) * 6)]; if (!tg) return;
+    const dx = tg.x - q.x, dz = tg.z - q.z, d = Math.hypot(dx, dz);
+    if (d > 0.4) { const s = Math.min(d - 0.3, 3.8 * dt); q.x += dx / d * s; q.z += dz / d * s; f.mesh.rotation.y = Math.atan2(dx, dz); q.y = fishGroundY(q.x, q.z) + Math.abs(Math.sin(G.rt * 9 + i)) * 0.06; }
+  });
+  // le feu crépite quand on s'en approche
+  if (dist(p.x, p.z, FCAMP.x, FCAMP.z) < 9 && Math.random() < dt * 6) Snd.tone(rand(1800, 3200), 0.02, 'square', 0.012);
+  const near = fishNearDock(), spot = campSpot();
+  if (near !== FISH.nearDock || spot !== FISH.spot) { FISH.nearDock = near; FISH.spot = spot; fishSetUI(); }
+}
+
+/* ---------- débarquer / rembarquer ---------- */
+const _fv = new THREE.Vector3();
+function fishLand(m) {
+  if (FISH.on) return;
+  Snd.init(); showPrompt(null); m.fishDock = false; skyClear(); G.warp = 1; updateWarpBtn();
+  FISH.on = true; FISH.sail = P.sail; if (P.sail) setSail(false, true);
+  P.locked = true; P.thr = 0; P.cruise = 0; P.rud = 0;
+  FISH.bx = P.x; FISH.bz = P.z; FISH.dz = P.z > 450 ? -1 : 1;   // on pêche du côté opposé au bateau
+  const dz = FISH.dz, Y = 0.85;
+  const spots = [{ x: -1103, z: 450 + dz * 1.0, ry: dz > 0 ? 0 : Math.PI }, { x: -1090.6, z: 450 - dz * 3, ry: Math.PI / 2 }, { x: -1106.5, z: 450 + dz * 0.6, ry: dz > 0 ? 0.5 : Math.PI - 0.5 }];
+  FISH.men = P.mesh.userData.crew.map((c, i) => {
+    c.getWorldPosition(_fv); const s = makeScout(); s.position.copy(_fv); s.rotation.y = -P.h * D2R + Math.PI; scene.add(s); c.visible = false;
+    const land = { x: clamp(P.x + (i - 1) * 2, -1124, -1095), z: 450 + (P.z > 450 ? 0.7 : -0.7) };
+    return { mesh: s, from: _fv.clone(), land, spot: spots[i], t: -i * 0.35 };
+  });
+  FISH.ph = 'jump'; FISH.t = 0; FISH.camT = 0;
+  fishBuildGear();
+  $('fishUI').classList.remove('hidden'); document.body.classList.add('fishing'); fishSetUI();
+  Snd.splash && Snd.tone(300, 0.12, 'sine', 0.08, 120);
+}
+function fishLeave() {
+  if (!FISH.on || FISH.ph === 'back') return;
+  if (FISH.ph === 'stroll' && !FISH.nearDock) return fishMsg('Retourne au ponton pour rembarquer.');
+  FISH.ph = 'back'; FISH.t = 0; fishSetUI();
+  FISH.men.forEach((w, i) => { w.from = w.mesh.position.clone(); w.t = -i * 0.25; });
+  if (FISH.bob) FISH.bob.visible = false; if (FISH.line) FISH.line.visible = false; if (FISH.fishMesh) { scene.remove(FISH.fishMesh); FISH.fishMesh = null; }
+  if (islePts() > (Save.d.lbLocal && Save.d.lbLocal.peche || 0)) lbPost('peche', islePts());
+}
+function fishEnd() {
+  if (!FISH.on && !FISH.men.length) return;
+  for (const w of FISH.men) scene.remove(w.mesh);
+  FISH.men = [];
+  for (const k of ['bob', 'line', 'fishMesh', 'ripple']) if (FISH[k]) { scene.remove(FISH[k]); FISH[k] = null; }
+  FISH.rod = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.after = null; FISH.spot = null; campClose(false);
+  if (P.mesh) P.mesh.userData.crew.forEach(c => c.visible = true);
+  P.locked = false;
+  if (FISH.sail && P.boat.kind === 'sail') setSail(true, true);
+  FISH.sail = false;
+  $('fishUI').classList.add('hidden'); $('fishCard').classList.add('hidden'); document.body.classList.remove('fishing');
+}
+
+/* ---------- canne, fil, bouchon ---------- */
+function fishBuildGear() {
+  const main = FISH.men[0].mesh;
+  const rod = new THREE.Group(); rod.position.set(0.18, 1.0, 0.25); main.add(rod);
+  const stick = add(rod, new THREE.CylinderGeometry(0.012, 0.03, 2.8, 5), mstd('#3a2a1a'), 0, 1.4, 0);
+  add(rod, new THREE.CylinderGeometry(0.05, 0.05, 0.08, 8), mstd('#c8102e'), 0, 0.3, 0.05).rotation.z = Math.PI / 2;
+  const tip = new THREE.Object3D(); tip.position.set(0, 2.8, 0); rod.add(tip);
+  rod.rotation.x = 0.9; FISH.rod = rod; FISH.tip = tip; void stick;
+  // les copains ont aussi une canne (pour le décor)
+  for (const w of FISH.men.slice(1, 2)) { const r2 = FISH.rod2 = new THREE.Group(); r2.position.set(0.18, 1.0, 0.25); w.mesh.add(r2); add(r2, new THREE.CylinderGeometry(0.012, 0.03, 2.4, 5), mstd('#5a3b22'), 0, 1.2, 0); r2.rotation.x = 1.0; }
+  const bob = new THREE.Group();
+  add(bob, new THREE.SphereGeometry(0.13, 10, 8, 0, 6.3, 0, 1.6), new THREE.MeshBasicMaterial({ color: '#ff3b2f' }), 0, 0, 0);
+  add(bob, new THREE.SphereGeometry(0.13, 10, 8, 0, 6.3, 1.6, 1.6), mstd('#ffffff'), 0, 0, 0);
+  add(bob, new THREE.CylinderGeometry(0.015, 0.015, 0.25, 4), mstd('#222'), 0, 0.2, 0);
+  bob.visible = false; scene.add(bob); FISH.bob = bob;
+  const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+  FISH.line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: '#f4f4f4', transparent: true, opacity: 0.8 })); FISH.line.frustumCulled = false; FISH.line.visible = false; scene.add(FISH.line);
+  const rip = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.42, 24), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+  rip.rotation.x = -Math.PI / 2; scene.add(rip); FISH.ripple = rip;
+}
+function fishRipple(x, z, big) { const r = FISH.ripple; r.position.set(x, 0.12, z); r.userData = { t: 0, big }; r.material.opacity = 0.9; }
+
+/* ---------- interface ---------- */
+function fishSetUI() {
+  const b = $('fishMain'), ph = FISH.ph, lab = {
+    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : '🎣 Pêcher',
+    fire: CF.step === 'strike' ? '✨ Frotter' : CF.step === 'blow' ? '💨 Souffler' : '🔥 …', build: '🪢 Serrer'
+  }[ph] || '🎣';
+  b.textContent = lab; b.disabled = ['jump', 'walk', 'back', 'cast'].includes(ph) || (ph === 'stroll' && !FISH.nearDock && !FISH.spot) || (ph === 'fire' && CF.step === 'prep');
+  $('fishWalk').classList.toggle('hidden', ph !== 'idle');
+  b.classList.toggle('bite', ph === 'bite'); b.classList.toggle('reel', ph === 'fight');
+  $('fishPow').classList.toggle('hidden', ph !== 'aim');
+  $('fishBar').classList.toggle('hidden', ph !== 'fight');
+  $('fishBack').disabled = ['jump', 'walk', 'back', 'fight', 'fire', 'build'].includes(ph) || (ph === 'stroll' && !FISH.nearDock);
+  b.classList.toggle('reel', ph === 'fight' || (ph === 'fire' && CF.step === 'blow'));
+  const d = fishSave(); $('fishScore').textContent = `🐟 ${Object.keys(d.c).length}/${FISHES.length} · ${islePts()} pts`;
+}
+function fishMsg(t, ms = 1800) { const e = $('fishMsg'); e.innerHTML = t; e.classList.add('on'); clearTimeout(fishMsg.t); fishMsg.t = setTimeout(() => e.classList.remove('on'), ms); }
+function fishPress() {
+  if (!FISH.on) return;
+  Snd.init();
+  switch (FISH.ph) {
+    case 'idle': FISH.ph = 'aim'; FISH.pow = 0; FISH.t = 0; Snd.click(); break;
+    case 'aim': fishCast(); break;
+    case 'wait': fishReelIn('Trop tôt ! Le poisson n\'avait pas encore mordu.'); break;
+    case 'bite': fishFight(); break;
+    case 'card': $('fishCard').classList.add('hidden'); FISH.ph = FISH.after || 'idle'; FISH.after = null; break;
+    case 'fire': if (CF.step === 'strike') campFireTap(); break;
+    case 'build': campBuildTap(); return;
+    case 'stroll': if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock) return; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
+    default: return;
+  }
+  fishSetUI();
+}
+function fishReelIn(msg) { FISH.ph = 'idle'; FISH.bob.visible = false; FISH.line.visible = false; if (msg) fishMsg(msg); Snd.tone(220, 0.15, 'triangle', 0.06, -60); fishSetUI(); }
+
+/* ---------- lancer, attente, touche ---------- */
+function fishCast() {
+  const p = FISH.pow, d = 7 + p * 30, dz = FISH.dz;
+  FISH.castPow = p;
+  FISH.tip.getWorldPosition(_fv);
+  FISH.from = _fv.clone();
+  FISH.to = new THREE.Vector3(-1103 + rand(-3, 3) * (0.4 + p), 0, 450 + dz * (2 + d));
+  FISH.ph = 'cast'; FISH.t = 0; FISH.bob.visible = true; FISH.line.visible = true;
+  Snd.tone(900, 0.18, 'sine', 0.05, -500);
+}
+function fishPickSpecies(far) {
+  const w = r => [6, 60, 27 + 12 * far, 8 + 10 * far, 0.8 + 3.2 * far][r];
+  let tot = 0; for (const f of FISHES) tot += w(f.r) / FISHES.filter(g => g.r === f.r).length;
+  let x = Math.random() * tot;
+  for (const f of FISHES) { x -= w(f.r) / FISHES.filter(g => g.r === f.r).length; if (x <= 0) return f; }
+  return FISHES[0];
+}
+function fishFight() {
+  const f = FISH.cur, r = Math.max(1, f.r);
+  FISH.ph = 'fight'; FISH.t = 0;
+  FISH.fg = { zc: 0.3, zv: 0, zw: f.junk ? 0.34 : [0, 0.3, 0.27, 0.23, 0.19][r], fx: 0.5, ft: 0.5, nt: 0, pr: 0.32,
+    sp: f.junk ? 0.6 : [0, 1.6, 2.3, 3.2, 4.2][r], ag: f.junk ? 0.4 : [0, 0.8, 1.1, 1.5, 2.0][r], gain: [0.42, 0.36, 0.3, 0.24, 0.17][f.r], loss: [0.12, 0.17, 0.2, 0.24, 0.26][f.r] };
+  Snd.tone(520, 0.08, 'square', 0.06); fishMsg(f.r >= 3 ? 'Ça tire fort !' : 'Ferré !', 1200);
+}
+
+/* ---------- prise ---------- */
+function fishCatch() {
+  const f = FISH.cur, d = fishSave(), rec = d.c[f.id], isNew = !rec;
+  const size = f.s[0] === f.s[1] ? f.s[0] : Math.round(f.s[0] + (f.s[1] - f.s[0]) * Math.pow(Math.random(), 1.6));
+  const small = f.min && size < f.min, ratio = f.s[1] > f.s[0] ? (size - f.s[0]) / (f.s[1] - f.s[0]) : 0.5;
+  let pts = small ? 3 : Math.round(FPTS[f.r] * (0.7 + 0.6 * ratio));
+  if (isNew) pts += 25;
+  const c = d.c[f.id] = rec || { n: 0, best: 0 }; c.n++; c.best = Math.max(c.best, size);
+  d.n++; d.pts += pts;
+  let bonus = '';
+  if (isNew && Object.keys(d.c).length === FISHES.length) { d.pts += 200; bonus = '<div class="fcBonus">🏆 Collection complète ! +200 pts</div>'; Snd.fanfare(); }
+  Save.write();
+  const best = !isNew && size >= c.best && c.n > 1 && !f.junk ? ' · <b>record !</b>' : '';
+  $('fishCard').innerHTML = `${isNew ? '<div class="fcNew">Nouveau !</div>' : ''}${fishSVG(f, 170)}
+    <h3>${esc(f.n)}</h3><div class="fcMeta">${f.junk ? (f.id === 'botte' ? 'déchet repêché' : 'trouvaille') : `${size} cm`} · <span class="r${f.r}">${FRAR[f.r]}</span>${best}</div>
+    ${!small && (f.id === 'lune' || f.id === 'thon') ? '<div class="fcSmall">📸 Une photo souvenir, et on le relâche !</div>' : ''}${small ? `<div class="fcSmall">📏 Trop petit (minimum ${f.min} cm) : remis à l'eau. Bon réflexe !</div>` : ''}
+    <p>${esc(f.f)}</p><div class="fcPts">+${pts} pts</div>${bonus}`;
+  $('fishCard').classList.remove('hidden');
+  FISH.ph = 'card'; FISH.release = small || f.id === 'lune' || f.id === 'thon';
+  fishShowCatch(f, size);
+  if (!isNew || f.r < 3) Snd.ding(); else Snd.fanfare();
+  fishSetUI();
+}
+function fishShowCatch(f, size) {
+  if (FISH.fishMesh) scene.remove(FISH.fishMesh);
+  const g = new THREE.Group(), L = clamp(size / 45, 0.25, 2.4);
+  if (f.sh === 'boot') { add(g, new THREE.BoxGeometry(0.2, 0.55, 0.22), mstd(f.c1), 0, 0.1, 0); add(g, new THREE.BoxGeometry(0.2, 0.18, 0.45), mstd(f.c1), 0, -0.1, 0.15); }
+  else if (f.sh === 'bottle') add(g, new THREE.CylinderGeometry(0.09, 0.09, 0.45, 8), new THREE.MeshStandardMaterial({ color: f.c1, transparent: true, opacity: 0.75 }), 0, 0, 0).rotation.x = Math.PI / 2;
+  else {
+    const body = add(g, new THREE.SphereGeometry(0.5, 12, 8), mstd(f.c1), 0, 0, 0);
+    const flat = f.sh === 'flat' || f.sh === 'ray';
+    body.scale.set(flat ? 0.75 : 0.28, flat ? 0.12 : (f.sh === 'round' ? 0.8 : 0.36), f.sh === 'long' ? 1.7 : (f.sh === 'round' ? 0.6 : 1));
+    const tail = add(g, new THREE.ConeGeometry(0.2, 0.3, 4), mstd(f.c1), 0, 0, -0.55); tail.rotation.x = -Math.PI / 2; tail.scale.set(0.3, 1, 1);
+    g.scale.setScalar(L);
+  }
+  scene.add(g); FISH.fishMesh = g; FISH.fishT = 0; FISH.fishFrom = FISH.bob.position.clone();
+  FISH.bob.visible = false; FISH.line.visible = false;
+  fishRipple(FISH.fishFrom.x, FISH.fishFrom.z, true); Snd.splash();
+}
+
+/* ---------- boucle ---------- */
+function fishUpdate(dt) {
+  FISH.t += dt; P.x = FISH.bx; P.z = FISH.bz; P.u = 0;
+  const ph = FISH.ph, men = FISH.men;
+  // marche / sauts des scouts
+  if (ph === 'jump' || ph === 'walk' || ph === 'back') {
+    let done = true;
+    men.forEach(w => {
+      w.t += dt; const m = w.mesh;
+      if (ph === 'jump') {
+        const k = clamp(w.t / 0.6, 0, 1); if (k < 1) done = false;
+        if (w.t < 0) return;
+        m.position.set(w.from.x + (w.land.x - w.from.x) * k, w.from.y + (0.85 - w.from.y) * k + Math.sin(k * Math.PI) * 1.4, w.from.z + (w.land.z - w.from.z) * k);
+        if (k >= 1 && !w.landed) { w.landed = true; Snd.tone(140, 0.08, 'sine', 0.1); }
+      } else if (ph === 'walk') {
+        const tg = w.via || w.spot, dx = tg.x - m.position.x, dz = tg.z - m.position.z, d = Math.hypot(dx, dz);
+        if (w.via && d < 0.5) w.via = null;
+        if (d > 0.08 || w.via) { done = false; const s = Math.min(d, 2.2 * dt); m.position.x += dx / d * s; m.position.z += dz / d * s; m.rotation.y = Math.atan2(dx, dz); m.position.y = fishGroundY(m.position.x, m.position.z) + Math.abs(Math.sin(FISH.t * 9)) * 0.06; }
+        else { m.position.y = 0.85; m.rotation.y += (w.spot.ry - m.rotation.y) * Math.min(1, dt * 6); }
+      } else {
+        const crew = P.mesh.userData.crew[men.indexOf(w)]; crew.getWorldPosition(_fv);
+        const k = clamp(w.t / 0.55, 0, 1); if (k < 1) done = false;
+        if (w.t < 0) return;
+        m.position.set(w.from.x + (_fv.x - w.from.x) * k, w.from.y + (_fv.y - w.from.y) * k + Math.sin(k * Math.PI) * 1.4, w.from.z + (_fv.z - w.from.z) * k);
+      }
+    });
+    if (done && ph === 'jump') { FISH.ph = 'walk'; men.forEach(w => w.t = 0); }
+    else if (done && ph === 'walk' && FISH.t > 1) { FISH.ph = 'idle'; fishSetUI(); }
+    else if (done && ph === 'back') { fishEnd(); return; }
+  }
+  if (ph === 'stroll') fishStrollStep(dt);
+  campUpdate(dt);
+  // canne : position selon la phase
+  if (FISH.rod) {
+    const tgt = ph === 'aim' ? 0.2 - FISH.pow * 0.5 : ph === 'fight' ? 0.35 + Math.sin(FISH.t * 20) * 0.03 * (FISH.hold ? 1 : 0.3) : ph === 'cast' ? 1.25 : 0.9;
+    FISH.rod.rotation.x += (tgt - FISH.rod.rotation.x) * Math.min(1, dt * (ph === 'cast' ? 18 : 6));
+  }
+  // jauge de puissance
+  if (ph === 'aim') { FISH.pow = 0.5 - 0.5 * Math.cos(FISH.t * 3.2); $('fishPow').firstElementChild.style.width = (FISH.pow * 100).toFixed(0) + '%'; }
+  // bouchon
+  const bob = FISH.bob;
+  if (ph === 'cast') {
+    const k = clamp(FISH.t / 0.9, 0, 1);
+    bob.position.lerpVectors(FISH.from, FISH.to, k); bob.position.y = FISH.from.y * (1 - k) + Math.sin(k * Math.PI) * (2 + FISH.castPow * 4);
+    if (k >= 1) { FISH.ph = 'wait'; FISH.t = 0; FISH.waitT = rand(2.2, 7.5); FISH.nib = rand(0.8, 2); fishRipple(bob.position.x, bob.position.z); Snd.tone(420, 0.1, 'sine', 0.06, -200); fishSetUI(); }
+  } else if (ph === 'wait') {
+    bob.position.y = 0.05 + Math.sin(G.rt * 2.2) * 0.04;
+    if (FISH.t > FISH.nib) { FISH.nib = FISH.t + rand(0.7, 2.2); FISH.twitch = 0.25; Snd.tone(700, 0.04, 'sine', 0.03); }
+    if (FISH.twitch > 0) { FISH.twitch -= dt; bob.position.y -= 0.08 * Math.sin(FISH.twitch * 30); }
+    if (FISH.t > FISH.waitT) { FISH.ph = 'bite'; FISH.t = 0; FISH.cur = fishPickSpecies(FISH.castPow); fishRipple(bob.position.x, bob.position.z, true); Snd.tone(320, 0.2, 'sine', 0.12, -140); fishSetUI(); }
+  } else if (ph === 'bite') {
+    bob.position.y = -0.35 + Math.sin(FISH.t * 25) * 0.08;
+    if (FISH.t > (FISH.cur.r >= 3 ? 0.85 : 1.1)) fishReelIn('Raté… le poisson a emporté l\'appât.');
+  } else if (ph === 'fight') {
+    const g = FISH.fg, hold = FISH.hold || G.keys.Space || G.keys.ArrowUp || G.keys.KeyE;
+    g.zv += (hold ? 2.4 : -2.0) * dt; g.zc += g.zv * dt;
+    const lo = g.zw / 2, hi = 1 - g.zw / 2;
+    if (g.zc < lo) { g.zc = lo; g.zv = Math.max(0, -g.zv * 0.3); } if (g.zc > hi) { g.zc = hi; g.zv = Math.min(0, -g.zv * 0.3); }
+    g.nt -= dt; if (g.nt <= 0) { g.nt = rand(0.35, 1.4) / g.ag; g.ft = Math.random() < 0.15 * g.ag ? (g.fx < 0.5 ? rand(0.8, 1) : rand(0, 0.2)) : rand(0.05, 0.95); }
+    g.fx += (g.ft - g.fx) * Math.min(1, dt * g.sp);
+    const inside = Math.abs(g.fx - g.zc) < g.zw / 2;
+    g.pr = clamp(g.pr + (inside ? g.gain : -g.loss) * dt, 0, 1);
+    $('fishZone').style.left = ((g.zc - g.zw / 2) * 100) + '%'; $('fishZone').style.width = (g.zw * 100) + '%';
+    $('fishZone').classList.toggle('in', inside);
+    $('fishIcon').style.left = (g.fx * 100) + '%';
+    $('fishProg').firstElementChild.style.width = (g.pr * 100) + '%';
+    if (hold && (FISH.clk = (FISH.clk || 0) - dt) <= 0) { FISH.clk = 0.09; Snd.tone(1200, 0.02, 'square', 0.015); }
+    bob.position.x = FISH.to.x + (g.fx - 0.5) * 6; bob.position.y = -0.1 + Math.sin(FISH.t * 14) * 0.08;
+    bob.position.z = FISH.to.z - FISH.dz * g.pr * 5;
+    if (Math.random() < dt * 3) fishRipple(bob.position.x, bob.position.z);
+    if (g.pr >= 1) fishCatch();
+    else if (g.pr <= 0) fishReelIn(FISH.cur.r >= 3 ? 'Le fil a cassé ! C\'était un gros…' : 'Il s\'est décroché…');
+  }
+  // fil
+  if (FISH.line && FISH.line.visible) {
+    FISH.tip.getWorldPosition(_fv);
+    const a = FISH.line.geometry.attributes.position.array;
+    a[0] = _fv.x; a[1] = _fv.y; a[2] = _fv.z; a[3] = bob.position.x; a[4] = bob.position.y + 0.15; a[5] = bob.position.z;
+    FISH.line.geometry.attributes.position.needsUpdate = true;
+  }
+  // poisson sorti de l'eau
+  if (FISH.fishMesh) {
+    FISH.fishT += dt; const k = clamp(FISH.fishT / 1.0, 0, 1), fm = FISH.fishMesh;
+    const hand = FISH.men[0].mesh.position;
+    if (!FISH.release || FISH.fishT < 2.2) {
+      const kk = FISH.release ? clamp(FISH.fishT / 1.0, 0, 1) : k;
+      fm.position.set(FISH.fishFrom.x + (hand.x - FISH.fishFrom.x) * kk * 0.9, 0.3 + Math.sin(kk * Math.PI) * 3 + kk * 1.2, FISH.fishFrom.z + (hand.z - FISH.fishFrom.z) * kk * 0.9);
+      fm.rotation.y = Math.atan2(hand.x - FISH.fishFrom.x, hand.z - FISH.fishFrom.z); fm.rotation.z = Math.sin(FISH.fishT * 18) * 0.4;
+    } else {
+      const kk = clamp((FISH.fishT - 2.2) / 0.8, 0, 1);   // on le relâche
+      fm.position.y = 1.5 + Math.sin(kk * Math.PI) * 1.5 - kk * 2.5; fm.position.z += FISH.dz * dt * 6;
+      if (kk >= 1) { fishRipple(fm.position.x, fm.position.z, true); scene.remove(fm); FISH.fishMesh = null; }
+    }
+  }
+  // ronds dans l'eau
+  const r = FISH.ripple;
+  if (r && r.material.opacity > 0) { r.userData.t += dt; const s = 1 + r.userData.t * (r.userData.big ? 9 : 5); r.scale.set(s, s, 1); r.material.opacity = Math.max(0, 0.9 - r.userData.t * 1.1); }
+}
+function fishCamera(dt, snap) {
+  const dz = FISH.dz || 1, back = FISH.ph === 'jump' || FISH.ph === 'back';
+  const k = snap ? 1 : 1 - Math.exp(-dt * (back ? 2 : 3));
+  const st = ['stroll', 'fire', 'build'].includes(FISH.ph) && FISH.men[0], sp = st && st.mesh.position;
+  if (back && FISH.ph === 'back') _v.set(P.x - hx(P.h) * 14, 7, P.z - hz(P.h) * 14);
+  else if (st) _v.set(sp.x - hx(FISH.wh) * 7, sp.y + 3.6, sp.z - hz(FISH.wh) * 7);
+  else _v.set(-1109.5, 3.6, 450 - dz * 6.5);
+  camera.position.lerp(_v, k);
+  camera.up.set(0, 1, 0);
+  FISH.look = FISH.look || new THREE.Vector3(-1103, 1, 450);
+  const L = FISH.ph === 'back' ? new THREE.Vector3(P.x, 1, P.z) : st ? new THREE.Vector3(sp.x + hx(FISH.wh) * 4, sp.y + 1.2, sp.z + hz(FISH.wh) * 4) : new THREE.Vector3(-1100, 0.4, 450 + dz * 18);
+  FISH.look.lerp(L, k); camera.lookAt(FISH.look);
+}
+
+/* ---------- collection ---------- */
+function openFishCol() {
+  const d = fishSave();
+  const cp = Save.d.camp;
+  $('fishColBody').innerHTML = `<div class="fcHead">🐟 ${Object.keys(d.c).length} / ${FISHES.length} espèces · ${d.n} prise${d.n > 1 ? 's' : ''} · ${d.pts} pts${cp ? `<br>🏕 Feu allumé ${cp.fires} fois · constructions ${cp.built.length}/${CAMP_PROJ.length} · ${cp.pts} pts` : ''}<br><b>Total de l'île : ${islePts()} pts</b></div><div class="fcGrid">` +
+    FISHES.map(f => { const c = d.c[f.id]; return `<div class="fcCell${c ? '' : ' unk'}">${fishSVG(f, 92, !!c)}<b>${c ? esc(f.n) : '???'}</b><span>${c ? (f.junk ? `×${c.n}` : `${c.best} cm · ×${c.n}`) : `<i class="r${f.r}">${FRAR[f.r]}</i>`}</span></div>`; }).join('') + '</div>';
+  $('fishCol').classList.remove('hidden');
+  if (G.state === 'play') G.pausedMenu = true;
+}
+function closeFishCol() { $('fishCol').classList.add('hidden'); if (G.state === 'play' && $('pauseMenu').classList.contains('hidden')) G.pausedMenu = false; }
+function bindFishing() {
+  const b = $('fishMain');
+  const down = e => { e.preventDefault(); if (FISH.ph === 'fight' || (FISH.ph === 'fire' && CF.step === 'blow')) FISH.hold = true; else fishPress(); };
+  const up = () => { FISH.hold = false; };
+  b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+  b.addEventListener('click', e => e.preventDefault());
+  $('fishBack').onclick = () => { Snd.click(); fishLeave(); };
+  $('fishWalk').onclick = () => { Snd.click(); if (FISH.ph === 'idle') fishStroll(); };
+  $('fishColBtn').onclick = () => { Snd.click(); openFishCol(); };
+  $('fishCard').onclick = () => { if (FISH.ph === 'card') fishPress(); };
+  $('fishColClose').onclick = () => { Snd.click(); closeFishCol(); };
+  document.addEventListener('click', e => { if (e.target.closest('.fishColOpen')) { Snd.click(); openFishCol(); } });
+}
+/* touches pendant la pêche : renvoie true si la touche est prise */
+function fishKey(k, e) {
+  if (!FISH.on) return false;
+  if (k === 'e' || k === ' ') { if (e && e.repeat) return true; if (FISH.ph !== 'fight' && !(FISH.ph === 'fire' && CF.step === 'blow')) fishPress(); return true; }
+  return ['b', 'v', 't', 'c', 'x', 'k', 'n', 'f'].includes(k);
+}
+
+/* =========================================================
+   CAMP DE L'ÎLE AU POISSON : allumer le feu, froissartage
+   (mini-jeux découverts en se promenant, sans explication)
+   ========================================================= */
+const CHANTIER = { x: FCAMP.x + 5, z: FCAMP.z + 19 };
+const CAMP_PROJ = [
+  { id: 'cremaillere', n: 'Crémaillère sur trépied', joints: ['trepied', 'carre'], pts: 30, sp: 1.5, f: "Trois perches liées en huit au sommet : le trépied tient tout seul. La marmite pend au-dessus du feu." },
+  { id: 'banc', n: 'Banc de veillée', joints: ['carre', 'carre', 'carre', 'carre'], pts: 50, sp: 1.9, f: "Deux pieds en A, une assise de rondins : quatre brelages carrés et la patrouille est assise pour la veillée." },
+  { id: 'tour', n: 'Tour de guet', joints: ['carre', 'carre', 'carre', 'carre', 'croix', 'croix', 'croix', 'croix'], pts: 120, sp: 2.4, f: "Les croisillons en X empêchent la tour de se déformer : c'est le contreventement, comme sur les vrais échafaudages." }
+];
+const JOINTS = {
+  carre: { n: 'Brelage carré', d: 'deux perches à angle droit', a: 90 },
+  croix: { n: 'Brelage en X', d: 'deux perches en croix, pour rigidifier', a: 45 },
+  trepied: { n: 'Brelage de trépied', d: 'trois perches liées en huit', a: 30 }
+};
+const LASH_STEPS = [{ n: 'Nœud de cabestan', t: 1 }, { n: 'Tours', t: 3 }, { n: 'Frappages (serrage)', t: 2 }, { n: 'Nœud de cabestan', t: 1 }];
+const CAMP = { meshes: {}, flames: null, light: null, lit: false };
+function campSave() { return (Save.d.camp = Save.d.camp || { pts: 0, built: [], fires: 0 }); }
+function islePts() { return (Save.d.fish ? Save.d.fish.pts : 0) + (Save.d.camp ? Save.d.camp.pts : 0); }
+function campNextProj() { const b = (Save.d.camp && Save.d.camp.built) || []; return CAMP_PROJ.find(p => !b.includes(p.id)); }
+
+/* ---------- 3D : feu éteint, chantier, constructions ---------- */
+function campSetupWorld(flames, light) {
+  CAMP.flames = flames; CAMP.light = light;
+  flames.forEach(f => f.visible = false); light.intensity = 0;
+  const g = new THREE.Group(); g.position.set(CHANTIER.x, 2.06, CHANTIER.z); scene.add(g); CAMP.pile = g;
+  for (let i = 0; i < 7; i++) { const p = fishPole(g, [-2.4, 0.15 + (i % 3) * 0.16, -0.9 + i * 0.3], [2.4, 0.15 + (i % 3) * 0.16, -0.7 + i * 0.28], 0.08); void p; }
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.09, 6, 14), mstd('#e8dcc0')); coil.rotation.x = Math.PI / 2; coil.position.set(2.9, 0.1, 0.6); g.add(coil);
+  FISH.obs.push({ x: CHANTIER.x, z: CHANTIER.z, r: 2.2 });
+  for (const id of (Save.d.camp && Save.d.camp.built) || []) campBuild(id, false);
+  g.visible = !!campNextProj();
+}
+function campBuild(id, anim) {
+  if (CAMP.meshes[id]) return;
+  const C = FCAMP, top = 2.06, g = new THREE.Group(); scene.add(g); CAMP.meshes[id] = g;
+  if (id === 'cremaillere') {
+    g.position.set(C.x, top, C.z);
+    const feet = [0, 1, 2].map(i => [Math.cos(i * 2.094 + 0.3) * 2.3, 0, Math.sin(i * 2.094 + 0.3) * 2.3]);
+    for (const f of feet) fishPole(g, f, [0, 3.4, 0], 0.08);
+    fishLash(g, 0, 3.15, 0);
+    const ch = fishPole(g, [0, 3.1, 0], [0, 1.55, 0], 0.025, mstd('#555')); void ch;
+    add(g, new THREE.CylinderGeometry(0.38, 0.32, 0.5, 10), mstd('#222'), 0, 1.3, 0);
+    add(g, new THREE.TorusGeometry(0.38, 0.03, 4, 12), mstd('#555'), 0, 1.55, 0).rotation.x = Math.PI / 2;
+  } else if (id === 'banc') {
+    g.position.set(C.x - 3, top, C.z + 9.5); g.rotation.y = Math.atan2(3, -9.5) + Math.PI / 2;
+    for (const sx of [-1.4, 1.4]) { fishPole(g, [sx, 0, -0.5], [sx, 0.75, 0.15], 0.07); fishPole(g, [sx, 0, 0.5], [sx, 0.75, -0.15], 0.07); fishLash(g, sx, 0.62, 0); }
+    for (let k = -2; k <= 2; k++) fishPole(g, [-1.9, 0.72, k * 0.11], [1.9, 0.72, k * 0.11], 0.07, mstd('#b98b5a'));
+    FISH.obs.push({ x: C.x - 3, z: C.z + 9.5, r: 1.9 });
+  } else if (id === 'tour') {
+    const tx = C.x - 18, tz = C.z + 18; g.position.set(tx, top, tz);
+    const s = 1.3, H = 7.2, P = 4.4;
+    for (const a of [-1, 1]) for (const b of [-1, 1]) { fishPole(g, [a * s * 1.15, 0, b * s * 1.15], [a * s, H, b * s], 0.11); fishLash(g, a * s * 1.05, P, b * s); }
+    for (const b of [-1, 1]) { fishPole(g, [-s * 1.2, P, b * s], [s * 1.2, P, b * s], 0.09); fishPole(g, [b * s, P - 0.12, -s * 1.2], [b * s, P - 0.12, s * 1.2], 0.09); }
+    for (let k = -5; k <= 5; k++) fishPole(g, [k * 0.24, P + 0.12, -s * 1.1], [k * 0.24, P + 0.12, s * 1.1], 0.075, mstd('#b98b5a'));
+    for (const b of [-1, 1]) { fishPole(g, [-s * 1.12, 0.4, b * s * 1.1], [s * 1.05, P - 0.3, b * s], 0.07); fishPole(g, [s * 1.12, 0.4, b * s * 1.1], [-s * 1.05, P - 0.3, b * s], 0.07); fishLash(g, 0, P / 2 - 0.05, b * s * 1.08); }
+    for (const b of [-1, 1]) fishPole(g, [-s, P + 1.0, b * s], [s, P + 1.0, b * s], 0.06);   // garde-corps
+    for (const a of [-0.35, 0.35]) fishPole(g, [s + 1.6, 0, a], [s, P + 0.1, a], 0.06);         // échelle
+    for (let k = 1; k < 8; k++) { const t = k / 8; fishPole(g, [s + 1.6 * (1 - t), P * t, -0.35], [s + 1.6 * (1 - t), P * t, 0.35], 0.04); }
+    const f = makeFlag(crewFlagTex(), 1.2, 0.65); f.position.set(-s, H - 0.4, -s); g.add(f);
+    FISH.obs.push({ x: tx, z: tz, r: 2.3 }, { x: tx + s + 1.6, z: tz, r: 0.6 });
+  }
+  if (anim) { g.scale.setScalar(0.01); CAMP.pop = { g, t: 0 }; }
+}
+
+/* ---------- interface commune ---------- */
+function campBox(title) { $('ibTitle').textContent = title; $('isleBox').classList.remove('hidden'); $('ibItems').innerHTML = ''; $('ibTxt').innerHTML = ''; }
+function campClose(toStroll = true) { $('isleBox').classList.add('hidden'); FISH.hold = false; if (toStroll && FISH.on) { FISH.ph = 'stroll'; fishSetUI(); } }
+function campFace(x, z) { const m = FISH.men[0].mesh, p = m.position; FISH.wh = bearing(p.x, p.z, x, z); m.rotation.y = Math.atan2(hx(FISH.wh), hz(FISH.wh)); }
+function campCard(html) {
+  $('isleBox').classList.add('hidden');
+  $('fishCard').innerHTML = html; $('fishCard').classList.remove('hidden');
+  FISH.ph = 'card'; FISH.after = 'stroll'; fishSetUI();
+}
+
+/* =========================================================
+   1) ALLUMER LE FEU : préparer le foyer, frotter, souffler
+   ========================================================= */
+const FIRE_ITEMS = [
+  { id: 'seau', e: '🪣', n: "Seau d'eau" }, { id: 'amadou', e: '🍂', n: 'Amadou' }, { id: 'brind', e: '🌾', n: 'Brindilles' },
+  { id: 'petit', e: '🥢', n: 'Petit bois' }, { id: 'vert', e: '🌱', n: 'Bois vert', bad: true }
+];
+const FIRE_ORDER = ['seau', 'amadou', 'brind', 'petit'];
+const CF = {};
+function campFireStart() {
+  FISH.ph = 'fire'; campFace(FCAMP.x, FCAMP.z);
+  Object.assign(CF, { step: 'prep', next: 0, placed: [], mist: 0, strikes: 0, cur: 0, f: 0, p: 0, t: 0, sparks: [] });
+  const wet = (WX.rain || 0) > 0.2;
+  CF.zone = clamp(0.2 - (wet ? 0.06 : 0) - Math.max(0, G.windKn - 14) * 0.004, 0.08, 0.2); CF.z0 = rand(0.15, 0.85 - CF.zone);
+  campBox('🔥 Le feu de camp');
+  const items = [...FIRE_ITEMS].sort(() => Math.random() - 0.5);
+  $('ibItems').innerHTML = items.map(it => `<button type="button" class="ibItem" data-it="${it.id}"><span>${it.e}</span>${it.n}</button>`).join('');
+  fishSetUI(); campFireDraw();
+}
+function campFirePick(id) {
+  if (CF.step !== 'prep') return;
+  const btn = document.querySelector(`[data-it="${id}"]`);
+  if (id === 'vert') { CF.mist++; Snd.buzz(); fishMsg('Le bois vert fume et brûle mal : laisse-le de côté.', 2600); return; }
+  if (id !== FIRE_ORDER[CF.next]) {
+    CF.mist++; Snd.buzz();
+    fishMsg(CF.next === 0 ? 'Et le seau d\'eau ? On le prépare <b>avant</b> d\'allumer, toujours !' : 'Du plus fin au plus gros : amadou, brindilles, puis petit bois.', 2800);
+    return;
+  }
+  Snd.click(); CF.placed.push(id); CF.next++; if (btn) btn.disabled = true;
+  if (CF.next === FIRE_ORDER.length) { CF.step = 'strike'; $('ibItems').innerHTML = ''; fishMsg('Le foyer est prêt. Une étincelle sur l\'amadou…', 2000); fishSetUI(); }
+  campFireDraw();
+}
+function campFireTap() {
+  if (CF.step !== 'strike') return;
+  CF.strikes++;
+  const hit = CF.cur > CF.z0 && CF.cur < CF.z0 + CF.zone;
+  for (let i = 0; i < 14; i++) CF.sparks.push({ x: 0.5, y: 0.62, vx: rand(-0.5, 0.5), vy: rand(-0.9, -0.2), t: rand(0.3, 0.7) });
+  Snd.tone(2400, 0.05, 'square', 0.04, -900);
+  if (hit) { CF.step = 'blow'; CF.f = 0.22; CF.p = 0; fishMsg('L\'amadou fume ! Souffle doucement…', 2200); Snd.tone(500, 0.3, 'sine', 0.05, -200); fishSetUI(); }
+  else { fishMsg('Raté, l\'étincelle tombe à côté.', 1300); CF.z0 = rand(0.12, 0.88 - CF.zone); }
+}
+function campFireStep(dt) {
+  CF.t += dt;
+  if (CF.step === 'strike') CF.cur = 0.5 + 0.5 * Math.sin(CF.t * (2.6 + G.windKn * 0.03));
+  if (CF.step === 'blow') {
+    const hold = FISH.hold || G.keys.Space || G.keys.ArrowUp || G.keys.KeyE;
+    CF.f += (hold ? 0.5 : -0.2) * dt + (Math.random() < dt * 0.8 ? rand(-0.08, 0.1) * (G.windKn / 12) : 0);
+    if (hold && (CF.puff = (CF.puff || 0) - dt) <= 0) { CF.puff = 0.12; Snd.tone(rand(150, 260), 0.1, 'sawtooth', 0.012); }
+    if (CF.f > 0.93) { CF.f = 0.12; fishMsg('Trop fort ! Tu as soufflé la flamme…', 1800); Snd.tone(180, 0.25, 'triangle', 0.06, -80); }
+    if (CF.f <= 0) { CF.step = 'strike'; CF.f = 0; fishMsg('Les braises se sont éteintes. Une nouvelle étincelle !', 2200); fishSetUI(); }
+    if (CF.f >= 0.35 && CF.f <= 0.85) CF.p += dt * 0.2;
+    if (CF.p >= 1) campFireLit();
+  }
+  for (const s of CF.sparks) { s.t -= dt; s.x += s.vx * dt * 0.5; s.y += s.vy * dt * 0.5; s.vy += dt * 1.2; }
+  CF.sparks = CF.sparks.filter(s => s.t > 0);
+  campFireDraw();
+}
+function campFireLit() {
+  CF.step = 'done'; CAMP.lit = true;
+  CAMP.flames.forEach(f => f.visible = true); CAMP.light.intensity = 1.2;
+  const d = campSave(), first = !d.fires;
+  const pts = (first ? 40 : 10) + (CF.mist ? 0 : 10) + Math.max(0, 6 - CF.strikes) * 2;
+  d.fires++; d.pts += pts; Save.write(); Snd.fanfare();
+  campCard(`<div style="font-size:54px;line-height:1">🔥</div><h3>Le feu a pris !</h3>
+    <div class="fcMeta">${CF.strikes} étincelle${CF.strikes > 1 ? 's' : ''}${CF.mist ? ` · ${CF.mist} erreur${CF.mist > 1 ? 's' : ''} de préparation` : ' · foyer parfait'}</div>
+    <p>Le triangle du feu : <b>combustible</b>, <b>oxygène</b> (ton souffle) et <b>chaleur</b> (l'étincelle). Il en manque un, le feu meurt. Et le seau d'eau reste à côté jusqu'à la dernière braise.</p><div class="fcPts">+${pts} pts</div>`);
+}
+function campFireDraw() {
+  const cv = $('ibCv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#22324a'); sky.addColorStop(1, '#3b4a2e'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = H * 0.66;
+  // pierres
+  for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.fillStyle = i % 2 ? '#8a8a8a' : '#6e6e6e'; g.beginPath(); g.ellipse(cx + Math.cos(a) * 64, cy + Math.sin(a) * 18, 15, 10, 0, 0, 7); g.fill(); }
+  const P = CF.placed || [];
+  if (P.includes('seau')) { g.font = '34px sans-serif'; g.fillText('🪣', W - 70, cy + 18); }
+  if (P.includes('amadou')) { g.fillStyle = '#c9a25a'; g.beginPath(); g.ellipse(cx, cy, 16, 6, 0, 0, 7); g.fill(); }
+  if (P.includes('brind')) { g.strokeStyle = '#a5824a'; g.lineWidth = 2; for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(cx + i * 6, cy + 4); g.lineTo(cx + i * 1.5, cy - 34); g.stroke(); } }
+  if (P.includes('petit')) { g.strokeStyle = '#7a5432'; g.lineWidth = 5; for (let i = -3; i <= 3; i += 2) { g.beginPath(); g.moveTo(cx + i * 14, cy + 6); g.lineTo(cx + i * 3, cy - 44); g.stroke(); } }
+  // flamme
+  const f = CF.step === 'done' ? 1 : CF.f || 0;
+  if (f > 0) {
+    for (let k = 0; k < 3; k++) {
+      const h = (20 + f * 90) * (1 - k * 0.25) * (0.9 + Math.random() * 0.2), w = (10 + f * 26) * (1 - k * 0.25);
+      g.fillStyle = ['#ff6a00', '#ffb000', '#fff070'][k]; g.globalAlpha = 0.9;
+      g.beginPath(); g.moveTo(cx - w, cy); g.quadraticCurveTo(cx - w * 0.6, cy - h * 0.6, cx, cy - h); g.quadraticCurveTo(cx + w * 0.6, cy - h * 0.6, cx + w, cy); g.fill();
+    }
+    g.globalAlpha = 1;
+  } else if (CF.step === 'blow' || CF.step === 'strike') { g.fillStyle = 'rgba(200,200,200,.25)'; g.beginPath(); g.arc(cx, cy - 20 - (CF.t * 30 % 40), 8, 0, 7); g.fill(); }
+  for (const s of CF.sparks || []) { g.fillStyle = '#ffe27a'; g.fillRect(s.x * W, s.y * H, 3, 3); }
+  // jauges
+  if (CF.step === 'strike') {
+    const y = H - 22, x0 = 30, w = W - 60;
+    g.fillStyle = '#0008'; g.fillRect(x0, y, w, 12); g.fillStyle = '#2fbf71'; g.fillRect(x0 + CF.z0 * w, y, CF.zone * w, 12);
+    g.fillStyle = '#fff'; g.fillRect(x0 + CF.cur * w - 3, y - 6, 6, 24);
+    g.font = '13px Nunito, sans-serif'; g.fillStyle = '#fff'; g.fillText('✨ pierre à feu', x0, y - 8);
+  }
+  if (CF.step === 'blow') {
+    const x = W - 34, y0 = 20, h = H - 56;
+    g.fillStyle = '#0008'; g.fillRect(x, y0, 16, h);
+    g.fillStyle = 'rgba(47,191,113,.6)'; g.fillRect(x, y0 + h * (1 - 0.85), 16, h * 0.5);
+    g.fillStyle = 'rgba(214,69,69,.6)'; g.fillRect(x, y0, 16, h * 0.07);
+    g.fillStyle = '#fff'; g.fillRect(x - 4, y0 + h * (1 - clamp(CF.f, 0, 1)) - 2, 24, 4);
+    g.fillStyle = '#0008'; g.fillRect(30, H - 18, W - 90, 9); g.fillStyle = '#ffb000'; g.fillRect(30, H - 18, (W - 90) * clamp(CF.p, 0, 1), 9);
+  }
+  $('ibTxt').innerHTML = CF.step === 'prep' ? `Prépare le foyer : ${CF.next}/${FIRE_ORDER.length}` : CF.step === 'strike' ? 'Frotte la pierre à feu au bon moment' : CF.step === 'blow' ? 'Souffle… mais pas trop !' : '';
+}
+
+/* =========================================================
+   2) FROISSARTAGE : brelages en rythme pour construire
+   ========================================================= */
+const CB = {};
+function campBuildStart() {
+  const pr = campNextProj(); if (!pr) return;
+  FISH.ph = 'build'; campFace(CHANTIER.x, CHANTIER.z);
+  Object.assign(CB, { pr, j: 0, s: 0, taps: 0, miss: 0, retries: 0, cur: 0, t: 0, flash: 0 });
+  campLashNew();
+  campBox('🪵 ' + pr.n);
+  fishSetUI(); campBuildDraw();
+}
+function campLashNew() { const st = LASH_STEPS[CB.s]; CB.zone = st.t > 1 ? 0.17 : 0.21; CB.z0 = rand(0.1, 0.9 - CB.zone); }
+function campBuildTap() {
+  if (FISH.ph !== 'build') return;
+  const hit = CB.cur > CB.z0 && CB.cur < CB.z0 + CB.zone;
+  if (hit) {
+    CB.taps++; CB.flash = 0.25; Snd.tone(520 + CB.taps * 60, 0.07, 'triangle', 0.08);
+    if (CB.taps >= LASH_STEPS[CB.s].t) { CB.s++; CB.taps = 0; }
+    if (CB.s >= LASH_STEPS.length) {   // brelage terminé
+      CB.j++; CB.s = 0; CB.miss = 0; Snd.ding();
+      if (CB.j >= CB.pr.joints.length) return campBuildDone();
+      fishMsg('Brelage serré ! Au suivant.', 1300);
+    }
+    campLashNew();
+  } else {
+    CB.miss++; CB.flash = -0.3; Snd.buzz();
+    if (CB.miss >= 3) { CB.s = 0; CB.taps = 0; CB.miss = 0; CB.retries++; fishMsg('La corde a glissé, le brelage lâche… On recommence celui-là.', 2400); campLashNew(); }
+    else fishMsg('Corde mal tendue !', 900);
+  }
+  campBuildDraw();
+}
+function campBuildStep(dt) {
+  CB.t += dt; CB.flash += CB.flash > 0 ? -dt : CB.flash < 0 ? dt : 0;
+  CB.cur = 0.5 + 0.5 * Math.sin(CB.t * CB.pr.sp * (1 + CB.j * 0.04));
+  campBuildDraw();
+}
+function campBuildDone() {
+  const pr = CB.pr, d = campSave(), pts = Math.max(Math.round(pr.pts / 2), pr.pts - CB.retries * 5);
+  d.built.push(pr.id); d.pts += pts; Save.write();
+  campBuild(pr.id, true); if (!campNextProj()) CAMP.pile.visible = false;
+  Snd.fanfare();
+  const next = campNextProj();
+  campCard(`<div style="font-size:50px;line-height:1">🪵</div><div class="fcNew">Construit !</div><h3>${esc(pr.n)}</h3>
+    <div class="fcMeta">${pr.joints.length} brelage${pr.joints.length > 1 ? 's' : ''}${CB.retries ? ` · ${CB.retries} à refaire` : ' · sans une corde qui glisse'}</div>
+    <p>${esc(pr.f)}</p><div class="fcPts">+${pts} pts</div>${next ? '' : '<div class="fcBonus">🏕 Le camp est complet, bravo la patrouille !</div>'}`);
+}
+function campBuildDraw() {
+  const cv = $('ibCv'), g = cv.getContext('2d'), W = cv.width, H = cv.height, pr = CB.pr; if (!pr) return;
+  g.fillStyle = '#e9f2d9'; g.fillRect(0, 0, W, H);
+  const kind = pr.joints[Math.min(CB.j, pr.joints.length - 1)], J = JOINTS[kind], cx = W / 2, cy = H * 0.42;
+  // perches
+  g.lineCap = 'round'; g.strokeStyle = '#a5794b'; g.lineWidth = 16;
+  const pole = a => { const r = a * Math.PI / 180; g.beginPath(); g.moveTo(cx - Math.cos(r) * 150, cy - Math.sin(r) * 70); g.lineTo(cx + Math.cos(r) * 150, cy + Math.sin(r) * 70); g.stroke(); };
+  if (kind === 'trepied') { pole(-70); pole(70); pole(90); } else { pole(0); pole(kind === 'croix' ? 50 : 90); }
+  // tours de corde déjà faits
+  const done = LASH_STEPS.slice(0, CB.s).reduce((a, s) => a + s.t, 0) + CB.taps;
+  g.strokeStyle = '#f2ead2'; g.lineWidth = 3.5;
+  for (let i = 0; i < done; i++) { g.beginPath(); g.ellipse(cx, cy, 13 + i * 1.6, 22 - i * 0.6, (i % 2 ? 0.8 : -0.8), 0, 7); g.stroke(); }
+  g.lineCap = 'butt';
+  // piste de rythme
+  const y = H - 30, x0 = 26, w = W - 52;
+  g.fillStyle = '#0003'; g.fillRect(x0, y, w, 14);
+  g.fillStyle = CB.flash > 0 ? '#ffd34d' : '#2fbf71'; g.fillRect(x0 + CB.z0 * w, y, CB.zone * w, 14);
+  g.fillStyle = CB.flash < 0 ? '#d64545' : '#14213d'; g.fillRect(x0 + CB.cur * w - 3, y - 7, 6, 28);
+  g.fillStyle = '#14213d'; g.font = 'bold 14px Nunito, sans-serif'; g.textAlign = 'left';
+  const st = LASH_STEPS[Math.min(CB.s, LASH_STEPS.length - 1)];
+  g.fillText(`${J.n} ${Math.min(CB.j + 1, pr.joints.length)}/${pr.joints.length} · ${st.n}${st.t > 1 ? ` (${CB.taps}/${st.t})` : ''}`, x0, 20);
+  g.font = '12px Nunito, sans-serif'; g.fillStyle = '#4a5a3a'; g.fillText(J.d, x0, 38);
+  for (let i = 0; i < 3; i++) { g.fillStyle = i < CB.miss ? '#d64545' : '#0002'; g.beginPath(); g.arc(W - 30 - i * 16, 18, 5, 0, 7); g.fill(); }
+  $('ibTxt').innerHTML = 'Serre la corde quand le repère passe dans la zone verte';
+}
+
+/* ---------- branchements avec la balade ---------- */
+function campSpot() {
+  const p = FISH.men[0].mesh.position;
+  if (!CAMP.lit && dist(p.x, p.z, FCAMP.x, FCAMP.z) < 6.5) return 'fire';
+  if (campNextProj() && dist(p.x, p.z, CHANTIER.x, CHANTIER.z) < 4.5) return 'build';
+  return null;
+}
+function campUpdate(dt) {
+  if (CAMP.pop) { const P = CAMP.pop; P.t += dt; const k = clamp(P.t / 0.8, 0, 1), s = k < 1 ? 1 - Math.pow(1 - k, 3) * Math.cos(k * 9) : 1; P.g.scale.setScalar(Math.max(0.01, s)); if (k >= 1) CAMP.pop = null; }
+  if (FISH.ph === 'fire') campFireStep(dt);
+  else if (FISH.ph === 'build') campBuildStep(dt);
+}
+function bindCamp() {
+  $('ibItems').addEventListener('click', e => { const b = e.target.closest('[data-it]'); if (b) campFirePick(b.dataset.it); });
+  $('ibClose').onclick = () => { Snd.click(); campClose(); };
+}
 /* =========================================================
    MISSIONS
    ========================================================= */
@@ -5894,6 +6749,7 @@ function enterZone(z) {
 const M_HUB = {
   id: 'hub', icon: '⚓', title: 'Carnet de bord', hub: true, free: true, env: 'day',
   setup(m) {
+    fishEnd();
     if (!m.resume) resetPlayer(HUB_START.x, HUB_START.z, HUB_START.h, 0, 0);
     else { P.hull = 100; P.locked = false; G.trail = []; P.mesh.userData.crew.forEach(c => c.visible = true); }
     G.showCards = true; G.showGPS = true; m.qT = m.resume ? 25 : 50;
@@ -5925,10 +6781,11 @@ const M_HUB = {
       else if (nz && !Save.d.badge) say([`Prochain défi conseillé : <b>${nz.def.icon} ${nz.def.title}</b>. Suis la flèche magenta du compas, passe sous une autre arche, ou clique sur un défi du carnet de bord !`]);
     }
   },
-  onKey(m, k) { if (k === 'e' && m.near) enterZone(m.near); },
+  onKey(m, k) { if (k === 'e' && m.fishDock) return fishLand(m); if (k === 'e' && m.near) enterZone(m.near); },
   update(m, dt) {
     wxUpdate(dt);
     if (m.entering) return;
+    if (fishHub(m, dt)) return;
     for (const z of ZONES) {
       const rx = hx(z.h + 90), rz = hz(z.h + 90), W = 17;
       const r = segInter(P.px, P.pz, P.x, P.z, z.ax - rx * W, z.az - rz * W, z.ax + rx * W, z.az + rz * W);
@@ -6132,7 +6989,7 @@ function zoneTitle(big, small) {
 }
 
 /* ---------- flux de jeu ---------- */
-function hideAllOverlays() { ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi', 'leagues', 'leagueInvite', 'who'].forEach(id => $(id).classList.add('hidden')); }
+function hideAllOverlays() { fishEnd(); ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi', 'leagues', 'leagueInvite', 'who', 'fishCol'].forEach(id => $(id).classList.add('hidden')); }
 function launchMission(def) {
   fadeTo(() => {
     hideAllOverlays(); radioClear(); skyClear();
@@ -6186,6 +7043,7 @@ function openPause() {
   $('pSub').textContent = hub ? 'Le bateau t\'attend.' : 'Défi en cours : ' + m.def.title;
   $('pTotem').value = Save.d.totem || '';
   $('pCarnet').innerHTML = carnetHTML();
+  $('pFish').classList.toggle('hidden', !Save.d.fish && !Save.d.camp);
   $('pauseMenu').classList.remove('hidden');
 }
 function closePause() { G.pausedMenu = false; $('pauseMenu').classList.add('hidden'); }
@@ -6255,7 +7113,7 @@ function bindUI() {
 function boot() {
   Save.load(); Snd.on = Save.d.sound !== false;
   try {
-    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); initSplashBoat();
+    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); bindFishing(); bindCamp(); initSplashBoat();
     Save.d.boats = Save.d.boats || ['rib']; setBoat(Save.d.boat || 'rib', true);
     if (!Snd.on) { $('soundBtn').textContent = '🔇 Muet'; $('btnSoundMenu').textContent = '🔇 Son coupé'; }
     setEnv('day');
