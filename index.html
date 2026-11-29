@@ -117,6 +117,8 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 .plotAns input{width:80px;font:inherit;padding:5px 8px;border-radius:8px;border:2px solid var(--rope);background:#fff}
 #leader{z-index:44}
 #profile,#kofi{z-index:44}
+.sailStar{opacity:.22;filter:grayscale(1);margin-left:3px;font-size:.92em}.sailStar.on{opacity:1;filter:none}
+.bigStars .sailStar{font-size:.8em}
 #leagues{z-index:46}#leagueInvite{z-index:47}
 #leagues .paper,#leagueInvite .paper{width:min(600px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
 .lbLeague{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
@@ -835,7 +837,26 @@ const Snd = {
       const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700;
       this.seaG = c.createGain(); this.seaG.gain.value = 0.18;
       src.connect(f); f.connect(this.seaG); this.seaG.connect(this.master); src.start();
+      // vent et eau qui défilent (vitesse)
+      const ws = c.createBufferSource(); ws.buffer = buf; ws.loop = true; ws.playbackRate.value = 2.2;
+      this.windF = c.createBiquadFilter(); this.windF.type = 'bandpass'; this.windF.frequency.value = 900; this.windF.Q.value = 0.6;
+      this.windG = c.createGain(); this.windG.gain.value = 0;
+      ws.connect(this.windF); this.windF.connect(this.windG); this.windG.connect(this.master); ws.start();
     } catch (e) { this.ctx = null; }
+  },
+  whoosh(v) {
+    if (!this.ctx || !this.windG) return;
+    const t = this.ctx.currentTime;
+    this.windG.gain.setTargetAtTime(v * 0.32, t, 0.35);
+    this.windF.frequency.setTargetAtTime(700 + v * 1400, t, 0.4);
+  },
+  slap(p) {   // coup de mer sur la coque
+    if (!this.ctx || !this.noiseBuf) return;
+    const c = this.ctx, t = c.currentTime;
+    const s = c.createBufferSource(); s.buffer = this.noiseBuf; s.playbackRate.value = 0.7 + Math.random() * 0.4;
+    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22 + 0.4 * Math.min(1, p), t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    s.connect(f); f.connect(g); g.connect(this.master); s.start(t, Math.random() * 2); s.stop(t + 0.4);
   },
   setOn(v) { this.on = v; if (this.master) this.master.gain.value = v ? 0.7 : 0; },
   engine(thr, spd, active) {
@@ -2263,13 +2284,14 @@ function initGame() {
   G.dyn = new THREE.Group(); scene.add(G.dyn);
   // pool de sillage
   const wg = new THREE.PlaneGeometry(1, 1); wg.rotateX(-Math.PI / 2);
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 170; i++) {
     const m = new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ color: '#ffffff', map: glowTex(), transparent: true, opacity: 0, depthWrite: false }));
     m.visible = false; scene.add(m); G.wake.push({ m, life: 0, max: 1, s0: 1, s1: 3 });
   }
   G.targetMesh = makeTargetMarker(10); G.targetMesh.visible = false; scene.add(G.targetMesh);
   buildArches();
   bindInput();
+  initSpeedFX();
 }
 
 /* ---------- entrée clavier / souris / tactile ---------- */
@@ -2342,7 +2364,7 @@ function onKey(k, e) {
     case 'c': G.cam.mode = (G.cam.mode + 1) % 3; G.cam.yaw = 0; toast(['🎥 Vue poursuite', '🎥 Vue de dessus (Nord en haut)', '🎥 Vue barreur'][G.cam.mode], 'info', null, 1200); break;
     case 'm': toggleChart(); break;
     case 't':
-      if (G.warpLock || (m && m.def.noWarp)) { toast('⏩ Pas d\'accélération du temps pendant cette phase', 'info', null, 1500); break; }
+      if (G.warpLock || (m && m.def.noWarp && !m.sailMode)) { toast('⏩ Pas d\'accélération du temps pendant cette phase', 'info', null, 1500); break; }
       G.warp = G.warp === 1 ? 2 : G.warp === 2 ? 4 : 1; updateWarpBtn(); break;
     case 'k': hornPressed(); break;
     case 'b': openFleet(); break;
@@ -2442,18 +2464,22 @@ function updatePlayerMesh(dt) {
   const hl = P.mesh.userData.len * 0.45, hb = P.mesh.userData.beam * 0.5;
   const fwdH = waveH(P.x + hx(P.h) * hl, P.z + hz(P.h) * hl, t), aftH = waveH(P.x - hx(P.h) * hl, P.z - hz(P.h) * hl, t);
   const sbH = waveH(P.x + hx(P.h + 90) * hb, P.z + hz(P.h + 90) * hb, t), pbH = waveH(P.x - hx(P.h + 90) * hb, P.z - hz(P.h + 90) * hb, t);
-  P.y = wh * 0.9 + sp * 0.25;
+  P.y = wh * 0.9 + sp * 0.25 + FX.dy;
   P.mesh.position.set(P.x, P.y, P.z);
-  const pitch = Math.atan2(fwdH - aftH, hl * 2) + sp * 0.07;
+  const pitch = Math.atan2(fwdH - aftH, hl * 2) + sp * 0.07 + FX.pitch;
   P.heel = (P.heel || 0) + (heelAngle() - (P.heel || 0)) * Math.min(1, (dt || 0.016) * 1.5);
-  const roll = Math.atan2(sbH - pbH, hb * 2) - P.rud * sp * 0.12 + P.heel;
+  const roll = Math.atan2(sbH - pbH, hb * 2) - P.rud * sp * 0.12 + P.heel + FX.roll;
   animateSails();
   P.mesh.rotation.set(0, 0, 0); P.mesh.rotation.order = 'YXZ';
   P.mesh.rotation.y = -P.h * D2R; P.mesh.rotation.x = pitch; P.mesh.rotation.z = roll;
   // sillage
   if (dt > 0 && Math.abs(P.u) > 1.2) {
     G.wakeAcc = (G.wakeAcc || 0) + dt * (2 + Math.abs(P.u) * 1.2);
-    while (G.wakeAcc > 1) { G.wakeAcc -= 1; spawnWake(P.x - hx(P.h) * hl * 1.15, P.z - hz(P.h) * hl * 1.15, Math.abs(P.u)); }
+    while (G.wakeAcc > 1) {
+      G.wakeAcc -= 1; spawnWake(P.x - hx(P.h) * hl * 1.15, P.z - hz(P.h) * hl * 1.15, Math.abs(P.u));
+      // vagues d'étrave en V : plus on va vite, plus le sillage s'ouvre et mousse
+      if (FX.sf > 0.12 && Math.random() < FX.sf) for (const sd of [-1, 1]) spawnWake(P.x - hx(P.h) * hl * 0.6 + hx(P.h + 90) * sd * hb * (1.3 + FX.sf), P.z - hz(P.h) * hl * 0.6 + hz(P.h + 90) * sd * hb * (1.3 + FX.sf), Math.abs(P.u) * 0.8);
+    }
   }
 }
 function spawnWake(x, z, u) {
@@ -2641,7 +2667,7 @@ function updateCamera(dt, snap = false) {
   if (!c.drag && G.rt - c.lastDrag > 2.5 && c.mode !== 1) c.yaw *= Math.max(0, 1 - dt * 0.8);
   const k = snap ? 1 : 1 - Math.exp(-dt * 5);
   if (c.mode === 0) {
-    const yaw = P.h + c.yaw, d = c.dist, p = c.pitch;
+    const yaw = P.h + c.yaw, d = c.dist * (1 - 0.14 * FX.sf), p = c.pitch * (1 - 0.25 * FX.sf);
     _v.set(P.x - hx(yaw) * d * Math.cos(p), Math.max(P.y + 1.2, P.y + 2.0 + d * Math.sin(p)), P.z - hz(yaw) * d * Math.cos(p));
     camera.position.lerp(_v, k);
     camera.up.set(0, 1, 0);
@@ -2943,8 +2969,8 @@ function newMission(def, extra = {}) {
   clearDynamic();
   G.mission = Object.assign({ def, objs: [], faults: [], goods: [], score: 0, cool: {}, t0: 0, flags: {}, step: -1, done: false, quiz: { n: 0, ok: 0 } }, extra);
   G.t = 0; setEnv(def.env || 'day');
-  if (!def.hub && def.sailOK && !def.lockSail && !P.sail && P.boat && P.boat.kind === 'sail') setTimeout(() => toast('⛵ Fais cette épreuve à la voile : +1 étoile bonus !', 'info', 'Bouton ⛵ Voiles (touche V)', 4500), 1200);
-  if (!def.hub && P.sail && !def.sailOK) { P.sail = false; P.thr = 0; updateSailBtn(); setTimeout(() => toast('⚙️ Voiles affalées : cette épreuve se fait au moteur', 'info', def.motorWhy, 4500), 1200); }
+  if (!def.hub && def.sailOK && !def.lockSail && !P.sail && P.boat && P.boat.kind === 'sail') setTimeout(() => toast('⛵ Fais toute cette épreuve à la voile pour gagner l\'étoile voile !', 'info', 'Bouton ⛵ Voiles (touche V)', 4500), 1200);
+  if (!def.hub && P.sail && !def.sailOK) { P.sail = false; P.thr = 0; updateSailBtn(); if (def.id !== 'arcade') setTimeout(() => toast('⚙️ Voiles affalées : cette épreuve se fait au moteur', 'info', def.motorWhy, 4500), 1200); }
   for (const z of ZONES) if (z.arch) z.arch.visible = !!def.hub;
   $('mTitle').textContent = def.icon + ' ' + def.title;
   renderObjs(); updateScore();
@@ -2958,13 +2984,13 @@ function finishMission(success, msg) {
   Snd.engine(0, 0, false);
   let stars = 0;
   if (success) stars = m.def.stars ? m.def.stars(m) : (m.faults.length === 0 ? 3 : m.faults.length <= 2 ? 2 : 1);
-  // bonus voile : épreuve faite surtout à la voile = +1 étoile
-  m.sailBonus = !!(success && m.def.sailOK && !m.def.hub && (m.tAll || 0) > 15 && (m.tSail || 0) >= 0.6 * m.tAll);
-  if (m.sailBonus) stars = Math.min(3, stars + 1);
+  // étoile voile : une 4e étoile, seulement si l'épreuve est faite ENTIÈREMENT à la voile
+  m.sailBonus = !!(success && m.def.sailOK && !m.def.hub && (m.tAll || 0) > 15 && (m.tSail || 0) >= 0.97 * m.tAll);
   m.stars = stars;
   if (!m.def.free) {
     const id = m.def.id;
     Save.d.stars[id] = Math.max(Save.d.stars[id] || 0, stars);
+    if (m.sailBonus) { Save.d.sailStars = Save.d.sailStars || {}; Save.d.sailStars[id] = true; }
     Save.d.best[id] = Math.max(Save.d.best[id] || -9999, m.score);
     Save.write();
     lbAfterMission(m);
@@ -2992,6 +3018,7 @@ function loop() {
   const rdt = Math.min(clock.getDelta(), 0.1);
   G.rt += rdt;
   const playing = G.state === 'play' && G.blocks === 0 && !G.pausedMenu && G.mission && !G.mission.done;
+  updateSpeedFX(playing ? rdt : 0, playing && !P.locked);
   if (playing) {
     const n = G.warp, sub = rdt > 0.05 ? 2 : 1;
     for (let i = 0; i < n * sub; i++) { if (G.blocks > 0 || G.pausedMenu || G.mission.done) break; step(rdt / sub); }
@@ -2999,7 +3026,7 @@ function loop() {
   updateSplash(rdt);
   if (G.state === 'splash') {
   } else {
-    updateCamera(rdt);
+    updateCamera(rdt); applyCamFX(rdt);
   }
   radioUpdate(rdt); skyUpdate(rdt);
   updatePlayerMesh(playing ? rdt * G.warp : 0);
@@ -3135,7 +3162,7 @@ function setSail(on, auto) {
   if (P.boat.kind !== 'sail') { toast('Ce bateau n\'a pas de voiles : choisis un voilier dans 🚤 Flotte.', 'info', null, 2500); return; }
   const md = G.mission && G.mission.def;
   if (md && md.lockSail && !inHub()) { toast('⛵ Pas de changement de propulsion pendant cette épreuve', 'info', 'Choisis voile ou moteur avant de passer sous l\'arche.', 3000); return; }
-  if (on && !inHub() && !(md && md.sailOK)) { toast('⚙️ Cette épreuve se fait au moteur', 'info', md && md.motorWhy, 3500); return; }
+  if (on && !inHub() && !(md && (md.sailOK || (md.id === 'arcade' && G.mission.sailMode)))) { toast('⚙️ Cette épreuve se fait au moteur', 'info', md && md.motorWhy, 3500); return; }
   P.sail = on; P.thr = on && !auto ? 0.7 : 0; P.cruise = 0;
   if (!auto) toast(on ? '⛵ Voiles hissées : ↑ / ↓ règlent la voilure' : '⚙️ Voiles affalées : au moteur', 'info', null, 2200);
   updateSailBtn();
@@ -3147,7 +3174,7 @@ function sailTip(auto) {
   if (!Save.d.sailTip) {
     Save.d.sailTip = true; Save.write();
     say([`⛵ Voiles hissées ! Ici on navigue au vent (${w}). <b>↑ ↓</b> règlent la toile, <b>← →</b> la barre. La <b>flèche blanche</b> du compas montre d'où vient le vent, et le bandeau au-dessus des instruments ton allure.`,
-      `À moins de 40° du vent, les voiles faseyent et le bateau s'arrête : abats, ou tire des bords pour remonter au vent. Dans la brise, réduis la toile avec ↓. Le bouton <b>⚙️ Moteur</b> (touche V) affale les voiles.`, `⭐ Bonus : une épreuve faite <b>à la voile</b> rapporte <b>une étoile de plus</b> !`]);
+      `À moins de 40° du vent, les voiles faseyent et le bateau s'arrête : abats, ou tire des bords pour remonter au vent. Dans la brise, réduis la toile avec ↓. Le bouton <b>⚙️ Moteur</b> (touche V) affale les voiles.`, `⭐ Une épreuve faite <b>entièrement à la voile</b> rapporte une <b>4e étoile</b>, l'étoile voile ⛵ !`]);
   } else if (auto) toast('⛵ Voiles hissées', 'info', `${w.replace(/<\/?b>/g, '')} · ↑ pour border la toile · ⚙️ Moteur pour affaler`, 3500);
 }
 function updateSailBtn() {
@@ -3376,7 +3403,10 @@ const ARC_ENC = {
     e: 'Le navire qui vient de TRIBORD est prioritaire sur toi (règle 15) ; celui de bâbord doit s\'écarter de toi. Ralentis franchement ou viens sur tribord pour passer derrière celui de tribord, sans couper sa route.' }
 };
 function arcEnc(id) { return ARC_ENC[id] || ENCOUNTERS.find(e => e.id === id); }
-function arcHard() { return true; }   // l'arcade se joue toujours sans consignes
+function arcHard() { return true; }
+function arcSail() { return !!(G.mission && G.mission.sailMode); }
+/* distance d'apparition : plus courte à la voile (on va moins vite) */
+function arcD(base, k) { return arcSail() ? 55 + Math.abs(P.u) * 6 : base + Math.abs(P.u) * k; }   // l'arcade se joue toujours sans consignes
 
 /* ---------- bateau & interface ---------- */
 function arcSwapBoat() {
@@ -3399,7 +3429,7 @@ function arcBanner(big, small, col, info) {
 }
 function arcHUD(m) {
   const hearts = '❤️'.repeat(Math.max(0, m.lives)) + '🖤'.repeat(Math.max(0, 3 - m.lives));
-  const txt = [hearts + ' &nbsp;Vies' + '', `Combo <b>x${m.combo}</b> · ${m.ok} réussie${m.ok > 1 ? 's' : ''}`, `⚡ Niveau ${m.lvl + 1} · ${Math.round(P.boat.maxKn)} nds max`];
+  const txt = [hearts + ' &nbsp;Vies' + '', `Combo <b>x${m.combo}</b> · ${m.ok} réussie${m.ok > 1 ? 's' : ''}`, (m.sailMode ? `⛵ Niveau ${m.lvl + 1} · points ×1,5` : `⚡ Niveau ${m.lvl + 1} · ${Math.round(P.boat.maxKn)} nds max`)];
   const key = txt.join('|'); if (key === m.hudKey) return; m.hudKey = key;
   m.objs = txt.map(t => ({ t, st: 'arc' })); renderObjs();
 }
@@ -3410,8 +3440,17 @@ function arcPortArrow(s) {
   el.classList.remove('hidden');
   el.querySelector('.pa').style.transform = `rotate(${rel}deg)`;
 }
+/* météo de l'arcade à la voile : vent et force selon le temps du moment */
+const ARC_WX = ['beau', 'beau', 'calme', 'frais', 'frais', 'grain'];
+function arcWeather(m, kind, first) {
+  const w = WX_LIST[kind] || WX_LIST.beau;
+  m.wx = kind; m.windBase = Math.max(6, rand(w.wind[0], w.wind[1]));   // jamais de pétole complète en arcade
+  G.windFrom = first ? norm360(WX.started ? WX.dir : rand(0, 360)) : norm360(G.windFrom + rand(-60, 60));
+  G.windKn = m.windBase; WAVE.amp = w.amp;
+  if (!first) toast(`📻 Météo : ${w.icon} ${w.name}`, 'info', `Vent de ${dirName(G.windFrom)}, ${Math.round(m.windBase)} nœuds (force ${beaufort(m.windBase)})`, 4000);
+}
 function arcGood(m, label) {
-  m.ok++; const pts = 100 * m.combo; m.combo = Math.min(5, m.combo + 1);
+  m.ok++; const pts = Math.round(100 * m.combo * (m.sailMode ? 1.5 : 1)); m.combo = Math.min(5, m.combo + 1);
   good(label + ' · +' + pts, pts);
 }
 function arcFault(m, key, title, exp) { fault('arc' + m.n + key, title, exp, 0, 99); }
@@ -3467,7 +3506,7 @@ function makeArcVessel(kind) {
 const ARC_MAKE = {
   /* une cardinale, danger visible, à fleur d'eau ou immergé */
   card(m) {
-    const h0 = P.h, D = 110 + Math.abs(P.u) * 2.5;
+    const h0 = P.h, D = arcD(110, 2.5);
     const b0 = fwdPt(h0, D);
     const opts = Object.keys(CARD_DIR).filter(k => { const d = Math.abs(norm180(CARD_DIR[k] - h0)); return d >= 45 && d <= 135; });
     const t = pick(opts), safe = CARD_DIR[t], vis = pickVis();
@@ -3480,7 +3519,7 @@ const ARC_MAKE = {
   },
   /* deux cardinales qui encadrent un danger : on passe à l'extérieur */
   card2(m) {
-    const h0 = P.h, D = 120 + Math.abs(P.u) * 2.5, c0 = fwdPt(h0, D, rand(-10, 10));
+    const h0 = P.h, D = arcD(120, 2.5), c0 = fwdPt(h0, D, rand(-10, 10));
     const pair = Math.abs(Math.abs(norm180(0 - h0)) - 90) < 45 ? ['N', 'S'] : ['E', 'W'];
     const gap = rand(40, 55);
     const s = { kind: 'card2', h0, pair, meshes: [], rocks: [], buoys: [], marks: [] };
@@ -3496,7 +3535,7 @@ const ARC_MAKE = {
     return s;
   },
   iso(m) {
-    const h0 = P.h, D = 110 + Math.abs(P.u) * 2.5, b0 = fwdPt(h0, D);
+    const h0 = P.h, D = arcD(110, 2.5), b0 = fwdPt(h0, D);
     const s = { kind: 'iso', h0, bx: b0.x, bz: b0.z, need: 22, meshes: [], rocks: [], buoys: [dynBuoy('iso', b0.x, b0.z, 1.5)] };
     const vis = pickVis();
     for (let i = 0; i < 6; i++) arcRocks(s, b0.x, b0.z, i * 60 + rand(0, 30), 1, rand(6, 15), 0, 2, vis === 'visible' ? 'visible' : 'hidden');
@@ -3505,7 +3544,7 @@ const ARC_MAKE = {
     return s;
   },
   wreck(m) {
-    const h0 = P.h, D = 110 + Math.abs(P.u) * 2.5, b0 = fwdPt(h0, D, rand(-6, 6));
+    const h0 = P.h, D = arcD(110, 2.5), b0 = fwdPt(h0, D, rand(-6, 6));
     const s = { kind: 'iso', wreck: true, h0, bx: b0.x, bz: b0.z, need: 28, meshes: [], rocks: [], buoys: [dynBuoy('wreck', b0.x, b0.z, 1.5)] };
     for (let i = 0; i < 5; i++) arcRocks(s, b0.x, b0.z, rand(0, 360), 1, rand(4, 20), 0, 2, 'hidden');
     s.exp = 'Bouée à rayures bleues et jaunes, croix jaune : épave nouvellement signalée, pas encore portée sur les cartes. On s\'en tient très à l\'écart.';
@@ -3514,7 +3553,7 @@ const ARC_MAKE = {
   },
   /* entrée ou sortie de port : marques isolées ou portes, flèche vers le port */
   port(m) {
-    const h0 = P.h, entering = Math.random() < 0.5, D = 100 + Math.abs(P.u) * 2;
+    const h0 = P.h, entering = Math.random() < 0.5, D = arcD(100, 2);
     const n = 3 + (m.lvl >= 2 ? Math.floor(rand(0, 2.99)) : m.lvl >= 1 ? Math.floor(rand(0, 1.99)) : 0);
     const s = { kind: 'port', h0, entering, meshes: [], rocks: [], buoys: [], marks: [] };
     for (let i = 0; i < n; i++) {
@@ -3545,7 +3584,7 @@ const ARC_MAKE = {
   },
   /* zone de baignade balisée en jaune */
   yzone(m) {
-    const h0 = P.h, D = 110 + Math.abs(P.u) * 2, side = Math.random() < 0.5 ? 1 : -1;
+    const h0 = P.h, D = arcD(110, 2), side = Math.random() < 0.5 ? 1 : -1;
     const a0 = D, a1 = D + 130, r0 = side * -14, r1 = side * 70;
     const s = { kind: 'yzone', h0, a1, meshes: [], rocks: [], buoys: [] };
     const corner = (a, r) => fwdPt(h0, a, r);
@@ -3565,7 +3604,7 @@ const ARC_MAKE = {
   },
   /* une personne à l'eau à récupérer */
   mob(m) {
-    const h0 = P.h, D = 120 + Math.abs(P.u) * 2, p = fwdPt(h0, D, rand(-14, 14));
+    const h0 = P.h, D = arcD(120, 2), p = fwdPt(h0, D, rand(-14, 14));
     const v = makeScout('#b03a2e', '#1f6b3a', true); v.rotation.x = -0.3; v.position.set(p.x, -1.15, p.z); G.dyn.add(v);
     const s = { kind: 'mob', h0, x: p.x, z: p.z, v, meshes: [v], rocks: [], buoys: [] };
     s.exp = 'Personne à l\'eau : on ralentit tôt, on revient lentement (moins de 3-4 nœuds) et on s\'arrête tout près d\'elle, hélice débrayée. Jamais à pleine vitesse à côté d\'un nageur !';
@@ -3576,7 +3615,7 @@ const ARC_MAKE = {
   },
   /* bateau de plongée, pavillon Alpha */
   divers(m) {
-    const h0 = P.h, D = 120 + Math.abs(P.u) * 2.5, p = fwdPt(h0, D, rand(-12, 12));
+    const h0 = P.h, D = arcD(120, 2.5), p = fwdPt(h0, D, rand(-12, 12));
     const b = makeMotorBoat('#f2a900'); b.scale.setScalar(0.8); b.position.set(p.x, 0, p.z); b.rotation.y = rand(0, 6); G.dyn.add(b);
     const pole = new THREE.Group(); pole.position.set(p.x, 0, p.z); G.dyn.add(pole);
     add(pole, new THREE.CylinderGeometry(0.04, 0.04, 3.4, 5), mstd('#ddd'), 0, 2.4, 0);
@@ -3592,11 +3631,12 @@ const ARC_MAKE = {
   },
   /* croisements : RIPAM, marques de jour et feux de nuit */
   cross(m, force) {
-    const pool = ['stbd', 'stbd', 'port', 'head', 'sail', 'fish', 'over'];
+    const pool = m.sailMode ? ['v0', 'v1', 'v2', 'v3', 'v2', 'v3', 'v4'] : ['stbd', 'stbd', 'port', 'head', 'sail', 'fish', 'over'];
     if (m.lvl >= 1) pool.push('nuc', 'ram', 'overtaken');
-    if (m.lvl >= 2) pool.push('cbd', 'double', 'nuc');
-    const id = force || pick(pool), E = arcEnc(id);
-    const h0 = P.h, vp = Math.max(6, Math.abs(P.u)), T = 11;
+    if (m.lvl >= 2) pool.push(m.sailMode ? 'cbd' : 'double', 'cbd', 'nuc');
+    let id = force || pick(pool), E;
+    if (/^v\d$/.test(id)) { E = SAIL_ENC[+id[1]].make(); id = E.id; } else E = arcEnc(id);   // rencontres à la voile
+    const h0 = P.h, vp = Math.max(m.sailMode ? 2 : 6, Math.abs(P.u)), T = m.sailMode ? 30 : 11;
     const s = { kind: 'cross', id, E, h0, u0: vp, t: 0, minD: 1e9, along: 0, side: 0, maxSt: 0, maxPo: 0, minSp: 9, meshes: [], rocks: [], buoys: [] };
     if (id === 'overtaken') {
       const sd = Math.random() < 0.5 ? 1 : -1, p = fwdPt(h0, -75, sd * 24);
@@ -3607,11 +3647,12 @@ const ARC_MAKE = {
     }
     const spawnCross = (EE, relOverride) => {
       const va = EE.va * (EE.id === 'over' ? 1.6 : 1.3);
-      const ah = norm360(h0 + (relOverride !== undefined ? relOverride : EE.rel));
+      const ah = EE.ah !== undefined && relOverride === undefined ? EE.ah : norm360(h0 + (relOverride !== undefined ? relOverride : EE.rel));
       let ax, az;
       if (EE.id === 'over') { const p = fwdPt(h0, 170, 4); ax = p.x; az = p.z; }
       else { const c = fwdPt(h0, vp * T); ax = c.x - hx(ah) * va * T; az = c.z - hz(ah) * va * T; }
       const a = spawnAI(EE.ai, ax, az, ah, va, { h0: ah, u0: va, turn: 16 });
+      if (EE.decide) EE.decide(EE, a);
       if (EE.type === 'headon') a.brain = (a) => { if (!a.turned && dist(a.x, a.z, P.x, P.z) < 160) { a.turned = true; a.th = a.h0 + 35; } };
       if (EE.type === 'standon') a.brain = (a) => { if (!a.turned && dist(a.x, a.z, P.x, P.z) < 190) { a.turned = true; a.th = a.h0 + 75; a.tu = a.u0 * 0.6; } };
       return a;
@@ -3632,7 +3673,7 @@ const ARC_MAKE = {
 /* ---------- jugement ---------- */
 function arcEval(m, s, dt) {
   s.t = (s.t || 0) + dt;
-  const tmax = s.kind === 'port' ? 40 : s.kind === 'mob' ? 45 : 28;
+  const tmax = (s.kind === 'port' ? 40 : s.kind === 'mob' ? 45 : 28) * (m.sailMode ? 1.8 : 1);
   if (s.t > tmax) {
     s.done = true;
     if (s.kind === 'mob') arcFault(m, 'mob', 'Personne laissée à l\'eau !', s.exp);
@@ -3695,18 +3736,18 @@ function arcEval(m, s, dt) {
     if (d < s.minD) { s.minD = d; s.along = (P.x - a.x) * hx(a.h) + (P.z - a.z) * hz(a.h); s.side = norm180(bearing(P.x, P.z, a.x, a.z) - P.h); }
     if (a.hitCd > 0 || (s.ai2 && s.ai2.hitCd > 0)) { s.done = true; return; }   // abordage : déjà compté
     if (s.id === 'overtaken') {
-      if (ahead(s.h0, a.x, a.z).along > -60 && s.t < 22) return;
+      if (ahead(s.h0, a.x, a.z).along > -60 && s.t < (m.sailMode ? 44 : 22)) return;
       s.done = true;
       if (Math.max(s.maxSt, -s.maxPo) > 20 || s.minSp < 0.7) arcFault(m, 'ot', 'Tu étais rattrapé : il fallait garder cap et vitesse !', E.e);
       else arcGood(m, 'Rattrapé : cap et vitesse tenus');
       return;
     }
-    if (!((d > s.minD + 25 && s.minD < 400) || s.t > 18)) return;
+    if (!((d > s.minD + 25 && s.minD < 400) || s.t > (m.sailMode ? 44 : 18))) return;
     s.done = true;
     let f = null;
     const req = E.req || 35;
     if (s.id === 'fish') { if (s.along < 0 && s.minD < 250) f = 'Tu es passé sur l\'arrière du chalutier !'; else if (s.minD < 60) f = 'Trop près du chalutier !'; }
-    else if (E.type === 'giveway') { if (s.along > 0 && s.minD < Math.max(90, req + 30)) f = 'Tu lui as coupé la route sur l\'avant !'; else if (s.minD < req) f = 'Passage beaucoup trop près !'; }
+    else if (E.type === 'giveway') { if (s.along > 20 && s.minD < (m.sailMode ? 60 : Math.max(90, req + 30))) f = 'Tu lui as coupé la route sur l\'avant !'; else if (s.minD < req) f = 'Passage beaucoup trop près !'; }
     else if (E.type === 'headon') { if (s.maxSt < 12) f = 'Face à face : il fallait venir sur TRIBORD !'; else if (s.side > 0) f = 'Croisement tribord contre tribord !'; }
     else if (E.type === 'standon') { if (Math.max(s.maxSt, -s.maxPo) > 25 || s.minSp < 0.6) f = 'Tu étais privilégié : garde cap et vitesse !'; }
     else if (E.type === 'overtake') { if (s.minD < 25) f = 'Dépassement trop près !'; }
@@ -3725,23 +3766,34 @@ function arcPool(m) {
 }
 const M_ARCADE = {
   id: 'arcade', icon: '⚡', title: 'Arcade', tag: 'Réflexes',
-  desc: 'Pas de questions ni de consignes : des situations en rafale, de jour, de nuit et dans la brume. 3 vies !',
+  desc: 'Pas de questions ni de consignes : des situations en rafale, de jour, de nuit et dans la brume. 3 vies ! Avec un voilier choisi dans 🚤 Flotte : à la voile, météo et règles des voiliers, +50 % de points.',
   env: 'day', noWarp: true, noClamp: true,
   setup(m) {
-    arcSwapBoat();
-    resetPlayer(ARC_ORIGIN.x, ARC_ORIGIN.z, 90, 11, 1);
+    // le bateau choisi dans 🚤 Flotte décide : voilier = arcade à la voile (météo, règles des voiliers, +50 % de points)
+    m.sailMode = !!(P.boat && P.boat.kind === 'sail');
+    if (m.sailMode) {
+      arcWeather(m, WX.started ? WX.cur : 'beau', true);
+      resetPlayer(ARC_ORIGIN.x, ARC_ORIGIN.z, norm360(G.windFrom + pick([-90, 90])), 3, 0.85);
+      P.sail = true; updateSailBtn();
+    } else {
+      arcSwapBoat();
+      resetPlayer(ARC_ORIGIN.x, ARC_ORIGIN.z, 90, 11, 1);
+    }
     Object.assign(m, { lives: 3, combo: 1, ok: 0, lvl: 0, n: 0, gap: 3, sit: null, old: [], fSeen: 0, phase: 'day', ph: 0, last: null });
     m.faultsIn = (s) => m.faults.length > (s.f0 || 0);
     G.showGPS = true;
   },
   start(m) {
     m.step = 0; arcHUD(m);
-    say([arcHard()
+    say([m.sailMode
+      ? `⛵ <b>Arcade à la voile</b> (ton voilier de la 🚤 Flotte) : mêmes situations, mais au vent, qui souffle du <b>${dirName(G.windFrom)}</b> à ${Math.round(G.windKn)} nœuds, et la météo va changer ! Les règles de barre sont celles des <b>voiliers</b>. Tu ne peux pas remonter à moins de 40° du vent : anticipe. Chaque situation réussie rapporte <b>+50 % de points</b>. ↑ ↓ règlent la toile, et le bouton <b>⏩</b> accélère le temps. 3 vies ❤️ !`
+      : arcHard()
       ? `⚡ <b>Arcade</b> : aucune consigne ne s'affiche. À toi de reconnaître les marques, les feux et les situations. Seule une flèche ⚓ t'indique le port. 3 vies ❤️, bon vent !`
       : `⚡ <b>Mode arcade</b> ! Ça va vite : cardinales, ports, zones de baignade, plongeurs, croisements de jour, de nuit et dans la brume. Pas de questions : <b>manœuvre</b> ! Chaque erreur coûte une vie ❤️. ← → pour barrer, ↓ pour ralentir.`]);
   },
   update(m, dt) {
     P.hull = 100;
+    if (m.sailMode) { const gust = m.wx === 'grain' || m.wx === 'frais' ? Math.sin(G.t * 0.37) * Math.sin(G.t * 0.11) * 4 : Math.sin(G.t * 0.21) * 1; G.windKn = Math.max(4, m.windBase + gust); }
     while (m.fSeen < m.faults.length) {
       const fl = m.faults[m.fSeen++]; m.score += fl.pts; fl.pts = 0; updateScore();
       m.lives--; m.combo = 1; shake(0.4);
@@ -3761,10 +3813,12 @@ const M_ARCADE = {
       m.toggled = true; m.n--; m.ph++;
       m.phase = ARC_PHASES[m.ph % ARC_PHASES.length]; setEnv(m.phase);
       const tx = ARC_PHASE_TXT[m.phase]; arcBanner(tx[0], tx[1], '#9fb4ff', true);
+      if (m.sailMode) arcWeather(m, pick(ARC_WX.filter(k => k !== m.wx)));
       m.gap = 2.4; return;
     }
     m.toggled = false;
-    if (m.n > 1 && (m.n - 1) % 3 === 0) { m.lvl++; P.boat.maxKn = Math.min(40, ARC_BOAT.maxKn + m.lvl * 2.5); toast('⚡ Plus vite ! ' + Math.round(P.boat.maxKn) + ' nœuds', 'info', null, 1500); }
+    if (m.n > 1 && (m.n - 1) % 3 === 0 && m.sailMode) { m.lvl++; }
+    else if (m.n > 1 && (m.n - 1) % 3 === 0) { m.lvl++; P.boat.maxKn = Math.min(40, ARC_BOAT.maxKn + m.lvl * 2.5); toast('⚡ Plus vite ! ' + Math.round(P.boat.maxKn) + ' nœuds', 'info', null, 1500); }
     let kind; do { kind = pick(arcPool(m)); } while (kind === m.last && kind !== 'cross');
     m.last = kind;
     m.sit = ARC_MAKE[kind](m); m.sit.f0 = m.faults.length;
@@ -3958,7 +4012,14 @@ function lbPost(mode, score) {
   return lbSend('scores', full).then(() => true)
     .catch(e => e.status === 400 ? lbSend('scores', Object.assign(base, { crew: c.id === 'perso' ? 'cormoran' : c.id })).then(() => true).catch(() => false) : false);
 }
-function lbTotalStars() { return ZONES.reduce((a, z) => a + (Save.d.stars[z.def.id] || 0), 0); }
+function hasSailStar(id) { return !!(Save.d.sailStars && Save.d.sailStars[id]); }
+function starsTotal() { return ZONES.reduce((a, z) => a + (Save.d.stars[z.def.id] || 0) + (hasSailStar(z.def.id) ? 1 : 0), 0); }
+function starsMax() { return ZONES.length * 3 + ZONES.filter(z => z.def.sailOK).length; }
+function starStr(z) {
+  const s = Math.min(3, Save.d.stars[z.def.id] || 0);
+  return '★'.repeat(s) + '☆'.repeat(3 - s) + (z.def.sailOK ? `<span class="sailStar${hasSailStar(z.def.id) ? ' on' : ''}" title="Étoile voile : épreuve faite entièrement à la voile">⛵</span>` : '');
+}
+function lbTotalStars() { return starsTotal(); }
 /* appelé à la fin de chaque défi */
 function lbAfterMission(m) {
   if (m.def.id === 'arcade') lbPost('arcade', m.score);
@@ -4635,6 +4696,115 @@ function bindLeagues() {
   };
   $('lgInvNo').onclick = () => { $('leagueInvite').classList.add('hidden'); PENDING_LEAGUE = null; };
   setTimeout(checkInvite, 1200);
+}
+
+/* =========================================================
+   SENSATION DE VITESSE : embruns, coups de mer, caméra, son
+   hors-bord : fort à partir de ~20 nds · voile : dès 6 nds, fort à 10 nds,
+   et ça tape au près avec des embruns
+   ========================================================= */
+const FX = { sf: 0, pound: 0, slam: 0, nextSlam: 1, dy: 0, pitch: 0, roll: 0, sprayAcc: 0, pts: null, n: 700, fovSet: 58 };
+
+function fxSpeedFactor() {
+  const kn = Math.abs(P.u) / KN;
+  if (P.sail) return clamp((kn - 4.5) / 5.5, 0, 1);       // 6 nds : ça accélère · 10 nds : ça va vite
+  return clamp((kn - 12) / 12, 0, 1);                     // hors-bord : 20 nds = déjà fort, 24+ = à fond
+}
+function fxPound() {
+  if (P.sail) {
+    const a = Math.abs(twaNow());
+    if (a < 36 || a > 75) return 0;
+    return clamp((75 - a) / 35, 0, 1) * clamp(G.windKn / 14, 0.3, 1.4) * clamp(Math.abs(P.u) / KN / 4, 0, 1);   // au près, ça tape
+  }
+  return FX.sf * clamp(0.5 + WAVE.amp, 0.5, 1.6);
+}
+
+/* ---------- embruns (particules) ---------- */
+function initSpeedFX() {
+  const N = FX.n, geo = new THREE.BufferGeometry();
+  FX.pos = new Float32Array(N * 3); FX.vel = new Float32Array(N * 3); FX.life = new Float32Array(N);
+  for (let i = 0; i < N; i++) FX.pos[i * 3 + 1] = -999;
+  geo.setAttribute('position', new THREE.BufferAttribute(FX.pos, 3));
+  FX.pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#f4fbff', size: 0.6, map: glowTex(), transparent: true, opacity: 0.85, depthWrite: false, sizeAttenuation: true }));
+  FX.pts.frustumCulled = false; scene.add(FX.pts);
+  FX.cursor = 0;
+}
+function fxSpawn(x, y, z, vx, vy, vz, life) {
+  const i = FX.cursor = (FX.cursor + 1) % FX.n, j = i * 3;
+  FX.pos[j] = x; FX.pos[j + 1] = y; FX.pos[j + 2] = z;
+  FX.vel[j] = vx; FX.vel[j + 1] = vy; FX.vel[j + 2] = vz; FX.life[i] = life;
+}
+function fxBowSpray(count, burst) {
+  const L = P.mesh.userData.len, B = P.mesh.userData.beam, fx = hx(P.h), fz = hz(P.h), rx = hx(P.h + 90), rz = hz(P.h + 90);
+  const u = Math.abs(P.u), blow = P.sail ? 0.35 : 0.15;   // le vent apparent rabat les embruns vers l'arrière
+  for (let k = 0; k < count; k++) {
+    const side = Math.random() < 0.5 ? -1 : 1, along = L * rand(0.18, 0.4);
+    const x = P.x + fx * along + rx * side * B * rand(0.3, 0.5), z = P.z + fz * along + rz * side * B * rand(0.3, 0.5);
+    const out = burst ? rand(0.8, 2.4) : rand(1.1, 2.8) * (0.6 + FX.sf), up = burst ? rand(3.5, 7) : rand(1.0, 3.0) * (0.6 + FX.sf);
+    const fwd = u * (burst ? rand(0.35, 0.7) : rand(0.55, 0.85)) - u * blow;
+    fxSpawn(x, P.y + 0.25, z, fx * fwd + rx * side * out, up, fz * fwd + rz * side * out, rand(0.4, burst ? 1.3 : 0.8));
+  }
+}
+function updateSpeedFX(dt, active) {
+  if (!FX.pts) return;
+  const target = active ? fxSpeedFactor() : 0;
+  FX.sf += (target - FX.sf) * Math.min(1, dt * 2.5);
+  FX.pound += ((active ? fxPound() : 0) - FX.pound) * Math.min(1, dt * 2);
+  // embruns continus
+  if (active && dt > 0) {
+    FX.sprayAcc += dt * (FX.sf * FX.sf * 240 + FX.pound * 70);
+    const n = Math.floor(FX.sprayAcc); FX.sprayAcc -= n; if (n) fxBowSpray(Math.min(n, 40), false);
+    // gerbe d'eau derrière le hors-bord lancé (« queue de coq »)
+    if (!P.sail && FX.sf > 0.2) {
+      FX.tailAcc = (FX.tailAcc || 0) + dt * FX.sf * 110;
+      const L = P.mesh.userData.len, fx = hx(P.h), fz = hz(P.h), rx = hx(P.h + 90), rz = hz(P.h + 90), u = Math.abs(P.u);
+      while (FX.tailAcc > 1) {
+        FX.tailAcc -= 1; const sd = rand(-1, 1);
+        fxSpawn(P.x - fx * L * 0.52, P.y + 0.15, P.z - fz * L * 0.52, fx * u * rand(0.3, 0.55) + rx * sd * 1.2, rand(1.5, 3.6) * FX.sf, fz * u * rand(0.3, 0.55) + rz * sd * 1.2, rand(0.5, 0.9));
+      }
+    }
+    // coups de mer : le bateau tape
+    FX.nextSlam -= dt;
+    const slamPow = Math.max(FX.pound, FX.sf * 0.8);
+    if (FX.nextSlam <= 0) {
+      FX.nextSlam = rand(0.45, 1.3) / Math.max(0.35, slamPow);
+      if (slamPow > 0.25) {
+        FX.slam = Math.min(1.2, FX.slam + slamPow * rand(0.6, 1));
+        fxBowSpray(Math.round(10 + 35 * slamPow), true);
+        if (Snd.slap) Snd.slap(slamPow);
+      }
+    }
+  }
+  FX.slam *= Math.max(0, 1 - dt * 3.2);
+  const t = G.rt;
+  // petits sauts sur le clapot à grande vitesse + coups de mer
+  FX.dy = FX.sf * 0.09 * Math.abs(Math.sin(t * 9.3) * Math.sin(t * 3.7)) + FX.slam * 0.22;
+  FX.pitch = -FX.slam * 0.09 + FX.sf * 0.02 * Math.sin(t * 7.1);
+  FX.roll = (FX.sf * 0.025 + FX.pound * 0.02) * Math.sin(t * 5.3) * Math.sin(t * 1.9);
+  // particules
+  const p = FX.pos;
+  for (let i = 0; i < FX.n; i++) {
+    if (FX.life[i] <= 0) continue;
+    const j = i * 3; FX.life[i] -= dt;
+    FX.vel[j + 1] -= 9.8 * dt;
+    p[j] += FX.vel[j] * dt; p[j + 1] += FX.vel[j + 1] * dt; p[j + 2] += FX.vel[j + 2] * dt;
+    if (FX.life[i] <= 0 || p[j + 1] < -0.2) { FX.life[i] = 0; p[j + 1] = -999; }
+  }
+  FX.pts.geometry.attributes.position.needsUpdate = true;
+  FX.pts.material.opacity = G.night ? 0.35 : 0.85;
+  // son : vent et eau qui défilent
+  if (Snd.whoosh) Snd.whoosh(active ? Math.max(FX.sf, FX.pound * 0.7) : 0);
+}
+/* caméra : champ qui s'élargit, vibrations, coups de mer */
+function applyCamFX(dt) {
+  const m = G.mission;
+  const cinema = G.state === 'play' && G.cam.mode !== 1 && !(m && m.def.id === 'night');
+  if (cinema) {
+    const fov = 58 + 11 * FX.sf;
+    if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
+    const a = 0.035 * FX.sf * FX.sf + 0.18 * FX.slam;
+    if (a > 0.002) { camera.position.x += (Math.random() - 0.5) * a; camera.position.y += (Math.random() - 0.5) * a + FX.slam * 0.12; camera.position.z += (Math.random() - 0.5) * a; }
+  } else if (G.state === 'play' && !(m && m.def.id === 'night') && Math.abs(camera.fov - 58) > 0.05) { camera.fov = 58; camera.updateProjectionMatrix(); }
 }
 /* =========================================================
    MISSIONS
@@ -5404,11 +5574,11 @@ function hubObjs() {
   const m = G.mission, nz = nextZone();
   m.objs = ZONES.map((z, i) => {
     const s = Save.d.stars[z.def.id] || 0;
-    return { t: `<span class="zoneLi" data-z="${i}" title="${z.def.title} : lancer ce défi"><span>${z.def.icon} <span class="zt">${z.def.title}</span><span class="go">▶ Y aller</span></span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span></span>`, st: z === nz ? 'cur' : s > 0 ? 'done' : 'todo' };
+    return { t: `<span class="zoneLi" data-z="${i}" title="${z.def.title} : lancer ce défi"><span>${z.def.icon} <span class="zt">${z.def.title}</span><span class="go">▶ Y aller</span></span><span class="st">${starStr(z)}</span></span>`, st: z === nz ? 'cur' : s > 0 ? 'done' : 'todo' };
   });
   renderObjs();
   const c = Save.d.carnet || { n: 0, ok: 0 };
-  $('sScore').textContent = '⭐ ' + ZONES.reduce((a, z) => a + (Save.d.stars[z.def.id] || 0), 0) + '/' + ZONES.length * 3;
+  $('sScore').textContent = '⭐ ' + starsTotal() + '/' + starsMax();
   $('sFaults').textContent = '☁️ ' + c.ok + '/' + c.n + ' questions du large';
 }
 let HUB_DECK = [];
@@ -5703,8 +5873,8 @@ function showResults(m) {
   $('resBox').innerHTML = `
     <h2>${m.success ? '🏁 Défi réussi !' : '⚠️ Défi échoué'}</h2>${m.success ? `<div class="resMotto">${crewSVG(crew(), 34)} ${esc(crew().name)}${crew().devise ? ' : « ' + esc(crew().devise) + ' ! »' : ''}</div>` : ''}
     <div class="sub">${def.icon} ${def.title}${m.endMsg ? ' — ' + m.endMsg : ''}</div>
-    ${m.sailBonus ? '<div class="goodItem" style="text-align:center;font-size:16px">⛵ Bonus voile : <b>+1 étoile</b> pour avoir fait l\'épreuve à la voile !</div>' : ''}
-    <div class="bigStars">${[1, 2, 3].map(i => i <= st ? '<b>★</b>' : '☆').join('')}</div>
+    ${m.sailBonus ? '<div class="goodItem" style="text-align:center;font-size:16px">⛵ <b>Étoile voile</b> gagnée : épreuve faite entièrement à la voile !</div>' : ''}
+    <div class="bigStars">${[1, 2, 3].map(i => i <= st ? '<b>★</b>' : '☆').join('')}${def.sailOK ? `<span class="sailStar${m.sailBonus ? ' on' : ''}">⛵</span>` : ''}</div>
     ${(() => { const nb = BOATS.find(b => boatUnlocked(b) && !(Save.d.boats || ['rib']).includes(b.id)); return nb ? `<div class="goodItem" style="text-align:center;font-size:17px">🎁 Nouvelle embarcation gagnée : <b>${nb.icon} ${nb.name}</b> ! Retrouve-la dans 🚤 Flotte.</div>` : ''; })()}
     <div class="resScore">Score : ${m.score} pts · Durée : ${fmtTime(G.t - m.t0)}</div>${quizLine}
     ${fl}${gl}
@@ -5729,12 +5899,12 @@ function openPause() {
 }
 function closePause() { G.pausedMenu = false; $('pauseMenu').classList.add('hidden'); }
 function carnetHTML() {
-  const tot = ZONES.reduce((a, z) => a + (Save.d.stars[z.def.id] || 0), 0);
+  const tot = starsTotal();
   const c = Save.d.carnet || { n: 0, ok: 0 };
   return `<h4>⚓ Carnet de bord de ${esc(totem())}</h4><div style="font-weight:700;margin-bottom:4px">${crewSVG(crew(), 30)} ${crewLine()}</div><div class="carnetHint">Clique sur un défi pour le lancer directement.</div>` + ZONES.map((z, i) => {
     const s = Save.d.stars[z.def.id] || 0;
-    return `<div class="zoneLi" data-z="${i}" title="Lancer ce défi"><span>${z.def.icon} ${z.def.title}<span class="go">▶ Lancer</span></span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span></div>`;
-  }).join('') + `<div style="margin-top:6px;font-weight:800">${tot}/${ZONES.length * 3} étoiles · Questions du large : ${c.ok}/${c.n} justes</div>`;
+    return `<div class="zoneLi" data-z="${i}" title="Lancer ce défi"><span>${z.def.icon} ${z.def.title}<span class="go">▶ Lancer</span></span><span class="st">${starStr(z)}</span></div>`;
+  }).join('') + `<div style="margin-top:6px;font-weight:800">${tot}/${starsMax()} étoiles (⛵ = étoile voile) · Questions du large : ${c.ok}/${c.n} justes</div>`;
 }
 function checkBadge() {
   const allDone = ZONES.every(z => (Save.d.stars[z.def.id] || 0) > 0);
