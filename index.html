@@ -694,7 +694,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="cloudLine"></div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v27</span></p>
+    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v31</span></p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -725,7 +725,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v27</span></div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v31</span></div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -1240,7 +1240,7 @@ const QUIZ = [
   { t: 'Navigation', q: "La déviation du compas dépend…", o: ['Du cap du bateau', 'De la date', 'De la marée', 'De la vitesse'], a: 0, e: "La déviation est donnée par la courbe de déviation du bateau, en fonction du cap." },
   { t: 'Navigation', q: "La règle des douzièmes indique que pendant la 3e heure de marée, la mer monte de…", o: ['3/12 du marnage', '1/12', '2/12', '6/12'], a: 0, e: "1 – 2 – 3 – 3 – 2 – 1 douzièmes : la mer varie le plus vite pendant les 3e et 4e heures." },
   { t: 'Navigation', q: "Qu'est-ce que le marnage ?", o: ['La différence de hauteur entre pleine mer et basse mer', 'La durée de la marée', 'La hauteur d\'eau à pleine mer', 'La vitesse du courant'], a: 0, e: "Marnage = hauteur PM − hauteur BM." },
-  { t: 'Navigation', q: "La hauteur d'eau en un point est égale à…", o: ['Sonde + hauteur de la marée', 'Sonde − hauteur de la marée', 'Hauteur de la marée seulement', 'Marnage + sonde'], a: 0, e: "Les sondes sont comptées à partir du zéro des cartes. Hauteur d'eau = sonde + hauteur de marée. Pied de pilote = hauteur d'eau − tirant d'eau." },
+  { t: 'Navigation', q: "La profondeur en un point (entre le fond et la surface) est égale à…", o: ['Sonde + hauteur d\'eau', 'Sonde − hauteur d\'eau', 'Hauteur d\'eau seulement', 'Marnage + sonde'], a: 0, e: "Les sondes sont comptées à partir du zéro des cartes. La hauteur d'eau est la hauteur de la marée au-dessus de ce zéro. Profondeur = sonde + hauteur d'eau. Pour passer, il faut une profondeur au moins égale au tirant d'eau + le pied de pilote (la marge de sécurité qu'on se donne)." },
   { t: 'Navigation', q: "Un coefficient de marée de 110 correspond à…", o: ['Une grande marée de vive-eau', 'Une morte-eau', 'Une marée moyenne', 'Un tsunami'], a: 0, e: "Coefficients de 20 à 120 : 45 = morte-eau moyenne, 70 = moyenne, 95 = vive-eau moyenne, > 100 grandes marées." },
   { t: 'Navigation', q: "Le courant de marée « porte au 090 ». Cela veut dire…", o: ['Il va vers l\'Est', 'Il vient de l\'Est', 'Il va vers le Nord', 'Il est nul'], a: 0, e: "Un courant se donne par la direction vers laquelle il VA (contrairement au vent, donné d'où il vient)." },
   { t: 'Navigation', q: "La route fond (Rf) c'est…", o: ['La route réellement suivie par rapport au fond, vent ET courant compris', 'Le cap affiché au compas', 'La route sans le courant', 'La direction du vent'], a: 0, e: "Cv + dérive (vent) = route surface (Rs). Rs + courant = route fond (Rf). Le GPS affiche la route fond (COG)." },
@@ -1292,15 +1292,15 @@ const GEN = {
   twelfths() {
     const bm = pick([0.8, 1.0, 1.2, 1.5, 1.9]), pm = bm + pick([3.2, 3.6, 4.2, 4.8, 5.4, 6.0]), n = randi(1, 5);
     const cum = [0, 1, 3, 6, 9, 11, 12][n], mar = pm - bm, h = bm + mar * cum / 12;
-    return { t: 'Marée (règle des douzièmes)', q: `Basse mer à 08h00 : <b>${fmtNum(bm, 1)} m</b>. Pleine mer à 14h00 : <b>${fmtNum(pm, 1)} m</b>. Quelle est la hauteur de marée à <b>${String(8 + n).padStart(2, '0')}h00</b> (règle des douzièmes) ?`, ans: h, tol: 0.06, unit: 'm', alts: [bm + mar * n / 6, bm + mar * [1, 2, 3, 3, 2, 1][n - 1] / 12, pm - mar * cum / 12],
+    return { t: 'Marée (règle des douzièmes)', q: `Basse mer à 08h00 : <b>${fmtNum(bm, 1)} m</b>. Pleine mer à 14h00 : <b>${fmtNum(pm, 1)} m</b>. Quelle est la hauteur d'eau (hauteur de la marée) à <b>${String(8 + n).padStart(2, '0')}h00</b> (règle des douzièmes) ?`, ans: h, tol: 0.06, unit: 'm', alts: [bm + mar * n / 6, bm + mar * [1, 2, 3, 3, 2, 1][n - 1] / 12, pm - mar * cum / 12],
       e: `Marnage = ${fmtNum(pm, 1)} − ${fmtNum(bm, 1)} = ${fmtNum(mar, 1)} m. Après ${n} h : 1+2+3+3+2+1 → cumul ${cum}/12. h = ${fmtNum(bm, 1)} + ${fmtNum(mar, 1)} × ${cum}/12 = <b>${fmtNum(h, 2)} m</b>.` };
   },
   pilot() {
-    const sonde = pick([0.4, 0.8, 1.2, 1.5, 2.1, -0.5, -0.8]), hm = pick([2.4, 3.1, 3.6, 4.2, 4.5]), te = pick([0.8, 1.2, 1.5, 1.8]);
-    const pp = sonde + hm - te;
+    let sonde, te, pp, need, hm;
+    do { sonde = pick([0.4, 0.8, 1.2, 1.5, 2.1, -0.5, -0.8]); te = pick([0.8, 1.2, 1.5, 1.8, 2.5]); pp = pick([0.5, 0.5, 0.8, 1]); need = te + pp; hm = need - sonde; } while (hm < 0.5);
     const sTxt = sonde < 0 ? `une hauteur découvrante de <b>${fmtNum(-sonde, 1)} m</b> (sonde soulignée)` : `une sonde de <b>${fmtNum(sonde, 1)} m</b>`;
-    return { t: 'Hauteur d\'eau & pied de pilote', q: `La carte indique ${sTxt}. Hauteur de la marée : <b>${fmtNum(hm, 1)} m</b>. Tirant d'eau du bateau : <b>${fmtNum(te, 1)} m</b>. Quel pied de pilote (eau sous la quille) ?`, ans: pp, tol: 0.06, unit: 'm', allowNeg: true, alts: [sonde + hm, sonde + hm + te, -sonde + hm - te],
-      e: `Hauteur d'eau = sonde + marée = ${fmtNum(sonde, 1)} + ${fmtNum(hm, 1)} = ${fmtNum(sonde + hm, 1)} m. Pied de pilote = ${fmtNum(sonde + hm, 1)} − ${fmtNum(te, 1)} = <b>${fmtNum(pp, 1)} m</b>${pp < 0.5 ? ' : trop juste, on ne passe pas !' : '.'}` };
+    return { t: 'Profondeur & pied de pilote', q: `La carte indique ${sTxt}. Tirant d'eau du bateau : <b>${fmtNum(te, 1)} m</b>. Tu prends un pied de pilote (marge de sécurité) de <b>${fmtNum(pp, 1)} m</b>. Quelle <b>hauteur d'eau</b> minimum faut-il pour passer en sécurité ?`, ans: hm, tol: 0.06, unit: 'm', alts: [need + sonde, te - sonde, need],
+      e: `Profondeur nécessaire = tirant d'eau + pied de pilote = ${fmtNum(te, 1)} + ${fmtNum(pp, 1)} = ${fmtNum(need, 1)} m. Profondeur = sonde + hauteur d'eau, donc hauteur d'eau mini = ${fmtNum(need, 1)} ${sonde < 0 ? '+ ' + fmtNum(-sonde, 1) : '− ' + fmtNum(sonde, 1)} = <b>${fmtNum(hm, 1)} m</b>${sonde < 0 ? ' (la hauteur découvrante s’ajoute).' : '.'}` };
   },
   currentCv() {
     const Rf = pick([0, 30, 45, 90, 120, 180, 225, 270, 315]), Vs = pick([6, 8, 10]), Vc = pick([1, 1.5, 2, 2.5]);
@@ -1427,8 +1427,10 @@ const LESSONS = [
 <p><b>Triangle des vitesses</b> : pour suivre une route fond voulue malgré le courant, on calcule l'angle de correction α tel que <b>sin α = Vc × sin(Tc − Rf) / Vs</b>, puis <b>Cv = Rf − α</b>. Vitesse fond = Vs·cos α + Vc·cos(Tc − Rf).</p>
 <p>Le courant se donne <b>vers où il va</b> (porte au…). Le vent se donne <b>d'où il vient</b>.</p>` },
   { id: 'maree', t: '🌊 Marées', h: () => `
-<h3>Hauteur d'eau</h3>
-<div class="formula">Hauteur d'eau = sonde + hauteur de marée</div><br><div class="formula">Pied de pilote = hauteur d'eau − tirant d'eau</div>
+<h3>Hauteur d'eau et profondeur</h3>
+<p><b>Hauteur d'eau</b> : la hauteur de la marée au-dessus du zéro des cartes (donnée par l'annuaire des marées). <b>Profondeur</b> : l'eau réellement présente entre le fond et la surface.</p>
+<div class="formula">Profondeur = sonde + hauteur d'eau</div><br><div class="formula">Profondeur nécessaire = tirant d'eau + pied de pilote</div>
+<p>Le <b>pied de pilote</b> est la <b>marge de sécurité</b> qu'on choisit sous la quille (souvent 0,5 m, davantage par mer formée). Exemple : tirant d'eau 2,5 m + pied de pilote 0,5 m → il faut <b>3 m de profondeur</b> pour passer.</p>
 <p>Les sondes sont comptées depuis le <b>zéro des cartes</b> (plus basses mers). Une sonde soulignée est une hauteur <b>découvrante</b> (à retrancher).</p>
 <h3>Règle des douzièmes</h3>
 <p>Sur une marée de ~6 h, la mer monte (ou descend) de : <b>1 – 2 – 3 – 3 – 2 – 1</b> douzièmes du marnage par heure.</p>
@@ -4454,14 +4456,14 @@ function plGen(kind) {
   if (kind === 'resultante') {
     const Cv = r5(), Vs = randi(5, 7), Tc = norm360(Cv + pick([-1, 1]) * randi(50, 120)), Vc = pick([1.5, 2, 2.5, 3]);
     const S = plAdd(A, plVec(Cv, Vs)), F = plAdd(S, plVec(Tc, Vc));
-    return { kind, title: 'Où vais-je arriver ? (courant prévu)', pts: { A, S, F }, show: ['A'],
-      intro: `Tu tiens le cap vrai <b>Cv = ${fmt3(Cv)}</b> à <b>${Vs} nœuds</b>. Le courant prévu <b>porte au ${fmt3(Tc)}</b> à <b>${fmtNum(Vc, 1)} nœud${Vc > 1 ? 's' : ''}</b>. Construis le triangle pour 1 heure de navigation.`,
+    return { kind, title: 'Où vais-je arriver ? (courant subi)', pts: { A, S, F }, show: ['A'],
+      intro: `Tu tiens le cap vrai <b>Cv = ${fmt3(Cv)}</b> à <b>${Vs} nœuds</b>. Un courant <b>porte au ${fmt3(Tc)}</b> à <b>${fmtNum(Vc, 1)} nœud${Vc > 1 ? 's' : ''}</b> et tu vas le subir. Construis le triangle pour 1 heure de navigation : route surface d'abord, courant ensuite.`,
       steps: [
         { type: 'surface', from: 'A', dir: Cv, len: Vs, to: 'S', txt: `Depuis A, trace le <b>vecteur surface</b> : direction ${fmt3(Cv)}, longueur ${Vs} M (${Vs} nds pendant 1 h).` },
         { type: 'courant', from: 'S', dir: Tc, len: Vc, to: 'F', txt: `Depuis son extrémité S, trace le <b>vecteur courant</b> : il porte au ${fmt3(Tc)}, longueur ${fmtNum(Vc, 1)} M.` },
         { type: 'fond', from: 'A', toPt: 'F', txt: `Trace la <b>route fond</b> : de A jusqu'au bout du courant. C'est là où tu seras vraiment dans 1 h.` }],
       answers: [{ k: 'Route fond', v: plDir(A, F), tol: 3, unit: '°', angle: true }, { k: 'Vitesse fond', v: plLen(A, F), tol: 0.3, unit: 'nds' }],
-      exp: `On ajoute les vecteurs bout à bout : surface (cap et vitesse du bateau) + courant = route fond. Route fond <b>${fmt3(plDir(A, F))}</b>, vitesse fond <b>${fmtNum(plLen(A, F), 1)} nds</b>.` };
+      exp: `Courant subi : on trace la route surface, puis le courant au bout. Surface (cap et vitesse du bateau) + courant = route fond. Route fond <b>${fmt3(plDir(A, F))}</b>, vitesse fond <b>${fmtNum(plLen(A, F), 1)} nds</b>.` };
   }
   if (kind === 'cap') {
     let Rf, Vs, Tc, Vc, r;
@@ -4693,7 +4695,7 @@ const M_PLOT = {
     setTimeout(() => { if (G.mission === m && !m.done) plOpen(m); }, 900);
   },
   stars(m) { return m.errors === 0 ? 3 : m.errors <= 3 ? 2 : 1; },
-  lesson: `<h4>À retenir</h4><b>Surface + courant = fond.</b> Courant <b>prévu</b> : on part du courant, puis on cherche le cap dont le vecteur surface (longueur = vitesse) retombe sur la route fond voulue. Courant <b>subi</b> : il va de la position estimée à la position réelle (GPS, relèvements), et sa vitesse = longueur ÷ durée. Un courant « porte au » la direction vers laquelle il va.`
+  lesson: `<h4>À retenir</h4><b>Surface + courant = fond.</b> Courant <b>subi</b> : on trace d'abord la route surface, puis le courant à son extrémité ; on obtient la route fond, là où l'on va vraiment. C'est aussi le courant que l'on retrouve après coup, de la position estimée à la position réelle (GPS, relèvements), avec une vitesse = longueur ÷ durée. Courant <b>prévu</b> : on trace d'abord le courant, pour l'anticiper, puis on cherche le cap dont le vecteur surface (longueur = vitesse) retombe sur la route fond voulue : c'est la bonne route surface à tenir. Un courant « porte au » la direction vers laquelle il va.`
 };
 
 const PLOTX = 2200, PLOTZ = 1200, PLOTH = 0; // arche de la table à cartes
@@ -4701,7 +4703,7 @@ const PLOTX = 2200, PLOTZ = 1200, PLOTH = 0; // arche de la table à cartes
 /* =========================================================
    FICHE « QUI ES-TU ? » + ÉQUIPAGES RÉELS + SOUTIEN KO-FI
    ========================================================= */
-const MOUVEMENTS = ['Scouts et Guides de France', 'Scouts Unitaires de France', 'Guides et Scouts d\'Europe', 'Éclaireuses et Éclaireurs de France', 'Éclaireuses et Éclaireurs Unionistes de France', 'Scouts Musulmans de France', 'Éclaireuses Éclaireurs Israélites de France', 'Autre'];
+const MOUVEMENTS = ['Scouts Unitaires de France', 'Scouts et Guides de France', 'Guides et Scouts d\'Europe', 'Autre'];
 const BAD_WORDS = [/\bcon(ne|nard|nasse)?s?\b/, /merde/, /putain/, /\bputes?\b/, /salope/, /encul/, /\bniqu/, /\bbite/, /couille/, /chier/, /batard/, /\bfdp\b/, /\bpd\b/, /nazi/, /hitler/, /\bsexe?\b/, /porno/, /\bcul\b/];
 function isRude(s) { const t = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); return BAD_WORDS.some(r => r.test(t)); }
 
@@ -4775,7 +4777,7 @@ function openProfile() {
   PF.draft = JSON.parse(JSON.stringify(p));
   PF.draft.foulard = foulardColors();
   PF.tab = p.crew ? 'mine' : (p.scout === 'oui' ? 'join' : 'game');
-  $('pfMouv').innerHTML = '<option value="">— choisis —</option>' + MOUVEMENTS.map(m => `<option>${m}</option>`).join('');
+  $('pfMouv').innerHTML = '<option value="">— choisis —</option>' + MOUVEMENTS.map(m => `<option value="${m}">${m === 'Autre' ? 'Autre mouvement' : m}</option>`).join('');
   const known = MOUVEMENTS.includes(p.mouvement || '') ? p.mouvement : (p.mouvement ? 'Autre' : '');
   $('pfMouv').value = known || ''; $('pfMouvAutre').value = known === 'Autre' && p.mouvement !== 'Autre' ? (p.mouvement || '') : '';
   $('pfGroupe').value = p.groupe || ''; $('pfVille').value = p.ville || ''; $('pfUnite').value = p.unite || '';
@@ -7711,7 +7713,7 @@ const NIGHT_SHIPS = [
   { k: 'fish', asp: 30, a: 'Navire en pêche (autre que chalutier)', e: '« Rouge sur blanc, pêcheur ». Filets ou palangres : de la place !' },
   { k: 'nuc', asp: 0, a: 'Navire non maître de sa manœuvre', e: 'Deux feux rouges superposés (« rouge sur rouge, mort à bord ») : il ne peut pas manœuvrer. Le plus privilégié de tous.' },
   { k: 'ram', asp: 20, a: 'Navire à capacité de manœuvre restreinte', e: 'Rouge-blanc-rouge : dragueur, câblier, ravitaillement… il ne peut pas s\'écarter.' },
-  { k: 'cbd', asp: 0, a: 'Navire handicapé par son tirant d\'eau', e: 'Trois feux rouges superposés : gros navire contraint par sa profondeur (de jour : un cylindre).' },
+  { k: 'cbd', asp: 0, a: 'Navire handicapé par son tirant d\'eau', e: 'Trois feux rouges superposés : gros navire contraint par son tirant d\'eau (de jour : un cylindre).' },
   { k: 'anchor', asp: 45, a: 'Navire au mouillage', e: 'Un seul feu blanc visible sur tout l\'horizon : navire au mouillage (< 50 m).' },
   { k: 'pilot', asp: -30, a: 'Bateau pilote en service', e: '« Blanc sur rouge, pilote à bord ».' }
 ];
@@ -7792,7 +7794,7 @@ const M_MOB = {
     setObjs(['Fais route vers la flottille (au sud)']); setTarget(-200, 2600, 40, 'Flottille', false); G.hideTarget = false; m.step = 1; m.t1 = G.t;
     say([
       m.sailMode ? `On rejoint la flottille au sud, <b>à la voile</b>, au bon plein. Mer un peu formée, vent de sud-ouest de 14 nœuds : <b>tout le monde se tient</b> !` : `On rejoint la flottille au sud. Mer un peu formée, vent de sud-ouest de 15 nœuds : <b>tout le monde se tient</b> !`,
-      `Fais route au sud. Et sois vigilant·e : en mer, l'imprévu arrive vite…`
+      `Fais route au sud. Et sois vigilant : en mer, l'imprévu arrive vite…`
     ]);
   },
   onKey(m, k) {
@@ -8081,7 +8083,7 @@ const M_EXAMC = {
   setup(m) { resetPlayer(0, 2300, 180, 6, 0.5); m.list = buildCotierExam(); m.i = 0; m.nextT = 5; },
   start(m) {
     setObjs(['Franchis les 40 portes-questions', '5 erreurs maximum']);
-    say([`Grand slalom de l'examen : <b>40 questions</b> vont apparaître dans le ciel, avec une porte de bouées par réponse. Pas de correction pendant l'épreuve : tout est expliqué à l'arrivée. Reçu·e avec 5 fautes au plus !`]);
+    say([`Grand slalom de l'examen : <b>40 questions</b> vont apparaître dans le ciel, avec une porte de bouées par réponse. Pas de correction pendant l'épreuve : tout est expliqué à l'arrivée. Reçu avec 5 fautes au plus !`]);
     m.step = 0;
   },
   update(m, dt) {
@@ -8492,7 +8494,7 @@ function checkBadge() {
   const allDone = ZONES.every(z => (Save.d.stars[z.def.id] || 0) > 0);
   if (allDone && !Save.d.badge) {
     Save.d.badge = true; Save.write();
-    say([`🏅 <b>Bravo ${esc(totem())} !</b> Tu as relevé tous les défis de la baie.`, `Tu as l'étoffe d'un vrai <b>patron d'embarcation</b>. Le cormoran te salue… Toujours prêt·e ! ⚜`]);
+    say([`🏅 <b>Bravo ${esc(totem())} !</b> Tu as relevé tous les défis de la baie.`, `Tu as l'étoffe d'un vrai <b>patron d'embarcation</b>. Le cormoran te salue… Toujours prêt ! ⚜`]);
   }
 }
 
