@@ -266,7 +266,7 @@ body.mob #fishMain{min-width:150px;font-size:17px;padding:9px 14px}body.mob #fis
 .fTag{font-weight:800;font-size:13px;color:var(--green);white-space:nowrap}.fTag.lock{color:#8a7a5a}
 #menuBtn{width:100%;font-size:17px;padding:10px 8px;cursor:pointer;margin-bottom:2px;box-shadow:0 3px 0 #1d6436,0 0 0 3px #ffffffaa,0 6px 14px rgba(0,0,0,.35)}
 #menuBtn kbd{font-size:11px}
-.credit{font-size:11px;opacity:.6;margin-top:8px;text-align:center}
+.credit{font-size:11px;opacity:.6;margin-top:8px;text-align:center}.buildTag{font-family:monospace;font-size:10px;margin-left:4px;opacity:.85}
 #toolBtns kbd{font-size:10px;min-width:15px;padding:0 3px;margin-left:3px;vertical-align:1px}
 #instruments{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:10px 14px}
 #compass{width:150px;height:150px;display:block}
@@ -681,7 +681,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="cloudLine"></div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <p class="credit">Crédit : Laurent Kennel</p>
+    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v1</span></p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -711,7 +711,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel</div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v1</span></div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -7601,6 +7601,14 @@ function bindUI() {
     }
   }, true);
 }
+/* numéro du dernier commit GitHub (seulement sur le site en ligne) */
+function showCommit() {
+  if (location.host !== 'lolok92.github.io') return;
+  fetch('https://api.github.com/repos/lolok92/cormo/commits?per_page=1').then(r => r.ok ? r.json() : null).then(j => {
+    const sha = j && j[0] && j[0].sha; if (!/^[0-9a-f]{40}$/.test(sha || '')) return;
+    document.querySelectorAll('.buildTag').forEach(e => { e.textContent += ' · ' + sha.slice(0, 7); e.title += ' · dernier commit GitHub ' + sha.slice(0, 7); });
+  }).catch(() => { });
+}
 function boot() {
   Save.load(); Snd.on = Save.d.sound !== false;
   try {
@@ -7613,6 +7621,7 @@ function boot() {
     $('totemIn').value = Save.d.totem || '';
     $('splash').classList.remove('hidden');
     $('loading').classList.add('hidden');
+    setTimeout(showCommit, 1500);
     loop();
   } catch (err) {
     console.error(err);
