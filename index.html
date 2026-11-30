@@ -1618,11 +1618,16 @@ function makeScout(_shirt, _scarf, jacket = true) {
   const navy = mstd(UNI.navy), skin = mstd(UNI.skin, { flatShading: false }), green = mstd(fc.c1, { side: THREE.DoubleSide }), white = mstd(fc.c2, { side: THREE.DoubleSide });
   // short bleu marine, jambes nues, chaussettes et chaussures
   add(g, new THREE.BoxGeometry(0.44, 0.2, 0.3), mstd(UNI.navy), 0, 0.8, 0);
+  // jambes articulées (hanche + genou) pour pouvoir marcher, courir, sauter
+  const legs = [], arms = [];
   for (const s of [-1, 1]) {
-    add(g, new THREE.CylinderGeometry(0.115, 0.12, 0.24, 8), mstd(UNI.navy), s * 0.11, 0.66, 0);
-    add(g, new THREE.CylinderGeometry(0.075, 0.068, 0.36, 7), skin, s * 0.11, 0.38, 0);
-    add(g, new THREE.CylinderGeometry(0.072, 0.066, 0.2, 7), mstd(UNI.navy), s * 0.11, 0.14, 0);
-    add(g, new THREE.BoxGeometry(0.15, 0.08, 0.26), mstd('#2a1d14'), s * 0.11, 0.03, 0.04);
+    const hip = new THREE.Group(); hip.position.set(s * 0.11, 0.78, 0); g.add(hip);
+    add(hip, new THREE.CylinderGeometry(0.115, 0.12, 0.24, 8), mstd(UNI.navy), 0, -0.12, 0);
+    const knee = new THREE.Group(); knee.position.set(0, -0.26, 0); hip.add(knee);
+    add(knee, new THREE.CylinderGeometry(0.075, 0.068, 0.36, 7), skin, 0, -0.14, 0);
+    add(knee, new THREE.CylinderGeometry(0.072, 0.066, 0.2, 7), mstd(UNI.navy), 0, -0.38, 0);
+    add(knee, new THREE.BoxGeometry(0.15, 0.08, 0.26), mstd('#2a1d14'), 0, -0.49, 0.04);
+    legs.push({ hip, knee });
   }
   // chemise bleu marine (torse) + poches de poitrine
   add(g, new THREE.CylinderGeometry(0.21, 0.23, 0.62, 10), navy, 0, 1.05, 0);
@@ -1633,7 +1638,7 @@ function makeScout(_shirt, _scarf, jacket = true) {
   for (const s of [-1, 1]) { const col = add(g, new THREE.BoxGeometry(0.13, 0.05, 0.03), navy, s * 0.08, 1.34, 0.2); col.rotation.z = s * -0.6; }
   // bras : manche bleu marine retroussée au-dessus du coude, juste 5 cm de marinière rayée au coude, avant-bras nu
   for (const s of [-1, 1]) {
-    const arm = new THREE.Group(); arm.position.set(s * 0.27, 1.3, 0); arm.rotation.set(-0.28, 0, s * 0.13); g.add(arm);
+    const arm = new THREE.Group(); arm.position.set(s * 0.27, 1.3, 0); arm.rotation.set(-0.28, 0, s * 0.13); g.add(arm); arms.push(arm);
     add(arm, new THREE.SphereGeometry(0.085, 8, 6), navy, 0, 0, 0);
     add(arm, new THREE.CylinderGeometry(0.078, 0.075, 0.2, 8), navy, 0, -0.1, 0);
     add(arm, new THREE.CylinderGeometry(0.09, 0.09, 0.07, 8), mstd(UNI.navyCuff), 0, -0.23, 0);
@@ -1669,7 +1674,31 @@ function makeScout(_shirt, _scarf, jacket = true) {
   add(bachi, new THREE.CylinderGeometry(0.235, 0.2, 0.055, 16), mstd('#fbfbf8'), 0, 0.08, 0);
   add(bachi, new THREE.SphereGeometry(0.048, 8, 6), mstd('#2456c9'), 0, 0.125, 0);
   for (const s of [-1, 1]) { const r = add(bachi, new THREE.BoxGeometry(0.03, 0.14, 0.006), mstd(UNI.navy), s * 0.03, -0.04, -0.2); r.rotation.z = s * 0.2; }
+  g.userData.limbs = { legs, arms };
   return g;
+}
+/* abaisse le corps quand les jambes s'écartent, pour garder le pied d'appui au sol */
+function scoutDip(m) { const L = m.userData.limbs; if (!L) return 0; const a = Math.max(Math.abs(L.legs[0].hip.rotation.x), Math.abs(L.legs[1].hip.rotation.x)); return 0.74 * (1 - Math.cos(a)); }
+/* animation des membres : marche / course (selon la vitesse), saut, échelle */
+function animScout(m, dt, opt = {}) {
+  const L = m.userData.limbs; if (!L || dt <= 0) return;
+  const u = m.userData, p = m.position;
+  const sp = u.lastP ? Math.hypot(p.x - u.lastP.x, p.z - u.lastP.z) / dt : 0;
+  u.lastP = { x: p.x, z: p.z }; u.spd = (u.spd || 0) + (Math.min(sp, 12) - (u.spd || 0)) * Math.min(1, dt * 10);
+  const v = u.spd, amp = v < 0.15 ? 0 : clamp(0.35 + v * 0.085, 0, 1.0);
+  u.wph = (u.wph || 0) + dt * (4 + v * 1.6);
+  const s = Math.sin(u.wph), tg = [];   // cibles : hanche G, genou G, hanche D, genou D, bras G, bras D
+  if (opt.climb) {
+    const c = Math.sin(G.rt * 9);
+    tg.push(-0.7 + c * 0.35, 1.0 - c * 0.3, -0.7 - c * 0.35, 1.0 + c * 0.3, -2.4 + c * 0.35, -2.4 - c * 0.35);
+  } else if (opt.air) {
+    tg.push(-0.65, 1.05, -0.35, 0.7, -1.5, -1.3);
+  } else {
+    const c = Math.cos(u.wph);   // le genou plie pendant que la jambe revient vers l'avant
+    tg.push(-s * amp, Math.max(0, c) * amp * 1.5, s * amp, Math.max(0, -c) * amp * 1.5, -0.28 + s * amp * 0.8, -0.28 - s * amp * 0.8);
+  }
+  const k = Math.min(1, dt * 14), lp = (o, t) => { o.rotation.x += (t - o.rotation.x) * k; };
+  lp(L.legs[0].hip, tg[0]); lp(L.legs[0].knee, tg[1]); lp(L.legs[1].hip, tg[2]); lp(L.legs[1].knee, tg[3]); lp(L.arms[0], tg[4]); lp(L.arms[1], tg[5]);
 }
 
 /* ---------- arche de zone (portail des défis) ---------- */
@@ -5458,15 +5487,17 @@ function fishStrollStep(dt) {
   if (fw && fishWalkable(nx, nz)) { p.x = nx; p.z = nz; moved = true; }
   else if (fw && fishWalkable(nx, p.z)) { p.x = nx; moved = true; }
   else if (fw && fishWalkable(p.x, nz)) { p.z = nz; moved = true; }
-  w.rotation.y = Math.atan2(hx(FISH.wh), hz(FISH.wh));
-  p.y = fishGroundY(p.x, p.z) + (FISH.jy || 0) + (moved && !(FISH.jy > 0) ? Math.abs(Math.sin(G.rt * (run ? 15 : 9))) * (run ? 0.1 : 0.07) : 0);
+  w.rotation.order = 'YXZ'; w.rotation.y = Math.atan2(hx(FISH.wh), hz(FISH.wh));
+  w.rotation.x += ((run ? 0.24 : moved ? 0.05 : 0) - w.rotation.x) * Math.min(1, dt * 8);   // on se penche en courant
+  p.y = fishGroundY(p.x, p.z) + (FISH.jy || 0) - (FISH.jy > 0 ? 0 : scoutDip(w));
   const tl = FISH.trail, last = tl[tl.length - 1];
   if (!last || dist(last.x, last.z, p.x, p.z) > 0.3) { tl.push({ x: p.x, z: p.z }); if (tl.length > 60) tl.shift(); }
   // les copains suivent
   men.slice(1).forEach((f, i) => {
     const q = f.mesh.position, tg = tl[Math.max(0, tl.length - 1 - (i + 1) * 6)]; if (!tg) return;
     const dx = tg.x - q.x, dz = tg.z - q.z, d = Math.hypot(dx, dz);
-    if (d > 0.4) { const s = Math.min(d - 0.3, (run ? 7.8 : 3.8) * dt); q.x += dx / d * s; q.z += dz / d * s; f.mesh.rotation.y = Math.atan2(dx, dz); q.y = fishGroundY(q.x, q.z) + Math.abs(Math.sin(G.rt * 9 + i)) * 0.06; }
+    f.mesh.rotation.order = 'YXZ'; f.mesh.rotation.x += ((run && d > 0.6 ? 0.22 : 0) - f.mesh.rotation.x) * Math.min(1, dt * 8);
+    if (d > 0.4) { const s = Math.min(d - 0.3, (run ? 7.8 : 3.8) * dt); q.x += dx / d * s; q.z += dz / d * s; f.mesh.rotation.y = Math.atan2(dx, dz); q.y = fishGroundY(q.x, q.z) - scoutDip(f.mesh); }
   });
   // le feu crépite quand on s'en approche
   if (dist(p.x, p.z, FCAMP.x, FCAMP.z) < 9 && Math.random() < dt * 6) Snd.tone(rand(1800, 3200), 0.02, 'square', 0.012);
@@ -5654,27 +5685,31 @@ function fishUpdate(dt) {
       w.t += dt; const m = w.mesh;
       if (ph === 'jump') {
         const k = clamp(w.t / 0.6, 0, 1); if (k < 1) done = false;
+        w.air = w.t >= 0 && k < 1;
         if (w.t < 0) return;
         m.position.set(w.from.x + (w.land.x - w.from.x) * k, w.from.y + (0.85 - w.from.y) * k + Math.sin(k * Math.PI) * 1.4, w.from.z + (w.land.z - w.from.z) * k);
         if (k >= 1 && !w.landed) { w.landed = true; Snd.tone(140, 0.08, 'sine', 0.1); }
       } else if (ph === 'walk') {
         const tg = w.via || w.spot, dx = tg.x - m.position.x, dz = tg.z - m.position.z, d = Math.hypot(dx, dz);
         if (w.via && d < 0.5) w.via = null;
-        if (d > 0.08 || w.via) { done = false; const s = Math.min(d, 2.2 * dt); m.position.x += dx / d * s; m.position.z += dz / d * s; m.rotation.y = Math.atan2(dx, dz); m.position.y = fishGroundY(m.position.x, m.position.z) + Math.abs(Math.sin(FISH.t * 9)) * 0.06; }
+        m.rotation.x = 0;
+        if (d > 0.08 || w.via) { done = false; const s = Math.min(d, 2.2 * dt); m.position.x += dx / d * s; m.position.z += dz / d * s; m.rotation.y = Math.atan2(dx, dz); m.position.y = fishGroundY(m.position.x, m.position.z) - scoutDip(m); }
         else { m.position.y = 0.85; m.rotation.y += (w.spot.ry - m.rotation.y) * Math.min(1, dt * 6); }
       } else {
         const crew = P.mesh.userData.crew[men.indexOf(w)]; crew.getWorldPosition(_fv);
         const k = clamp(w.t / 0.55, 0, 1); if (k < 1) done = false;
+        w.air = w.t >= 0 && k < 1;
         if (w.t < 0) return;
         m.position.set(w.from.x + (_fv.x - w.from.x) * k, w.from.y + (_fv.y - w.from.y) * k + Math.sin(k * Math.PI) * 1.4, w.from.z + (_fv.z - w.from.z) * k);
       }
     });
-    if (done && ph === 'jump') { FISH.ph = 'walk'; men.forEach(w => w.t = 0); }
+    if (done && ph === 'jump') { FISH.ph = 'walk'; men.forEach(w => { w.t = 0; w.air = false; }); }
     else if (done && ph === 'walk' && FISH.t > 1) { FISH.ph = 'idle'; fishSetUI(); }
     else if (done && ph === 'back') { fishEnd(); return; }
   }
   if (ph === 'stroll') fishStrollStep(dt);
   campUpdate(dt);
+  for (const w of FISH.men) animScout(w.mesh, dt, { air: w.air || (w === FISH.men[0] && FISH.jy > 0.02), climb: w === FISH.men[0] && FISH.climbing });
   // canne : position selon la phase
   if (FISH.rod) {
     const tgt = ph === 'aim' ? 0.2 - FISH.pow * 0.5 : ph === 'fight' ? 0.35 + Math.sin(FISH.t * 20) * 0.03 * (FISH.hold ? 1 : 0.3) : ph === 'cast' ? 1.25 : 0.9;
@@ -6054,7 +6089,8 @@ function towerClimb() {
 }
 function towerDescend() { FISH.ph = 'descend'; FISH.tT = 0; FISH.zoom = false; fishSetUI(); }
 function towerStep(dt) {
-  const T = CAMP.tower, m = FISH.men[0].mesh, p = m.position, ph = FISH.ph; FISH.tT += dt;
+  const T = CAMP.tower, m = FISH.men[0].mesh, p = m.position, ph = FISH.ph; FISH.tT += dt; m.rotation.x = 0;
+  FISH.climbing = (ph === 'climb' && FISH.tT >= 0.5 && FISH.tT < 2.6) || (ph === 'descend' && FISH.tT >= 0.5 && FISH.tT < 2.4);
   const lad = (k) => { p.set(T.foot.x + (T.top.x - T.foot.x) * k, fishGroundY(T.foot.x, T.foot.z) + (T.top.y - 2.06) * k, T.foot.z); m.rotation.y = -Math.PI / 2; };
   if (ph === 'climb') {
     if (FISH.tT < 0.5) { const k = FISH.tT / 0.5; p.x = FISH.tFrom.x + (T.foot.x + 0.4 - FISH.tFrom.x) * k; p.z = FISH.tFrom.z + (T.foot.z - FISH.tFrom.z) * k; }
@@ -6068,7 +6104,7 @@ function towerStep(dt) {
   } else if (ph === 'descend') {
     if (FISH.tT < 0.5) { const k = FISH.tT / 0.5; p.set(T.deck.x + (T.top.x - T.deck.x) * k, T.deck.y, T.deck.z); }
     else if (FISH.tT < 2.4) lad(1 - (FISH.tT - 0.5) / 1.9);
-    else { p.set(T.foot.x + 1.2, fishGroundY(T.foot.x + 1.2, T.foot.z), T.foot.z); FISH.ph = 'stroll'; FISH.wh = 90; FISH.spot = null; fishSetUI(); }
+    else { FISH.climbing = false; p.set(T.foot.x + 1.2, fishGroundY(T.foot.x + 1.2, T.foot.z), T.foot.z); FISH.ph = 'stroll'; FISH.wh = 90; FISH.spot = null; fishSetUI(); }
   }
 }
 function towerCamera(dt, snap) {
