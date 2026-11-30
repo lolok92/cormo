@@ -178,6 +178,11 @@ body.mob #isleBox{padding:6px 8px}body.mob .ibItem{font-size:12px;padding:4px 7p
 .chA{display:flex;gap:2px;flex:none}.chA button{border:0;background:none;cursor:pointer;font-size:14px;opacity:.45;padding:2px 4px;border-radius:6px;color:var(--ink)}.chA button:hover{opacity:1;background:#0001}
 .chA button.arm{opacity:1;background:#ffd34d}.chA button.adm{opacity:.8;color:#b0451e}
 .chatOpen{position:relative}.chatOpen[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;background:#d64545;color:#fff;font-size:11px;font-weight:800;border-radius:9px;padding:1px 6px;line-height:1.4}
+#badges{z-index:45}#badges .paper{width:min(820px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
+.bdGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}
+.bdCell{background:#f2ede0;border:2px solid var(--sand2);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;filter:grayscale(1);opacity:.6}
+.bdCell.on{background:#fff;filter:none;opacity:1;border-color:#e0b84a;box-shadow:0 2px 8px #f2c20044}
+.bdE{font-size:34px;line-height:1.1}.bdCell b{font-family:Fredoka;color:var(--navy);font-size:14px}.bdCell span{font-size:11.5px;color:#6b5a35;line-height:1.3}.bdCell i{font-size:10px;color:#9a8a65}
 #fishCol{z-index:45}#fishCol .paper{width:min(760px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
 .fcHead{font-weight:700;margin-bottom:10px}.fcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .fcCell{background:#fff;border:2px solid var(--sand2);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
@@ -681,7 +686,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="cloudLine"></div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v1</span></p>
+    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v6</span></p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -694,6 +699,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <button class="btn green" id="pResume">▶ Reprendre</button>
     <button class="btn sec" id="pAbort">🏳 Quitter ce défi</button>
     <button class="btn sec" id="pLessons">📘 Fiches de révision</button>
+    <button class="btn sec badgesOpen">🏅 Badges et reliques</button>
     <button class="btn sec fishColOpen hidden" id="pFish">🎣 Ma collection</button>
     <button class="btn sec" id="btnSoundMenu">🔊 Son activé</button>
     <button class="btn sec" id="pLeader">🏆 Classement</button>
@@ -711,7 +717,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v1</span></div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v6</span></div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -805,6 +811,12 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   <div id="chatAdm" class="lgForm hidden"><input id="chatAdmPass" type="password" placeholder="Mot de passe modérateur" autocomplete="off"><button type="button" class="btn sec small" id="chatAdmGo">OK</button></div>
   <div class="plotMsg" id="chatMsg"></div>
   <div class="btnRow"><button type="button" class="btn sec" id="chatClose">Fermer ✕</button></div>
+</div></div>
+<!-- BADGES ET RELIQUES -->
+<div id="badges" class="overlay dim hidden"><div class="paper">
+  <h2>🏅 Badges et reliques</h2>
+  <div id="bdBody"></div>
+  <div class="btnRow"><button type="button" class="btn sec" id="bdClose">Fermer ✕</button></div>
 </div></div>
 <!-- COLLECTION DE PÊCHE -->
 <div id="fishCol" class="overlay dim hidden"><div class="paper">
@@ -930,7 +942,7 @@ const Players = {
 const Save = {
   d: { totem: '', stars: {}, best: {}, sound: true },
   load() { try { const s = localStorage.getItem(Players.key(Players.idx().cur)); if (s) Object.assign(this.d, JSON.parse(s)); } catch (e) { } },
-  write() { try { localStorage.setItem(Players.key(Players.idx().cur), JSON.stringify(this.d)); } catch (e) { } if (typeof cloudSoon === 'function') cloudSoon(); },
+  write() { try { localStorage.setItem(Players.key(Players.idx().cur), JSON.stringify(this.d)); } catch (e) { } if (typeof cloudSoon === 'function') cloudSoon(); if (typeof badgesSoon === 'function') badgesSoon(); },
   reset() { this.d = { totem: this.d.totem, stars: {}, best: {}, sound: this.d.sound, cloud: this.d.cloud, rev: this.d.rev }; this.write(); }
 };
 
@@ -5078,7 +5090,7 @@ function updateSpeedFX(dt, active) {
 /* caméra : champ qui s'élargit, vibrations, coups de mer */
 function applyCamFX(dt) {
   const m = G.mission;
-  if (typeof FISH !== 'undefined' && FISH.on) { const f = FISH.zoom ? 16 : 58; if (Math.abs(camera.fov - f) > 0.05) { camera.fov += (f - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); } return; }
+  if (typeof FISH !== 'undefined' && FISH.on) { const f = FISH.zoom ? 16 : FISH.inside ? 78 : 58; if (Math.abs(camera.fov - f) > 0.05) { camera.fov += (f - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); } return; }
   const cinema = G.state === 'play' && G.cam.mode !== 1 && !(m && m.def.id === 'night');
   if (cinema) {
     const fov = 58 + 11 * FX.sf;
@@ -5121,6 +5133,7 @@ function cloudMerge(loc, rem) {
   d.boats = [...new Set([...(loc.boats || []), ...(rem.boats || [])])];
   const L = [...(rem.leagues || [])]; for (const x of loc.leagues || []) if (!L.some(y => y.id === x.id)) L.push(x); d.leagues = L;
   d.rev = Math.max(loc.rev || 0, rem.rev || 0);
+  d.badges = Object.assign({}, loc.badges || {}, rem.badges || {}); d.ev = Object.assign({}, loc.ev || {}, rem.ev || {});
   return d;
 }
 
@@ -5362,6 +5375,7 @@ function buildFishIsland(trees) {
   add(scene, new THREE.CylinderGeometry(0.08, 0.08, 1.8, 5), wood, -1131, 1.3, 446.8);
   campSetupWorld(flames, fl);
   fishDangers();
+  buildHutInterior();
 }
 /* dangers balisés par des cardinales autour de l'île (le ponton reste accessible par l'est) */
 function fishDangers() {
@@ -5454,12 +5468,14 @@ const _fray = new THREE.Raycaster(), _fdown = new THREE.Vector3(0, -1, 0);
 const FWALK = [[-1137, 448.4, -1092.5, 451.6], [-1092.5, 443, -1089.5, 457]];   // ponton côté piétons (jusqu'à la plage)
 function fishOnDock(x, z, m = 0) { return FWALK.some(([x0, z0, x1, z1]) => x > x0 - m && x < x1 + m && z > z0 - m && z < z1 + m); }
 function fishGroundY(x, z) {
+  if (FISH.inside) return ROOM.y;
   if (fishOnDock(x, z)) return 0.85;
   _fray.set(new THREE.Vector3(x, 30, z), _fdown);
   const h = _fray.intersectObjects([FISH.bodyMesh, FISH.beachMesh], false)[0];
   return h ? h.point.y : 0.6;
 }
 function fishWalkable(x, z) {
+  if (FISH.inside) return hutWalkable(x, z);
   if (!(fishOnDock(x, z) || pip(x, z, FISH.walkPts))) return false;
   return !FISH.obs.some(o => dist(x, z, o.x, o.z) < o.r);
 }
@@ -5500,7 +5516,7 @@ function fishStrollStep(dt) {
     if (d > 0.4) { const s = Math.min(d - 0.3, (run ? 7.8 : 3.8) * dt); q.x += dx / d * s; q.z += dz / d * s; f.mesh.rotation.y = Math.atan2(dx, dz); q.y = fishGroundY(q.x, q.z) - scoutDip(f.mesh); }
   });
   // le feu crépite quand on s'en approche
-  if (dist(p.x, p.z, FCAMP.x, FCAMP.z) < 9 && Math.random() < dt * 6) Snd.tone(rand(1800, 3200), 0.02, 'square', 0.012);
+  if (!FISH.inside && dist(p.x, p.z, FCAMP.x, FCAMP.z) < 9 && Math.random() < dt * 6) Snd.tone(rand(1800, 3200), 0.02, 'square', 0.012);
   const near = fishNearDock(), spot = campSpot();
   if (near !== FISH.nearDock || spot !== FISH.spot) { FISH.nearDock = near; FISH.spot = spot; fishSetUI(); }
 }
@@ -5510,7 +5526,7 @@ const _fv = new THREE.Vector3();
 function fishLand(m) {
   if (FISH.on) return;
   Snd.init(); showPrompt(null); m.fishDock = false; skyClear(); G.warp = 1; updateWarpBtn();
-  FISH.on = true; FISH.sail = P.sail; if (P.sail) setSail(false, true);
+  FISH.on = true; badgeEvent('isle'); FISH.sail = P.sail; if (P.sail) setSail(false, true);
   P.locked = true; P.thr = 0; P.cruise = 0; P.rud = 0;
   FISH.bx = P.x; FISH.bz = P.z; FISH.dz = P.z > 450 ? -1 : 1;   // on pêche du côté opposé au bateau
   const dz = FISH.dz, Y = 0.85;
@@ -5538,7 +5554,7 @@ function fishEnd() {
   for (const w of FISH.men) scene.remove(w.mesh);
   FISH.men = [];
   for (const k of ['bob', 'line', 'fishMesh', 'ripple']) if (FISH[k]) { scene.remove(FISH[k]); FISH[k] = null; }
-  FISH.rod = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.zoom = false; FISH.after = null; FISH.spot = null; campClose(false);
+  FISH.rod = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.zoom = false; FISH.inside = false; FISH.after = null; FISH.spot = null; campClose(false);
   if (P.mesh) P.mesh.userData.crew.forEach(c => c.visible = true);
   P.locked = false;
   if (FISH.sail && P.boat.kind === 'sail') setSail(true, true);
@@ -5571,10 +5587,10 @@ function fishRipple(x, z, big) { const r = FISH.ripple; r.position.set(x, 0.12, 
 /* ---------- interface ---------- */
 function fishSetUI() {
   const b = $('fishMain'), ph = FISH.ph, lab = {
-    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : FISH.spot === 'tower' ? '🪜 Monter dans la tour' : /^msg/.test(FISH.spot || '') ? '🔎 Lire le message' : /^dig/.test(FISH.spot || '') ? '⛏ Creuser' : '🎣 Pêcher', code: '✔ Valider', codeok: '👍 Continuer', climb: '🪜 …', descend: '🪜 …', towertop: '⬇ Descendre',
+    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : FISH.spot === 'tower' ? '🪜 Monter dans la tour' : FISH.spot === 'hut' ? '🚪 Entrer dans la cabane' : FISH.spot === 'exit' ? '🚪 Sortir' : FISH.spot === 'logbook' ? '📖 Carnet de prises' : /^msg/.test(FISH.spot || '') ? '🔎 Lire le message' : /^dig/.test(FISH.spot || '') ? '⛏ Creuser' : '🎣 Pêcher', code: '✔ Valider', codeok: '👍 Continuer', climb: '🪜 …', descend: '🪜 …', towertop: '⬇ Descendre', hutdoor: '🚪 …',
     fire: CF.step === 'strike' ? '✨ Frotter' : CF.step === 'blow' ? '💨 Souffler' : '🔥 …', build: '🪢 Serrer'
   }[ph] || '🎣';
-  b.textContent = lab; b.disabled = ['jump', 'walk', 'back', 'cast', 'climb', 'descend'].includes(ph) || (ph === 'stroll' && !FISH.nearDock && !FISH.spot) || (ph === 'fire' && CF.step === 'prep');
+  b.textContent = lab; b.disabled = ['jump', 'walk', 'back', 'cast', 'climb', 'descend', 'hutdoor'].includes(ph) || (ph === 'stroll' && !FISH.nearDock && !FISH.spot) || (ph === 'fire' && CF.step === 'prep');
   $('fishWalk').classList.toggle('hidden', ph !== 'idle' && ph !== 'stroll'); $('fishWalk').textContent = ph === 'stroll' ? '🦘' : '🚶'; $('fishWalk').title = ph === 'stroll' ? 'Sauter (maintenir pour courir)' : 'Se promener sur l\'île';
   $('fishZoom').classList.toggle('hidden', !(ph === 'towertop' && Save.d.relic && Save.d.relic.found && Save.d.relic.found.longuevue));
   $('fishZoom').classList.toggle('on', !!FISH.zoom);
@@ -5602,7 +5618,7 @@ function fishPress() {
     case 'code': codeCheck(); return;
     case 'codeok': campClose(); return;
     case 'towertop': towerDescend(); return;
-    case 'stroll': if (/^msg:/.test(FISH.spot || '')) return codeOpen(FISH.spot.slice(4)); if (/^dig:/.test(FISH.spot || '')) return codeDig(FISH.spot.slice(4)); if (FISH.spot === 'tower') return towerClimb(); if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock) return; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
+    case 'stroll': if (/^msg:/.test(FISH.spot || '')) return codeOpen(FISH.spot.slice(4)); if (/^dig:/.test(FISH.spot || '')) return codeDig(FISH.spot.slice(4)); if (FISH.spot === 'hut') return hutEnter(); if (FISH.spot === 'exit') return hutExit(); if (FISH.spot === 'logbook') return openFishCol(); if (FISH.spot === 'tower') return towerClimb(); if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock) return; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
     default: return;
   }
   fishSetUI();
@@ -5641,6 +5657,7 @@ function fishCatch() {
   const small = f.min && size < f.min, ratio = f.s[1] > f.s[0] ? (size - f.s[0]) / (f.s[1] - f.s[0]) : 0.5;
   let pts = small ? 3 : Math.round(FPTS[f.r] * (0.7 + 0.6 * ratio));
   if (isNew) pts += 25;
+  if (small) badgeEvent('release');
   const c = d.c[f.id] = rec || { n: 0, best: 0 }; c.n++; c.best = Math.max(c.best, size);
   d.n++; d.pts += pts;
   let bonus = '';
@@ -5777,6 +5794,7 @@ function fishUpdate(dt) {
   if (r && r.material.opacity > 0) { r.userData.t += dt; const s = 1 + r.userData.t * (r.userData.big ? 9 : 5); r.scale.set(s, s, 1); r.material.opacity = Math.max(0, 0.9 - r.userData.t * 1.1); }
 }
 function fishCamera(dt, snap) {
+  if (FISH.inside && ['stroll', 'hutdoor'].includes(FISH.ph)) return hutCamera(dt, snap);
   if (['climb', 'towertop', 'descend'].includes(FISH.ph)) return towerCamera(dt, snap);
   const dz = FISH.dz || 1, back = FISH.ph === 'jump' || FISH.ph === 'back';
   const k = snap ? 1 : 1 - Math.exp(-dt * (back ? 2 : 3));
@@ -6096,7 +6114,7 @@ function towerStep(dt) {
     if (FISH.tT < 0.5) { const k = FISH.tT / 0.5; p.x = FISH.tFrom.x + (T.foot.x + 0.4 - FISH.tFrom.x) * k; p.z = FISH.tFrom.z + (T.foot.z - FISH.tFrom.z) * k; }
     else if (FISH.tT < 2.6) { lad((FISH.tT - 0.5) / 2.1); if (Math.random() < dt * 5) Snd.tone(rand(180, 240), 0.04, 'triangle', 0.04); }
     else if (FISH.tT < 3.2) { const k = (FISH.tT - 2.6) / 0.6; p.set(T.top.x + (T.deck.x - T.top.x) * k, T.deck.y, T.deck.z); }
-    else { FISH.ph = 'towertop'; p.set(T.deck.x, T.deck.y, T.deck.z); Snd.gull && Snd.gull(); fishSetUI(); fishMsg('🏴 Vue imprenable sur la baie ! (← → pour regarder autour)', 3000); }
+    else { FISH.ph = 'towertop'; badgeEvent('tower'); p.set(T.deck.x, T.deck.y, T.deck.z); Snd.gull && Snd.gull(); fishSetUI(); fishMsg('🏴 Vue imprenable sur la baie ! (← → pour regarder autour)', 3000); }
   } else if (ph === 'towertop') {
     const k = G.keys; FISH.wh = norm360(FISH.wh + ((k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0)) * 70 * dt);
     FISH.tilt = clamp(FISH.tilt + ((k.ArrowUp ? 1 : 0) - (k.ArrowDown ? 1 : 0)) * 0.6 * dt, -0.6, 0.3);
@@ -6122,10 +6140,12 @@ function towerCamera(dt, snap) {
 
 /* ---------- branchements avec la balade ---------- */
 function campSpot() {
+  if (FISH.inside) return hutSpot();
   const p = FISH.men[0].mesh.position;
   if (!CAMP.lit && dist(p.x, p.z, FCAMP.x, FCAMP.z) < 6.5) return 'fire';
   if (campNextProj() && dist(p.x, p.z, CHANTIER.x, CHANTIER.z) < 4.5) return 'build';
   if (CAMP.tower && dist(p.x, p.z, CAMP.tower.foot.x, CAMP.tower.foot.z) < 3.2) return 'tower';
+  if (dist(p.x, p.z, HUT.door.x, HUT.door.z) < 2.2) return 'hut';
   return codeSpot();
 }
 function campUpdate(dt) {
@@ -6161,7 +6181,7 @@ const RELICS = [
     n: 'Sifflet de bosco', e: '📯', pts: 40, f: "Sur les grands voiliers, le bosco (maître d'équipage) transmettait les ordres avec ce sifflet. Chaque air voulait dire une manœuvre." },
   { id: 'longuevue', code: 'cesar', plain: 'POINTE NORD DE LA QUEUE DE L ILE POISSON', at: { x: -1392, z: 482 }, where: 'une bouteille échouée', dig: { x: -1408, z: 410 },
     n: 'Longue-vue en laiton', e: '🔭', pts: 50, f: "Avant les jumelles, la vigie scrutait l'horizon avec une longue-vue. On la repliait en faisant coulisser ses tubes." },
-  { id: 'boussole', code: 'num', plain: 'DERRIERE LA CABANE', at: { x: -1178, z: 456 }, where: 'une pierre gravée', dig: { x: -1207, z: 482 },
+  { id: 'boussole', code: 'num', plain: 'DERRIERE LA CABANE', at: { x: -1178, z: 456 }, where: 'une pierre gravée', dig: { x: -1206, z: 471.5 },
     n: 'Vieille boussole de patrouille', e: '🧭', pts: 50, f: "Le nord de la boussole (magnétique) n'est pas tout à fait le nord de la carte (géographique) : l'écart s'appelle la déclinaison." },
   { id: 'fanion', code: 'zenit', plain: 'SOUS LE PORTIQUE', at: { x: -1199.5, z: 470 }, where: 'un mot punaisé sur la cabane', dig: { x: -1157, z: 450 },
     n: 'Fanion de patrouille ancien', e: '🚩', pts: 60, f: "Brodé à la main, délavé par les embruns : il a dû flotter sur bien des sorties en mer." },
@@ -6425,6 +6445,222 @@ function bindChat() {
   $('chatAdmPass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); chatAdminTry(); } });
   // petite vérification en fond toutes les minutes pour la pastille
   if (lbOn()) { setTimeout(() => chatLoad(true), 4000); CHAT.bg = setInterval(() => { if ($('chat').classList.contains('hidden') && !document.hidden) chatLoad(); }, 60000); }
+}
+
+/* =========================================================
+   LA CABANE DU PÊCHEUR : on peut y entrer.
+   Dedans : les trophées de pêche, les reliques trouvées,
+   le carnet de prises sur la table.
+   (la pièce est construite à l'abri, sous l'île)
+   ========================================================= */
+const HUT = { x: -1205, z: 476, ry: 0.2 };
+HUT.door = { x: HUT.x + Math.sin(HUT.ry) * 3.3, z: HUT.z + Math.cos(HUT.ry) * 3.3 };
+const ROOM = { x: -1250, y: -60, z: 450, w: 7, d: 6, h: 3 };
+const HUTI = { obs: [], plaques: [], relics: [] };
+
+function hutTex(w, h) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const t = new THREE.CanvasTexture(cv); return t; }
+function buildHutInterior() {
+  const R = ROOM, g = new THREE.Group(); g.position.set(R.x, R.y, R.z); scene.add(g); HUTI.g = g;
+  const plank = mstd('#a77b4f'), wall = mstd('#c79c6a', { side: THREE.DoubleSide }), dark = mstd('#6b4a2b');
+  add(g, new THREE.BoxGeometry(R.w, 0.1, R.d), plank, 0, -0.05, 0);                                     // plancher
+  for (let i = -3; i <= 3; i++) add(g, new THREE.BoxGeometry(0.02, 0.012, R.d), dark, i * 1.0, 0.002, 0);
+  add(g, new THREE.BoxGeometry(R.w, 0.1, R.d), wall, 0, R.h, 0);                                        // plafond
+  for (let i = -1; i <= 1; i++) add(g, new THREE.BoxGeometry(R.w, 0.18, 0.18), dark, 0, R.h - 0.12, i * 2);
+  add(g, new THREE.BoxGeometry(R.w, R.h, 0.1), wall, 0, R.h / 2, -R.d / 2);                             // murs
+  add(g, new THREE.BoxGeometry(0.1, R.h, R.d), wall, -R.w / 2, R.h / 2, 0);
+  add(g, new THREE.BoxGeometry(0.1, R.h, R.d), wall, R.w / 2, R.h / 2, 0);
+  for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(R.w / 2 - 0.5, R.h, 0.1), wall, s * (R.w / 4 + 0.25), R.h / 2, R.d / 2);
+  add(g, new THREE.BoxGeometry(1.0, R.h - 2.1, 0.1), wall, 0, 2.1 + (R.h - 2.1) / 2, R.d / 2);
+  // porte entrouverte sur le dehors (lumière)
+  add(g, new THREE.PlaneGeometry(1.0, 2.1), new THREE.MeshBasicMaterial({ color: '#cfe8f7' }), 0, 1.05, R.d / 2 + 0.06).rotation.y = Math.PI;
+  const door = add(g, new THREE.BoxGeometry(0.95, 2.05, 0.06), mstd('#6b3d1f'), 0.47, 1.03, R.d / 2 - 0.35); door.geometry.translate(-0.47, 0, 0); door.position.x = 0.5; door.rotation.y = -1.2;
+  // table, lanterne, tabourets, carnet de prises
+  add(g, new THREE.BoxGeometry(1.6, 0.08, 0.9), plank, 1.4, 0.78, 0.4);
+  for (const a of [-0.7, 0.7]) for (const b of [-0.35, 0.35]) add(g, new THREE.BoxGeometry(0.08, 0.76, 0.08), dark, 1.4 + a, 0.38, 0.4 + b);
+  add(g, new THREE.BoxGeometry(0.34, 0.05, 0.26), mstd('#8a2b1f'), 1.2, 0.84, 0.45).rotation.y = 0.3;     // le carnet
+  add(g, new THREE.CylinderGeometry(0.09, 0.11, 0.24, 8), new THREE.MeshBasicMaterial({ color: '#ffd27a' }), 1.85, 0.94, 0.25);
+  add(g, new THREE.CylinderGeometry(0.12, 0.12, 0.03, 8), dark, 1.85, 1.08, 0.25);
+  const lamp = new THREE.PointLight('#ffcf8a', 1.6, 12, 2); lamp.position.set(1.85, 1.3, 0.25); g.add(lamp);
+  for (const [x, z] of [[0.45, 0.4], [2.35, 0.4]]) { add(g, new THREE.CylinderGeometry(0.2, 0.2, 0.05, 10), plank, x, 0.48, z); add(g, new THREE.CylinderGeometry(0.05, 0.05, 0.46, 6), dark, x, 0.23, z); }
+  // couchette
+  add(g, new THREE.BoxGeometry(1.0, 0.45, 2.1), dark, R.w / 2 - 0.6, 0.22, -1.6);
+  add(g, new THREE.BoxGeometry(0.95, 0.12, 2.0), mstd('#3f6fa8'), R.w / 2 - 0.6, 0.5, -1.6);
+  add(g, new THREE.BoxGeometry(0.6, 0.12, 0.35), mstd('#f4f1ea'), R.w / 2 - 0.6, 0.6, -2.35);
+  // filet de pêche au mur, cannes debout dans un coin, bouée couronne
+  const net = hutTex(256, 256), ng = net.image.getContext('2d'); ng.strokeStyle = '#3b3b2f'; ng.lineWidth = 3;
+  for (let i = 0; i < 256; i += 24) { ng.beginPath(); ng.moveTo(i, 0); ng.lineTo(i + 60, 256); ng.stroke(); ng.beginPath(); ng.moveTo(i + 60, 0); ng.lineTo(i, 256); ng.stroke(); } net.needsUpdate = true;
+  const nm = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.3), new THREE.MeshBasicMaterial({ map: net, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
+  nm.position.set(R.w / 2 - 0.06, 1.9, 0.9); nm.rotation.y = -Math.PI / 2; g.add(nm);
+  for (let i = 0; i < 3; i++) { const r = fishPole(g, [-R.w / 2 + 0.3 + i * 0.18, 0, R.d / 2 - 0.35], [-R.w / 2 + 0.2 + i * 0.12, 2.6, R.d / 2 - 0.25], 0.02, mstd('#3a2a1a')); void r; }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.09, 8, 18), mstd('#f4f1ea')); ring.position.set(R.w / 2 - 0.08, 1.9, 2.1); ring.rotation.y = Math.PI / 2; g.add(ring);
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.092, 8, 4, 0.5), mstd('#c8102e')); b.position.copy(ring.position); b.rotation.set(0, Math.PI / 2, i * Math.PI / 2 + 0.6); g.add(b); }
+  // mur des trophées (fond) : une plaque par espèce
+  const cols = 5;
+  FISHES.forEach((f, i) => {
+    const t = hutTex(256, 160), m = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.6), new THREE.MeshBasicMaterial({ map: t }));
+    m.position.set(-2.4 + (i % cols) * 1.2, 2.45 - Math.floor(i / cols) * 0.68, -R.d / 2 + 0.06); g.add(m);
+    HUTI.plaques.push({ f, t });
+  });
+  // étagère des reliques (mur ouest)
+  add(g, new THREE.BoxGeometry(0.35, 0.05, 3.6), plank, -R.w / 2 + 0.2, 1.25, -0.3);
+  add(g, new THREE.BoxGeometry(0.35, 0.05, 3.6), plank, -R.w / 2 + 0.2, 1.95, -0.3);
+  RELICS.forEach((r, i) => {
+    const t = hutTex(160, 160), m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: t, transparent: true }));
+    m.position.set(-R.w / 2 + 0.12, (i < 3 ? 1.53 : 2.23), -1.5 + (i % 3) * 1.2); m.rotation.y = Math.PI / 2; g.add(m);
+    HUTI.relics.push({ r, t });
+  });
+  // obstacles intérieurs (coordonnées monde)
+  const o = (dx, dz, rr) => HUTI.obs.push({ x: R.x + dx, z: R.z + dz, r: rr });
+  o(1.4, 0.4, 0.9); o(0.45, 0.4, 0.3); o(2.35, 0.4, 0.3); o(R.w / 2 - 0.6, -1.2, 0.7); o(R.w / 2 - 0.6, -2.1, 0.7);
+}
+function hutRefresh() {
+  const d = Save.d.fish || { c: {} }, rd = Save.d.relic || { found: {} };
+  for (const p of HUTI.plaques) {
+    const g = p.t.image.getContext('2d'), c = d.c[p.f.id];
+    g.fillStyle = c ? '#6b4a2b' : '#4a3a28'; g.fillRect(0, 0, 256, 160); g.strokeStyle = '#3a2a1a'; g.lineWidth = 10; g.strokeRect(5, 5, 246, 150);
+    g.fillStyle = '#f4e9d3'; g.font = 'bold 22px Nunito, sans-serif'; g.textAlign = 'center';
+    g.fillText(c ? p.f.n : '???', 128, 140); if (c && !p.f.junk) { g.font = '16px Nunito, sans-serif'; g.fillText(c.best + ' cm', 128, 30); }
+    p.t.needsUpdate = true;
+    const img = new Image();
+    img.onload = () => { g.drawImage(img, 38, 36, 180, 90); p.t.needsUpdate = true; };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fishSVG(p.f, 180, !!c).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/style="opacity:[^"]*"/, ''));
+  }
+  for (const p of HUTI.relics) {
+    const g = p.t.image.getContext('2d'), f = rd.found && rd.found[p.r.id];
+    g.clearRect(0, 0, 160, 160); g.fillStyle = f ? 'rgba(255,240,200,.9)' : 'rgba(60,45,30,.6)'; g.beginPath(); g.arc(80, 80, 74, 0, 7); g.fill();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = f ? '84px sans-serif' : 'bold 70px Fredoka, sans-serif'; g.fillStyle = '#5a4630';
+    g.fillText(f ? p.r.e : '?', 80, 84); p.t.needsUpdate = true;
+  }
+}
+
+/* ---------- entrer / sortir, se déplacer dedans ---------- */
+function hutEnter() {
+  FISH.ph = 'hutdoor'; fishSetUI(); Snd.tone(180, 0.25, 'sawtooth', 0.025, 60);
+  fadeTo(() => {
+    hutRefresh(); badgeEvent('hut'); FISH.inside = true; FISH.ph = 'stroll'; FISH.wh = 0; FISH.trail = []; FISH.jy = 0; FISH.jv = 0;
+    FISH.men.forEach((w, i) => { w.mesh.position.set(ROOM.x + (i - 1) * 0.8, ROOM.y, ROOM.z + ROOM.d / 2 - 0.8 - (i ? 0.4 : 0)); w.mesh.rotation.set(0, Math.PI, 0); w.mesh.userData.lastP = null; });
+    FISH.look = null; FISH.spot = null; fishSetUI();
+  });
+}
+function hutExit() {
+  FISH.ph = 'hutdoor'; fishSetUI(); Snd.tone(160, 0.25, 'sawtooth', 0.025, 40);
+  fadeTo(() => {
+    FISH.inside = false; FISH.ph = 'stroll'; FISH.wh = norm360(HUT.ry * 180 / Math.PI); FISH.trail = [];
+    const ox = Math.sin(HUT.ry), oz = Math.cos(HUT.ry);   // devant la porte, hors du mur
+    FISH.men.forEach((w, i) => { const r = 4.6 + (i ? 1.0 : 0), l = (i - 1) * 0.9, x = HUT.x + ox * r + oz * l, z = HUT.z + oz * r - ox * l; w.mesh.position.set(x, fishGroundY(x, z), z); w.mesh.userData.lastP = null; });
+    FISH.look = null; FISH.spot = null; fishSetUI();
+  });
+}
+function hutWalkable(x, z) {
+  const R = ROOM; if (Math.abs(x - R.x) > R.w / 2 - 0.3 || Math.abs(z - R.z) > R.d / 2 - 0.3) return false;
+  return !HUTI.obs.some(o => dist(x, z, o.x, o.z) < o.r);
+}
+function hutSpot() {
+  const p = FISH.men[0].mesh.position, R = ROOM;
+  if (dist(p.x, p.z, R.x, R.z + R.d / 2 - 0.4) < 1.2) return 'exit';
+  if (dist(p.x, p.z, R.x + 1.4, R.z + 0.4) < 1.7) return 'logbook';
+  return null;
+}
+function hutCamera(dt, snap) {
+  const m = FISH.men[0].mesh.position, R = ROOM, k = snap ? 1 : 1 - Math.exp(-dt * 3);
+  _v.set(R.x + (m.x > R.x ? -3.05 : 3.05), R.y + 2.7, R.z + R.d / 2 - 0.25);   // coin du plafond, côté opposé au scout
+  camera.position.lerp(_v, k);
+  const L = new THREE.Vector3(m.x, m.y + 0.9, m.z - 0.8); FISH.look = FISH.look || L.clone(); FISH.look.lerp(L, k);
+  camera.up.set(0, 1, 0); camera.lookAt(FISH.look);
+}
+
+/* =========================================================
+   BADGES : gagnés automatiquement selon la progression,
+   visibles dans le 🏠 Menu avec les reliques.
+   Les badges « secrets » (île) restent cachés tant qu'ils
+   ne sont pas gagnés.
+   ========================================================= */
+const BD = () => Save.d;
+const bStars = id => (Save.d.stars || {})[id] || 0;
+const bWon = id => bStars(id) > 0;
+const bSail = id => !!(Save.d.sailStars || {})[id];
+const bEv = k => !!(Save.d.ev || {})[k];
+const bFishN = () => Object.keys(((Save.d.fish || {}).c) || {}).length;
+const bRelics = () => Object.keys(((Save.d.relic || {}).found) || {}).length;
+const BADGES = [
+  // ----- les défis -----
+  { id: 'premier', e: '⚓', n: 'Premier défi', d: 'Réussir une épreuve.', t: () => ZONES.some(z => bWon(z.def.id)) },
+  { id: 'matelot', e: '🧭', n: 'Matelot confirmé', d: 'Réussir 3 épreuves différentes.', t: () => ZONES.filter(z => bWon(z.def.id)).length >= 3 },
+  { id: 'patron', e: '🎖️', n: "Patron d'embarcation", d: 'Réussir toutes les épreuves.', t: () => ZONES.every(z => bWon(z.def.id)) },
+  { id: 'sansfaute', e: '⭐', n: 'Sans faute', d: 'Décrocher 3 étoiles à une épreuve.', t: () => ZONES.some(z => bStars(z.def.id) >= 3) },
+  { id: 'constellation', e: '🌟', n: 'Constellation', d: 'Décrocher 3 étoiles à 5 épreuves.', t: () => ZONES.filter(z => bStars(z.def.id) >= 3).length >= 5 },
+  { id: 'perfection', e: '💫', n: 'Perfection', d: 'Décrocher 3 étoiles à toutes les épreuves.', t: () => ZONES.every(z => bStars(z.def.id) >= 3) },
+  { id: 'etoiles25', e: '✨', n: 'Ciel étoilé', d: 'Totaliser 25 étoiles.', t: () => typeof genStars === 'function' && genStars() >= 25 },
+  // ----- la voile -----
+  { id: 'premierbord', e: '⛵', n: 'Premier bord', d: 'Gagner une étoile voile (épreuve faite entièrement à la voile).', t: () => ZONES.some(z => bSail(z.def.id)) },
+  { id: 'ventvoiles', e: '🌬️', n: 'Vent dans les voiles', d: 'Faire plus de 3 épreuves à la voile.', t: () => ZONES.filter(z => bSail(z.def.id)).length > 3 },
+  { id: 'loupdemer', e: '🦭', n: 'Loup de mer', d: 'Gagner toutes les étoiles voile.', t: () => ZONES.filter(z => z.def.sailOK).every(z => bSail(z.def.id)) },
+  { id: 'armateur', e: '🚤', n: 'Armateur', d: 'Débloquer toute la flotte.', t: () => typeof BOATS !== 'undefined' && BOATS.every(b => boatUnlocked(b)) },
+  // ----- épreuves particulières -----
+  { id: 'veilleur', e: '🌙', n: 'Veilleur de nuit', d: 'Réussir les feux de nuit.', t: () => bWon('night') },
+  { id: 'brume', e: '🌫️', n: 'Purée de pois', d: 'Réussir l\'épreuve dans le brouillard.', t: () => bWon('fog') },
+  { id: 'sauveteur', e: '🛟', n: 'Sauveteur', d: 'Réussir l\'homme à la mer.', t: () => bWon('mob') },
+  { id: 'sauvetagevoile', e: '🦸', n: 'Sauvetage sous voiles', d: 'Récupérer l\'homme à la mer entièrement à la voile.', t: () => bSail('mob') },
+  { id: 'regles', e: '🚦', n: 'Priorité respectée', d: 'Réussir les règles de barre.', t: () => bWon('ripam') },
+  { id: 'cartographe', e: '📐', n: 'Cartographe', d: 'Réussir la table à cartes (courant et vecteurs).', t: () => bWon('plot') },
+  { id: 'permis', e: '🎓', n: 'Permis en poche', d: 'Réussir les deux examens.', t: () => bWon('examC') && bWon('examH') },
+  // ----- arcade et questions -----
+  { id: 'reflexes', e: '⚡', n: 'Réflexes', d: 'Marquer 1 000 points en arcade.', t: () => Math.max((Save.d.best || {}).arcade || 0, (Save.d.lbLocal || {}).arcade || 0) >= 1000 },
+  { id: 'fusee', e: '🚀', n: 'Fusée', d: 'Marquer 5 000 points en arcade.', t: () => Math.max((Save.d.best || {}).arcade || 0, (Save.d.lbLocal || {}).arcade || 0) >= 5000 },
+  { id: 'nuages', e: '☁️', n: 'Tête dans les nuages', d: 'Répondre juste à 10 questions du large.', t: () => ((Save.d.carnet || {}).ok || 0) >= 10 },
+  { id: 'encyclo', e: '🧠', n: 'Encyclopédie', d: 'Répondre juste à 50 questions du large.', t: () => ((Save.d.carnet || {}).ok || 0) >= 50 },
+  // ----- l'île au Poisson (secrets) -----
+  { id: 'explorateur', e: '🏝️', n: 'Explorateur', d: 'Débarquer sur l\'Île au Poisson.', s: 1, t: () => bEv('isle') },
+  { id: 'premiereprise', e: '🎣', n: 'Première prise', d: 'Pêcher un premier poisson.', s: 1, t: () => bFishN() >= 1 },
+  { id: 'pecheur', e: '🐟', n: 'Pêcheur', d: 'Pêcher 10 espèces différentes.', s: 1, t: () => bFishN() >= 10 },
+  { id: 'aquarium', e: '🐋', n: 'Aquarium complet', d: 'Compléter la collection de pêche.', s: 1, t: () => typeof FISHES !== 'undefined' && bFishN() >= FISHES.length },
+  { id: 'legende', e: '🐉', n: 'Prise de légende', d: 'Pêcher un poisson légendaire.', s: 1, t: () => { const c = (Save.d.fish || {}).c || {}; return !!(c.lune || c.thon); } },
+  { id: 'responsable', e: '🌊', n: 'Pêche responsable', d: 'Relâcher un poisson trop petit.', s: 1, t: () => bEv('release') },
+  { id: 'feu', e: '🔥', n: 'Gardien du feu', d: 'Allumer le feu de camp.', s: 1, t: () => ((Save.d.camp || {}).fires || 0) >= 1 },
+  { id: 'batisseur', e: '🪵', n: 'Bâtisseur', d: 'Terminer toutes les constructions en froissartage.', s: 1, t: () => typeof CAMP_PROJ !== 'undefined' && (((Save.d.camp || {}).built) || []).length >= CAMP_PROJ.length },
+  { id: 'vigie', e: '🔭', n: 'Vigie', d: 'Monter en haut de la tour de guet.', s: 1, t: () => bEv('tower') },
+  { id: 'cabane', e: '🏠', n: 'Chez le pêcheur', d: 'Entrer dans la cabane.', s: 1, t: () => bEv('hut') },
+  { id: 'decodeur', e: '🔐', n: 'Décodeur', d: 'Décoder un message secret.', s: 1, t: () => Object.keys(((Save.d.relic || {}).dec) || {}).length >= 1 },
+  { id: 'ascode', e: '🕵️', n: 'As du code', d: 'Décoder 3 messages sans ouvrir le carnet de codes.', s: 1, t: () => { const r = Save.d.relic || {}; return Object.keys(r.dec || {}).filter(k => !(r.help || {})[k]).length >= 3; } },
+  { id: 'cormorandor', e: '🏆', n: "Le Cormoran d'or", d: 'Trouver toutes les reliques.', s: 1, t: () => typeof RELICS !== 'undefined' && bRelics() >= RELICS.length },
+  // ----- la troupe -----
+  { id: 'scoutvrai', e: '⚜️', n: 'Scout pour de vrai', d: 'Dire dans ton profil que tu es scout.', t: () => (Save.d.profile || {}).scout === 'oui' },
+  { id: 'equipe', e: '🤝', n: "Esprit d'équipe", d: 'Rejoindre une ligue.', t: () => ((Save.d.leagues || []).length) >= 1 },
+  { id: 'bavard', e: '💬', n: 'Moussaillon bavard', d: 'Écrire dans la discussion.', t: () => ((Save.d.chatMine || []).length) >= 1 }
+];
+
+function badgeEvent(k) { const e = Save.d.ev = Save.d.ev || {}; if (!e[k]) { e[k] = Date.now(); Save.write(); } }
+function badgesEarned() { return Save.d.badges = Save.d.badges || {}; }
+let BADGE_T = null;
+function badgesSoon() { clearTimeout(BADGE_T); BADGE_T = setTimeout(badgesCheck, 700); }
+function badgesCheck() {
+  const got = badgesEarned(), fresh = [];
+  for (const b of BADGES) { let ok = false; try { ok = !got[b.id] && b.t(); } catch (e) { } if (ok) { got[b.id] = Date.now(); fresh.push(b); } }
+  if (!fresh.length) { if (!Save.d.badgesInit) { Save.d.badgesInit = true; try { localStorage.setItem(Players.key(Players.idx().cur), JSON.stringify(Save.d)); } catch (e) { } } return; }
+  try { localStorage.setItem(Players.key(Players.idx().cur), JSON.stringify(Save.d)); } catch (e) { }   // sans relancer la vérification
+  if (Save.d.badgesInit) {
+    if (fresh.length <= 2) fresh.forEach((b, i) => setTimeout(() => { toast(`🏅 Badge gagné : ${b.e} ${esc(b.n)}`, 'good', esc(b.d), 3500); Snd.fanfare(); }, i * 1200));
+    else { toast(`🏅 ${fresh.length} nouveaux badges !`, 'good', 'Retrouve-les dans 🏠 Menu → 🏅 Badges et reliques', 4000); Snd.fanfare(); }
+  }
+  Save.d.badgesInit = true;
+  if (!$('badges').classList.contains('hidden')) renderBadges();
+}
+/* ---------- la fenêtre du Menu ---------- */
+function openBadges() { Snd.init(); renderBadges(); $('badges').classList.remove('hidden'); if (G.state === 'play') G.pausedMenu = true; }
+function closeBadges() { $('badges').classList.add('hidden'); if (G.state === 'play' && $('pauseMenu').classList.contains('hidden')) G.pausedMenu = false; }
+function renderBadges() {
+  const got = badgesEarned(), n = BADGES.filter(b => got[b.id]).length;
+  const cell = b => {
+    const has = got[b.id], secret = b.s && !has;
+    return `<div class="bdCell${has ? ' on' : ''}" title="${esc(secret ? 'Badge secret' : b.d)}"><div class="bdE">${secret ? '❔' : b.e}</div><b>${secret ? 'Badge secret' : esc(b.n)}</b><span>${secret ? 'À découvrir…' : esc(b.d)}</span>${has ? `<i>${new Date(has).toLocaleDateString('fr-FR')}</i>` : ''}</div>`;
+  };
+  const rel = Save.d.relic && Object.keys(Save.d.relic.dec || {}).length ? relicColHTML() : '<div class="fcHead" style="margin-top:14px">🗝 Reliques</div><div class="lbNote">Aucune relique pour l\'instant… Il paraît qu\'il y a des messages codés quelque part dans la baie.</div>';
+  $('bdBody').innerHTML = `<div class="fcHead">🏅 ${n} / ${BADGES.length} badges</div><div class="bdGrid">${BADGES.map(cell).join('')}</div>${rel}`;
+}
+function bindBadges() {
+  document.addEventListener('click', e => { if (e.target.closest('.badgesOpen')) { Snd.click(); openBadges(); } });
+  $('bdClose').onclick = () => { Snd.click(); closeBadges(); };
+  setTimeout(badgesCheck, 2000);
 }
 /* =========================================================
    MISSIONS
@@ -7486,7 +7722,7 @@ function zoneTitle(big, small) {
 }
 
 /* ---------- flux de jeu ---------- */
-function hideAllOverlays() { fishEnd(); ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi', 'leagues', 'leagueInvite', 'who', 'fishCol'].forEach(id => $(id).classList.add('hidden')); }
+function hideAllOverlays() { fishEnd(); ['results', 'pauseMenu', 'lessons', 'chart', 'splash', 'fleet', 'leader', 'plot', 'profile', 'kofi', 'leagues', 'leagueInvite', 'who', 'fishCol', 'badges'].forEach(id => $(id).classList.add('hidden')); }
 function launchMission(def) {
   fadeTo(() => {
     hideAllOverlays(); radioClear(); skyClear();
@@ -7612,7 +7848,7 @@ function showCommit() {
 function boot() {
   Save.load(); Snd.on = Save.d.sound !== false;
   try {
-    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); bindFishing(); bindCamp(); bindCodes(); bindChat(); initSplashBoat();
+    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); bindFishing(); bindCamp(); bindCodes(); bindChat(); bindBadges(); initSplashBoat();
     Save.d.boats = Save.d.boats || ['rib']; setBoat(Save.d.boat || 'rib', true);
     if (!Snd.on) { $('soundBtn').textContent = '🔇 Muet'; $('btnSoundMenu').textContent = '🔇 Son coupé'; }
     setEnv('day');
