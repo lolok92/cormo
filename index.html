@@ -183,6 +183,9 @@ body.mob #isleBox{padding:6px 8px}body.mob .ibItem{font-size:12px;padding:4px 7p
 .bdCell{background:#f2ede0;border:2px solid var(--sand2);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;filter:grayscale(1);opacity:.6}
 .bdCell.on{background:#fff;filter:none;opacity:1;border-color:#e0b84a;box-shadow:0 2px 8px #f2c20044}
 .bdE{font-size:34px;line-height:1.1}.bdCell b{font-family:Fredoka;color:var(--navy);font-size:14px}.bdCell span{font-size:11.5px;color:#6b5a35;line-height:1.3}.bdCell i{font-size:10px;color:#9a8a65}
+#huntCross{position:fixed;left:50%;top:45%;width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0006;pointer-events:none;--p:0}
+#huntCross::before,#huntCross::after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#huntCross::before{left:50%;top:-10px;bottom:-10px;width:2px;margin-left:-1px}#huntCross::after{top:50%;left:-10px;right:-10px;height:2px;margin-top:-1px}
+#huntCross{transform:scale(calc(1.25 - var(--p) * .55));border-color:rgb(255,calc(255 - var(--p) * 200),calc(255 - var(--p) * 255))}
 #fishCol{z-index:45}#fishCol .paper{width:min(760px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
 .fcHead{font-weight:700;margin-bottom:10px}.fcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .fcCell{background:#fff;border:2px solid var(--sand2);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
@@ -628,13 +631,14 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div id="prompt" class="hidden"></div>
     <div id="targetInfo" class="panel hidden"></div>
     <div id="sky" class="hidden"><div class="cloud" id="skyBox"></div></div>
+    <div id="huntCross" class="hidden"></div>
     <div id="fishUI" class="hidden">
       <div id="isleBox" class="hidden"><div class="ibHead"><b id="ibTitle"></b><button type="button" id="ibClose" title="Arrêter">✕</button></div><canvas id="ibCv" width="420" height="210"></canvas><div id="ibHtml"></div><div id="ibItems"></div><div id="ibTxt"></div></div>
       <div id="fishCard" class="hidden"></div>
       <div id="fishMsg"></div>
       <div id="fishPow" class="hidden"><i></i></div>
       <div id="fishBar" class="hidden"><div id="fishTrack"><div id="fishZone"></div><div id="fishIcon">🐟</div></div><div id="fishProg"><i></i></div></div>
-      <div class="fishBtns"><button type="button" class="btn sec" id="fishColBtn" title="Ma collection">📖</button><button type="button" class="btn green big" id="fishMain">🎣 Lancer</button><button type="button" class="btn sec" id="fishWalk" title="Se promener sur l'île">🚶</button><button type="button" class="btn sec hidden" id="fishZoom" title="Longue-vue">🔭</button><button type="button" class="btn sec" id="fishBack" title="Rembarquer">🚤</button></div>
+      <div class="fishBtns"><button type="button" class="btn sec" id="fishColBtn" title="Ma collection">📖</button><button type="button" class="btn green big" id="fishMain">🎣 Lancer</button><button type="button" class="btn sec" id="fishWalk" title="Se promener sur l'île">🚶</button><button type="button" class="btn sec hidden" id="fishZoom" title="Longue-vue">🔭</button><button type="button" class="btn sec hidden" id="fishBowBtn" title="Viser avec l'arc">🏹</button><button type="button" class="btn sec" id="fishBack" title="Rembarquer">🚤</button></div>
       <div id="fishScore"></div>
     </div>
   </div>
@@ -686,7 +690,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="cloudLine"></div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v6</span></p>
+    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v12</span></p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -717,7 +721,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v6</span></div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v12</span></div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -2401,6 +2405,8 @@ function buildWorld() {
     for (let i = 0; i < r / 5; i++) { const a = rand(0, 6.28), rr = rand(5, r - 12); trees.push([x + Math.cos(a) * rr, 7, z + Math.sin(a) * rr, rand(0.8, 1.3)]); }
   });
 
+  /* --- l'Île Sauvage (avant l'Île au Poisson : les messages codés en dépendent) --- */
+  buildWildIsland(trees);
   /* --- l'Île au Poisson --- */
   buildFishIsland(trees);
 
@@ -2433,7 +2439,7 @@ function buildWorld() {
 
 /* ---------- requêtes géographiques ---------- */
 function landAt(x, z) {
-  for (const l of WORLD.lands) if (pip(x, z, l.pts)) return l;
+  for (const l of WORLD.lands) if (l.fn ? l.fn(x, z) : pip(x, z, l.pts)) return l;
   for (const r of WORLD.rocks) if (dist(x, z, r.x, r.z) < r.r) return r;
   return null;
 }
@@ -3064,7 +3070,7 @@ function drawChart(g, W, H, cx, cz, scale, big) {
     const px = NM * 0.25 / scale; g.fillStyle = '#0b2545'; g.fillRect(W - 30 - px, H - 34, px, 6); g.fillText('0,25 mille (463 m)', W - 30 - px, H - 40);
     // noms
     g.font = 'bold 14px Fredoka, sans-serif'; g.fillStyle = '#6d5f3d';
-    [['Port-Louvet', 0, -1150], ["Île aux Mouettes", -800, 150], ['Roches du Loup', 450, 95], ['Anse aux Phoques', -720, -930], ['Basse du Héron', 150, 690], ['Île au Poisson', -1250, 390]].forEach(n => { g.textAlign = 'center'; g.fillText(n[0], X(n[1]), Y(n[2])); });
+    [['Port-Louvet', 0, -1150], ["Île aux Mouettes", -800, 150], ['Roches du Loup', 450, 95], ['Anse aux Phoques', -720, -930], ['Basse du Héron', 150, 690], ['Île au Poisson', -1250, 390], ['Île Sauvage', -2400, 1880]].forEach(n => { g.textAlign = 'center'; g.fillText(n[0], X(n[1]), Y(n[2])); });
     g.textAlign = 'left';
   }
   // bouées
@@ -4260,11 +4266,13 @@ function starStr(z) {
 }
 /* ---------- étoiles de l'île au Poisson ----------
    feu allumé ★ · chaque construction ★ · pêche : 5, 10 et 20 espèces ★ · chaque relique ★ */
-function isleStarsMax() { return 13; }
+function isleStarsMax() { return 1 + CAMP_PROJ.length + 3 + RELICS.length + 3; }
 function isleStars() {
   const c = Save.d.camp, f = Save.d.fish, r = Save.d.relic;
   const sp = f ? Object.keys(f.c || {}).length : 0;
-  return (c && c.fires ? 1 : 0) + (c ? (c.built || []).length : 0) + (sp >= 5 ? 1 : 0) + (sp >= 10 ? 1 : 0) + (sp >= 20 ? 1 : 0) + (r ? Object.keys(r.found || {}).length : 0);
+  const w = Save.d.wild;
+  return (c && c.fires ? 1 : 0) + (c ? (c.built || []).length : 0) + (sp >= 5 ? 1 : 0) + (sp >= 10 ? 1 : 0) + (sp >= 20 ? 1 : 0) + (r ? Object.keys(r.found || {}).length : 0)
+    + (w && w.bow ? 1 : 0) + (w && Object.keys(w.hits || {}).length >= 3 ? 1 : 0) + (w && (w.built || []).length >= WILD_PROJ.length ? 1 : 0);
 }
 /* ---------- totaux généraux : défis + île ---------- */
 function genStars() { return starsTotal() + isleStars(); }
@@ -5450,32 +5458,35 @@ function fishSVG(f, w = 90, known = true) {
 /* ---------- état ---------- */
 const FISH = { on: false, ph: 'off', t: 0, men: [], rod: null, line: null, bob: null, hold: false, gone: false };
 function fishSave() { return (Save.d.fish = Save.d.fish || { pts: 0, n: 0, c: {} }); }
-function fishDockDist(x, z) {
+function fishDockDist(x, z, rects = FDOCK) {
   let best = 1e9;
-  for (const [x0, z0, x1, z1] of FDOCK) { const dx = Math.max(x0 - x, 0, x - x1), dz = Math.max(z0 - z, 0, z - z1); best = Math.min(best, Math.hypot(dx, dz)); }
+  for (const [x0, z0, x1, z1] of rects) { const dx = Math.max(x0 - x, 0, x - x1), dz = Math.max(z0 - z, 0, z - z1); best = Math.min(best, Math.hypot(dx, dz)); }
   return best;
 }
 /* appelé par la navigation libre : renvoie true quand la pêche a la main */
 function fishHub(m, dt) {
   if (FISH.on) { fishUpdate(dt); return true; }
-  const ok = dist(P.x, P.z, -1110, 450) < 60 && fishDockDist(P.x, P.z) < P.mesh.userData.beam / 2 + 4.5 && Math.abs(P.u) / KN < 1.5;
-  if (ok !== !!m.fishDock) { m.fishDock = ok; m.near = undefined; showPrompt(ok ? '⚓ Débarquer sur le ponton' : null); }
+  const slow = Math.abs(P.u) / KN < 1.5, bm = P.mesh.userData.beam / 2 + 4.5;
+  const ok = !slow ? false : dist(P.x, P.z, -1110, 450) < 60 && fishDockDist(P.x, P.z) < bm ? 'fish' : WILD.dockC && dist(P.x, P.z, WILD.dockC.x, WILD.dockC.z) < 80 && fishDockDist(P.x, P.z, WILD.dock) < bm ? 'wild' : false;
+  if (ok !== (m.fishDock || false)) { m.fishDock = ok; m.near = undefined; showPrompt(ok ? '⚓ Débarquer sur le ponton' : null); }
   return ok;
 }
 
 /* ---------- balade sur l'île ---------- */
 const _fray = new THREE.Raycaster(), _fdown = new THREE.Vector3(0, -1, 0);
 const FWALK = [[-1137, 448.4, -1092.5, 451.6], [-1092.5, 443, -1089.5, 457]];   // ponton côté piétons (jusqu'à la plage)
-function fishOnDock(x, z, m = 0) { return FWALK.some(([x0, z0, x1, z1]) => x > x0 - m && x < x1 + m && z > z0 - m && z < z1 + m); }
-function fishGroundY(x, z) {
+function fishOnDock(x, z, m = 0) { if (FISH.isl === 'wild') return wildOnDock(x, z, m); return FWALK.some(([x0, z0, x1, z1]) => x > x0 - m && x < x1 + m && z > z0 - m && z < z1 + m); }
+function fishGroundY(x, z, isl = FISH.isl) {
   if (FISH.inside) return ROOM.y;
-  if (fishOnDock(x, z)) return 0.85;
+  if (isl === 'wild') return wildOnDock(x, z) ? 0.85 : Math.max(wildH(x, z), 0.1);
+  if (FWALK.some(([x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1)) return 0.85;
   _fray.set(new THREE.Vector3(x, 30, z), _fdown);
   const h = _fray.intersectObjects([FISH.bodyMesh, FISH.beachMesh], false)[0];
   return h ? h.point.y : 0.6;
 }
 function fishWalkable(x, z) {
   if (FISH.inside) return hutWalkable(x, z);
+  if (FISH.isl === 'wild') return wildWalkable(x, z);
   if (!(fishOnDock(x, z) || pip(x, z, FISH.walkPts))) return false;
   return !FISH.obs.some(o => dist(x, z, o.x, o.z) < o.r);
 }
@@ -5516,7 +5527,8 @@ function fishStrollStep(dt) {
     if (d > 0.4) { const s = Math.min(d - 0.3, (run ? 7.8 : 3.8) * dt); q.x += dx / d * s; q.z += dz / d * s; f.mesh.rotation.y = Math.atan2(dx, dz); q.y = fishGroundY(q.x, q.z) - scoutDip(f.mesh); }
   });
   // le feu crépite quand on s'en approche
-  if (!FISH.inside && dist(p.x, p.z, FCAMP.x, FCAMP.z) < 9 && Math.random() < dt * 6) Snd.tone(rand(1800, 3200), 0.02, 'square', 0.012);
+  const fsite = FIRE_SITES[FISH.isl || 'fish'];
+  if (!FISH.inside && fsite && fsite.lit && dist(p.x, p.z, fsite.x, fsite.z) < 9 && Math.random() < dt * 6) Snd.tone(rand(1800, 3200), 0.02, 'square', 0.012);
   const near = fishNearDock(), spot = campSpot();
   if (near !== FISH.nearDock || spot !== FISH.spot) { FISH.nearDock = near; FISH.spot = spot; fishSetUI(); }
 }
@@ -5525,25 +5537,27 @@ function fishStrollStep(dt) {
 const _fv = new THREE.Vector3();
 function fishLand(m) {
   if (FISH.on) return;
-  Snd.init(); showPrompt(null); m.fishDock = false; skyClear(); G.warp = 1; updateWarpBtn();
-  FISH.on = true; badgeEvent('isle'); FISH.sail = P.sail; if (P.sail) setSail(false, true);
+  const which = m.fishDock; Snd.init(); showPrompt(null); m.fishDock = false; skyClear(); G.warp = 1; updateWarpBtn();
+  FISH.on = true; FISH.sail = P.sail; if (P.sail) setSail(false, true);
   P.locked = true; P.thr = 0; P.cruise = 0; P.rud = 0;
+  FISH.isl = which === 'wild' ? 'wild' : 'fish'; badgeEvent(FISH.isl === 'wild' ? 'wild' : 'isle');
   FISH.bx = P.x; FISH.bz = P.z; FISH.dz = P.z > 450 ? -1 : 1;   // on pêche du côté opposé au bateau
-  const dz = FISH.dz, Y = 0.85;
-  const spots = [{ x: -1103, z: 450 + dz * 1.0, ry: dz > 0 ? 0 : Math.PI }, { x: -1090.6, z: 450 - dz * 3, ry: Math.PI / 2 }, { x: -1106.5, z: 450 + dz * 0.6, ry: dz > 0 ? 0.5 : Math.PI - 0.5 }];
+  const dz = FISH.dz, Y = 0.85, WS = FISH.isl === 'wild' ? wildLandSetup() : null;
+  if (!WS) { FISH.fo = { x: -1103, z: 450 + dz * 1.0, y: 0.85, dx: 0, dz }; FISH.afterWalk = 'idle'; }
+  const spots = WS ? WS.spots : [{ x: -1103, z: 450 + dz * 1.0, ry: dz > 0 ? 0 : Math.PI }, { x: -1090.6, z: 450 - dz * 3, ry: Math.PI / 2 }, { x: -1106.5, z: 450 + dz * 0.6, ry: dz > 0 ? 0.5 : Math.PI - 0.5 }];
   FISH.men = P.mesh.userData.crew.map((c, i) => {
     c.getWorldPosition(_fv); const s = makeScout(undefined, undefined, false); s.position.copy(_fv); s.rotation.y = -P.h * D2R + Math.PI; scene.add(s); c.visible = false;
-    const land = { x: clamp(P.x + (i - 1) * 2, -1124, -1095), z: 450 + (P.z > 450 ? 0.7 : -0.7) };
+    const land = WS ? WS.land(i) : { x: clamp(P.x + (i - 1) * 2, -1124, -1095), z: 450 + (P.z > 450 ? 0.7 : -0.7) };
     return { mesh: s, from: _fv.clone(), land, spot: spots[i], t: -i * 0.35 };
   });
   FISH.ph = 'jump'; FISH.t = 0; FISH.camT = 0;
-  fishBuildGear();
+  fishBuildGear(); if (WS) { FISH.rod.visible = false; if (FISH.rod2) FISH.rod2.visible = false; }
   $('fishUI').classList.remove('hidden'); document.body.classList.add('fishing'); fishSetUI();
   Snd.splash && Snd.tone(300, 0.12, 'sine', 0.08, 120);
 }
 function fishLeave() {
   if (!FISH.on || FISH.ph === 'back') return;
-  if (FISH.ph === 'stroll' && !FISH.nearDock) return fishMsg('Retourne au ponton pour rembarquer.');
+  if ((FISH.ph === 'stroll' || FISH.isl === 'wild') && !fishNearDock()) return fishMsg('Retourne au ponton pour rembarquer.');
   FISH.ph = 'back'; FISH.t = 0; fishSetUI();
   FISH.men.forEach((w, i) => { w.from = w.mesh.position.clone(); w.t = -i * 0.25; });
   if (FISH.bob) FISH.bob.visible = false; if (FISH.line) FISH.line.visible = false; if (FISH.fishMesh) { scene.remove(FISH.fishMesh); FISH.fishMesh = null; }
@@ -5554,7 +5568,7 @@ function fishEnd() {
   for (const w of FISH.men) scene.remove(w.mesh);
   FISH.men = [];
   for (const k of ['bob', 'line', 'fishMesh', 'ripple']) if (FISH[k]) { scene.remove(FISH[k]); FISH[k] = null; }
-  FISH.rod = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.zoom = false; FISH.inside = false; FISH.after = null; FISH.spot = null; campClose(false);
+  FISH.rod = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.zoom = false; FISH.inside = false; FISH.isl = null; $('huntCross').classList.add('hidden'); FISH.after = null; FISH.spot = null; campClose(false);
   if (P.mesh) P.mesh.userData.crew.forEach(c => c.visible = true);
   P.locked = false;
   if (FISH.sail && P.boat.kind === 'sail') setSail(true, true);
@@ -5587,18 +5601,19 @@ function fishRipple(x, z, big) { const r = FISH.ripple; r.position.set(x, 0.12, 
 /* ---------- interface ---------- */
 function fishSetUI() {
   const b = $('fishMain'), ph = FISH.ph, lab = {
-    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : FISH.spot === 'tower' ? '🪜 Monter dans la tour' : FISH.spot === 'hut' ? '🚪 Entrer dans la cabane' : FISH.spot === 'exit' ? '🚪 Sortir' : FISH.spot === 'logbook' ? '📖 Carnet de prises' : /^msg/.test(FISH.spot || '') ? '🔎 Lire le message' : /^dig/.test(FISH.spot || '') ? '⛏ Creuser' : '🎣 Pêcher', code: '✔ Valider', codeok: '👍 Continuer', climb: '🪜 …', descend: '🪜 …', towertop: '⬇ Descendre', hutdoor: '🚪 …',
+    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : FISH.spot === 'tower' ? '🪜 Monter dans la tour' : FISH.spot === 'hut' ? '🚪 Entrer dans la cabane' : FISH.spot === 'bow' ? '🏹 Fabriquer un arc' : FISH.spot === 'wcamp' ? '🏕 Monter le campement' : /^beach/.test(FISH.spot || '') ? '🎣 Pêcher ici' : FISH.spot === 'exit' ? '🚪 Sortir' : FISH.spot === 'logbook' ? '📖 Carnet de prises' : /^msg/.test(FISH.spot || '') ? '🔎 Lire le message' : /^dig/.test(FISH.spot || '') ? '⛏ Creuser' : '🎣 Pêcher', code: '✔ Valider', codeok: '👍 Continuer', climb: '🪜 …', descend: '🪜 …', towertop: '⬇ Descendre', hutdoor: '🚪 …', wcamp: '🏕 …', hunt: '🏹 Tirer', bowmake: BM.step === 'carve' ? '🔪 Tailler' : BM.step === 'string' ? '🪢 Tendre la corde' : '🏹 …',
     fire: CF.step === 'strike' ? '✨ Frotter' : CF.step === 'blow' ? '💨 Souffler' : '🔥 …', build: '🪢 Serrer'
   }[ph] || '🎣';
-  b.textContent = lab; b.disabled = ['jump', 'walk', 'back', 'cast', 'climb', 'descend', 'hutdoor'].includes(ph) || (ph === 'stroll' && !FISH.nearDock && !FISH.spot) || (ph === 'fire' && CF.step === 'prep');
+  b.textContent = lab; b.disabled = ['jump', 'walk', 'back', 'cast', 'climb', 'descend', 'hutdoor'].includes(ph) || (ph === 'stroll' && !FISH.spot && !(FISH.nearDock && FISH.isl === 'fish')) || (ph === 'fire' && CF.step === 'prep') || ph === 'wcamp' || (ph === 'bowmake' && BM.step === 'choose');
   $('fishWalk').classList.toggle('hidden', ph !== 'idle' && ph !== 'stroll'); $('fishWalk').textContent = ph === 'stroll' ? '🦘' : '🚶'; $('fishWalk').title = ph === 'stroll' ? 'Sauter (maintenir pour courir)' : 'Se promener sur l\'île';
   $('fishZoom').classList.toggle('hidden', !(ph === 'towertop' && Save.d.relic && Save.d.relic.found && Save.d.relic.found.longuevue));
   $('fishZoom').classList.toggle('on', !!FISH.zoom);
   b.classList.toggle('bite', ph === 'bite'); b.classList.toggle('reel', ph === 'fight');
   $('fishPow').classList.toggle('hidden', ph !== 'aim');
   $('fishBar').classList.toggle('hidden', ph !== 'fight');
-  $('fishBack').disabled = ['jump', 'walk', 'back', 'fight', 'fire', 'build', 'code', 'codeok', 'climb', 'descend', 'towertop'].includes(ph) || (ph === 'stroll' && !FISH.nearDock);
-  b.classList.toggle('reel', ph === 'fight' || (ph === 'fire' && CF.step === 'blow'));
+  $('fishBack').disabled = ['jump', 'walk', 'back', 'fight', 'fire', 'build', 'code', 'codeok', 'climb', 'descend', 'towertop', 'wcamp', 'bowmake', 'hunt'].includes(ph) || ((ph === 'stroll' || FISH.isl === 'wild') && FISH.men[0] && !fishNearDock());
+  $('fishBowBtn').classList.toggle('hidden', !(FISH.isl === 'wild' && Save.d.wild && Save.d.wild.bow && (ph === 'stroll' || ph === 'hunt'))); $('fishBowBtn').textContent = ph === 'hunt' ? '✕' : '🏹';
+  b.classList.toggle('reel', ph === 'fight' || ph === 'hunt' || (ph === 'fire' && CF.step === 'blow') || (ph === 'bowmake' && BM.step === 'string'));
   const d = fishSave(), ist = isleStars(); $('fishScore').textContent = `🐟 ${Object.keys(d.c).length}/${FISHES.length} · ⭐ ${ist}/${isleStarsMax()} · ${islePts()} pts`;
   if (FISH.st0 != null && ist > FISH.st0) toast('⭐ Nouvelle étoile de l\'île !', 'good', `${ist}/${isleStarsMax()} étoiles de l'Île au Poisson`, 3000);
   FISH.st0 = ist;
@@ -5618,7 +5633,9 @@ function fishPress() {
     case 'code': codeCheck(); return;
     case 'codeok': campClose(); return;
     case 'towertop': towerDescend(); return;
-    case 'stroll': if (/^msg:/.test(FISH.spot || '')) return codeOpen(FISH.spot.slice(4)); if (/^dig:/.test(FISH.spot || '')) return codeDig(FISH.spot.slice(4)); if (FISH.spot === 'hut') return hutEnter(); if (FISH.spot === 'exit') return hutExit(); if (FISH.spot === 'logbook') return openFishCol(); if (FISH.spot === 'tower') return towerClimb(); if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock) return; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
+    case 'bowmake': bowTap(); return;
+    case 'wcamp': case 'hunt': return;
+    case 'stroll': if (/^msg:/.test(FISH.spot || '')) return codeOpen(FISH.spot.slice(4)); if (/^dig:/.test(FISH.spot || '')) return codeDig(FISH.spot.slice(4)); if (FISH.spot === 'bow') return bowStart(); if (FISH.spot === 'wcamp') return wildCampOpen(); if (/^beach:/.test(FISH.spot || '')) return wildBeachStart(+FISH.spot.slice(6)); if (FISH.spot === 'hut') return hutEnter(); if (FISH.spot === 'exit') return hutExit(); if (FISH.spot === 'logbook') return openFishCol(); if (FISH.spot === 'tower') return towerClimb(); if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock || FISH.isl === 'wild') return; FISH.afterWalk = 'idle'; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
     default: return;
   }
   fishSetUI();
@@ -5631,7 +5648,8 @@ function fishCast() {
   FISH.castPow = p;
   FISH.tip.getWorldPosition(_fv);
   FISH.from = _fv.clone();
-  FISH.to = new THREE.Vector3(-1103 + rand(-3, 3) * (0.4 + p), 0, 450 + dz * (2 + d));
+  const F = FISH.fo, lat = rand(-3, 3) * (0.4 + p); void dz;
+  FISH.to = new THREE.Vector3(F.x + F.dx * (2 + d) + F.dz * lat, 0, F.z + F.dz * (2 + d) - F.dx * lat);
   FISH.ph = 'cast'; FISH.t = 0; FISH.bob.visible = true; FISH.line.visible = true;
   Snd.tone(900, 0.18, 'sine', 0.05, -500);
 }
@@ -5721,11 +5739,11 @@ function fishUpdate(dt) {
       }
     });
     if (done && ph === 'jump') { FISH.ph = 'walk'; men.forEach(w => { w.t = 0; w.air = false; }); }
-    else if (done && ph === 'walk' && FISH.t > 1) { FISH.ph = 'idle'; fishSetUI(); }
+    else if (done && ph === 'walk' && FISH.t > 1) { if (FISH.afterWalk === 'stroll') fishStroll(); else { FISH.ph = 'idle'; fishSetUI(); } }
     else if (done && ph === 'back') { fishEnd(); return; }
   }
   if (ph === 'stroll') fishStrollStep(dt);
-  campUpdate(dt);
+  campUpdate(dt); wildUpdate(dt);
   for (const w of FISH.men) animScout(w.mesh, dt, { air: w.air || (w === FISH.men[0] && FISH.jy > 0.02), climb: w === FISH.men[0] && FISH.climbing });
   // canne : position selon la phase
   if (FISH.rod) {
@@ -5762,8 +5780,8 @@ function fishUpdate(dt) {
     $('fishIcon').style.left = (g.fx * 100) + '%';
     $('fishProg').firstElementChild.style.width = (g.pr * 100) + '%';
     if (hold && (FISH.clk = (FISH.clk || 0) - dt) <= 0) { FISH.clk = 0.09; Snd.tone(1200, 0.02, 'square', 0.015); }
-    bob.position.x = FISH.to.x + (g.fx - 0.5) * 6; bob.position.y = -0.1 + Math.sin(FISH.t * 14) * 0.08;
-    bob.position.z = FISH.to.z - FISH.dz * g.pr * 5;
+    const F = FISH.fo; bob.position.x = FISH.to.x + (g.fx - 0.5) * 6 * F.dz - F.dx * g.pr * 5; bob.position.y = -0.1 + Math.sin(FISH.t * 14) * 0.08;
+    bob.position.z = FISH.to.z - (g.fx - 0.5) * 6 * F.dx - F.dz * g.pr * 5;
     if (Math.random() < dt * 3) fishRipple(bob.position.x, bob.position.z);
     if (g.pr >= 1) fishCatch();
     else if (g.pr <= 0) fishReelIn(FISH.cur.r >= 3 ? 'Le fil a cassé ! C\'était un gros…' : 'Il s\'est décroché…');
@@ -5785,7 +5803,7 @@ function fishUpdate(dt) {
       fm.rotation.y = Math.atan2(hand.x - FISH.fishFrom.x, hand.z - FISH.fishFrom.z); fm.rotation.z = Math.sin(FISH.fishT * 18) * 0.4;
     } else {
       const kk = clamp((FISH.fishT - 2.2) / 0.8, 0, 1);   // on le relâche
-      fm.position.y = 1.5 + Math.sin(kk * Math.PI) * 1.5 - kk * 2.5; fm.position.z += FISH.dz * dt * 6;
+      fm.position.y = 1.5 + Math.sin(kk * Math.PI) * 1.5 - kk * 2.5; fm.position.x += FISH.fo.dx * dt * 6; fm.position.z += FISH.fo.dz * dt * 6;
       if (kk >= 1) { fishRipple(fm.position.x, fm.position.z, true); scene.remove(fm); FISH.fishMesh = null; }
     }
   }
@@ -5794,18 +5812,19 @@ function fishUpdate(dt) {
   if (r && r.material.opacity > 0) { r.userData.t += dt; const s = 1 + r.userData.t * (r.userData.big ? 9 : 5); r.scale.set(s, s, 1); r.material.opacity = Math.max(0, 0.9 - r.userData.t * 1.1); }
 }
 function fishCamera(dt, snap) {
+  if (FISH.ph === 'hunt') return huntCamera(dt, snap);
   if (FISH.inside && ['stroll', 'hutdoor'].includes(FISH.ph)) return hutCamera(dt, snap);
   if (['climb', 'towertop', 'descend'].includes(FISH.ph)) return towerCamera(dt, snap);
   const dz = FISH.dz || 1, back = FISH.ph === 'jump' || FISH.ph === 'back';
   const k = snap ? 1 : 1 - Math.exp(-dt * (back ? 2 : 3));
-  const st = ['stroll', 'fire', 'build', 'code', 'codeok'].includes(FISH.ph) && FISH.men[0], sp = st && st.mesh.position;
+  const st = ['stroll', 'fire', 'build', 'code', 'codeok', 'wcamp', 'bowmake'].includes(FISH.ph) && FISH.men[0], sp = st && st.mesh.position;
   if (back && FISH.ph === 'back') _v.set(P.x - hx(P.h) * 14, 7, P.z - hz(P.h) * 14);
   else if (st) _v.set(sp.x - hx(FISH.wh) * 7, sp.y + 3.6, sp.z - hz(FISH.wh) * 7);
-  else _v.set(-1109.5, 3.6, 450 - dz * 6.5);
+  else { const F = FISH.fo || { x: -1103, z: 450, y: 0.85, dx: 0, dz: dz }; _v.set(F.x - F.dx * 7.5 - F.dz * 6.5, F.y + 2.8, F.z - F.dz * 7.5 + F.dx * 6.5); }
   camera.position.lerp(_v, k);
   camera.up.set(0, 1, 0);
-  FISH.look = FISH.look || new THREE.Vector3(-1103, 1, 450);
-  const L = FISH.ph === 'back' ? new THREE.Vector3(P.x, 1, P.z) : st ? new THREE.Vector3(sp.x + hx(FISH.wh) * 4, sp.y + 1.2, sp.z + hz(FISH.wh) * 4) : new THREE.Vector3(-1100, 0.4, 450 + dz * 18);
+  FISH.look = FISH.look || new THREE.Vector3(camera.position.x, 1, camera.position.z);
+  const L = FISH.ph === 'back' ? new THREE.Vector3(P.x, 1, P.z) : st ? new THREE.Vector3(sp.x + hx(FISH.wh) * 4, sp.y + 1.2, sp.z + hz(FISH.wh) * 4) : (F0 => new THREE.Vector3(F0.x + F0.dx * 17, 0.4, F0.z + F0.dz * 17))(FISH.fo || { x: -1100, z: 450, dx: 0, dz: dz });
   FISH.look.lerp(L, k); camera.lookAt(FISH.look);
 }
 
@@ -5821,7 +5840,7 @@ function openFishCol() {
 function closeFishCol() { $('fishCol').classList.add('hidden'); if (G.state === 'play' && $('pauseMenu').classList.contains('hidden')) G.pausedMenu = false; }
 function bindFishing() {
   const b = $('fishMain');
-  const down = e => { e.preventDefault(); if (FISH.ph === 'fight' || (FISH.ph === 'fire' && CF.step === 'blow')) FISH.hold = true; else fishPress(); };
+  const down = e => { e.preventDefault(); if (FISH.ph === 'fight' || FISH.ph === 'hunt' || (FISH.ph === 'fire' && CF.step === 'blow') || (FISH.ph === 'bowmake' && BM.step === 'string')) FISH.hold = true; else fishPress(); };
   const up = () => { FISH.hold = false; };
   b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
   b.addEventListener('click', e => e.preventDefault());
@@ -5839,7 +5858,7 @@ function bindFishing() {
 function fishKey(k, e) {
   if (!FISH.on) return false;
   if (k === ' ' && FISH.ph === 'stroll') { if (!(e && e.repeat)) { fishJump(); FISH.spaceDown = G.rt; } return true; }
-  if (k === 'e' || k === ' ') { if (e && e.repeat) return true; if (FISH.ph !== 'fight' && !(FISH.ph === 'fire' && CF.step === 'blow')) fishPress(); return true; }
+  if (k === 'e' || k === ' ') { if (e && e.repeat) return true; if (FISH.ph !== 'fight' && FISH.ph !== 'hunt' && !(FISH.ph === 'fire' && CF.step === 'blow') && !(FISH.ph === 'bowmake' && BM.step === 'string')) fishPress(); return true; }
   return ['b', 'v', 't', 'c', 'x', 'k', 'n', 'f'].includes(k);
 }
 
@@ -5860,13 +5879,14 @@ const JOINTS = {
 };
 const LASH_STEPS = [{ n: 'Nœud de cabestan', t: 1 }, { n: 'Tours', t: 3 }, { n: 'Frappages (serrage)', t: 2 }, { n: 'Nœud de cabestan', t: 1 }];
 const CAMP = { meshes: {}, flames: null, light: null, lit: false };
+const FIRE_SITES = {};
 function campSave() { return (Save.d.camp = Save.d.camp || { pts: 0, built: [], fires: 0 }); }
-function islePts() { return (Save.d.fish ? Save.d.fish.pts : 0) + (Save.d.camp ? Save.d.camp.pts : 0) + (Save.d.relic ? Save.d.relic.pts : 0); }
+function islePts() { return (Save.d.fish ? Save.d.fish.pts : 0) + (Save.d.camp ? Save.d.camp.pts : 0) + (Save.d.relic ? Save.d.relic.pts : 0) + (Save.d.wild ? Save.d.wild.pts : 0); }
 function campNextProj() { const b = (Save.d.camp && Save.d.camp.built) || []; return CAMP_PROJ.find(p => !b.includes(p.id)); }
 
 /* ---------- 3D : feu éteint, chantier, constructions ---------- */
 function campSetupWorld(flames, light) {
-  CAMP.flames = flames; CAMP.light = light;
+  CAMP.flames = flames; CAMP.light = light; FIRE_SITES.fish = { x: FCAMP.x, z: FCAMP.z, flames, light, lit: false };
   flames.forEach(f => f.visible = false); light.intensity = 0;
   const g = new THREE.Group(); g.position.set(CHANTIER.x, 2.06, CHANTIER.z); scene.add(g); CAMP.pile = g;
   for (let i = 0; i < 7; i++) { const p = fishPole(g, [-2.4, 0.15 + (i % 3) * 0.16, -0.9 + i * 0.3], [2.4, 0.15 + (i % 3) * 0.16, -0.7 + i * 0.28], 0.08); void p; }
@@ -5931,7 +5951,7 @@ const FIRE_ITEMS = [
 const FIRE_ORDER = ['seau', 'amadou', 'brind', 'petit'];
 const CF = {};
 function campFireStart() {
-  FISH.ph = 'fire'; campFace(FCAMP.x, FCAMP.z);
+  CF.site = FIRE_SITES[FISH.isl || 'fish']; FISH.ph = 'fire'; campFace(CF.site.x, CF.site.z);
   Object.assign(CF, { step: 'prep', next: 0, placed: [], mist: 0, strikes: 0, cur: 0, f: 0, p: 0, t: 0, sparks: [] });
   const wet = (WX.rain || 0) > 0.2;
   CF.zone = clamp(0.2 - (wet ? 0.06 : 0) - Math.max(0, G.windKn - 14) * 0.004, 0.08, 0.2); CF.z0 = rand(0.15, 0.85 - CF.zone);
@@ -5974,8 +5994,8 @@ function campFireStep(dt) {
   campFireDraw();
 }
 function campFireLit() {
-  CF.step = 'done'; CAMP.lit = true;
-  CAMP.flames.forEach(f => f.visible = true); CAMP.light.intensity = 1.2;
+  CF.step = 'done'; CF.site.lit = true; if (CF.site === FIRE_SITES.fish) CAMP.lit = true;
+  CF.site.flames.forEach(f => f.visible = true); CF.site.light.intensity = 1.2;
   const d = campSave(), first = !d.fires;
   const pts = (first ? 40 : 10) + (CF.mist ? 0 : 10) + Math.max(0, 6 - CF.strikes) * 2;
   d.fires++; d.pts += pts; Save.write(); Snd.fanfare();
@@ -6062,6 +6082,7 @@ function campBuildStep(dt) {
   campBuildDraw();
 }
 function campBuildDone() {
+  if (CB.pr.wild) return wildBuildDone();
   const pr = CB.pr, d = campSave(), pts = Math.max(Math.round(pr.pts / 2), pr.pts - CB.retries * 5);
   d.built.push(pr.id); d.pts += pts; Save.write();
   campBuild(pr.id, true); if (!campNextProj()) CAMP.pile.visible = false;
@@ -6141,8 +6162,9 @@ function towerCamera(dt, snap) {
 /* ---------- branchements avec la balade ---------- */
 function campSpot() {
   if (FISH.inside) return hutSpot();
+  if (FISH.isl === 'wild') return wildSpot();
   const p = FISH.men[0].mesh.position;
-  if (!CAMP.lit && dist(p.x, p.z, FCAMP.x, FCAMP.z) < 6.5) return 'fire';
+  if (!FIRE_SITES.fish.lit && dist(p.x, p.z, FCAMP.x, FCAMP.z) < 6.5) return 'fire';
   if (campNextProj() && dist(p.x, p.z, CHANTIER.x, CHANTIER.z) < 4.5) return 'build';
   if (CAMP.tower && dist(p.x, p.z, CAMP.tower.foot.x, CAMP.tower.foot.z) < 3.2) return 'tower';
   if (dist(p.x, p.z, HUT.door.x, HUT.door.z) < 2.2) return 'hut';
@@ -6173,7 +6195,9 @@ const CODES = {
   num: { n: 'Code numérique', enc: t => t.split(' ').map(w => [...w].map(c => c.charCodeAt(0) - 64).join('-')).join('  /  ') },
   zenit: { n: 'Zénit-Polar', enc: t => t.replace(/[A-Z]/g, c => ZP[c] || c) },
   polybe: { n: 'Carré de Polybe', enc: t => t.split(' ').map(w => [...w].map(c => { const i = POLY.indexOf(c === 'J' ? 'I' : c); return `${Math.floor(i / 5) + 1}${i % 5 + 1}`; }).join(' ')).join('  /  ') },
-  pigpen: { n: 'Code des Templiers', enc: t => t }
+  pigpen: { n: 'Code des Templiers', enc: t => t },
+  miroir: { n: 'Code miroir', enc: t => t.replace(/[A-Z]/g, c => String.fromCharCode(155 - c.charCodeAt(0))) },
+  envers: { n: 'Code à l\'envers', enc: t => t.split(' ').map(w => [...w].reverse().join('')).join(' ') }
 };
 // message (où on le trouve) → indice décodé → relique (où creuser)
 const RELICS = [
@@ -6188,12 +6212,21 @@ const RELICS = [
   { id: 'medaille', code: 'polybe', plain: 'PRES DE L OEIL', at: { x: -1266.5, z: 457 }, where: 'un carnet oublié devant une tente', dig: { x: -1186, z: 426.5 },
     n: "Médaille de l'Île au Poisson", e: '🏅', pts: 60, f: "Elle récompensait les patrouilles qui trouvaient le chemin de l'île… en déchiffrant ses codes." },
   { id: 'cormoran', code: 'pigpen', plain: 'ENTRE LES TENTES', at: { x: -1232, z: 399 }, where: 'une pierre sur la nageoire', dig: { x: -1262, z: 438.5 }, last: true,
-    n: "Le Cormoran d'or", e: '🏆', pts: 150, f: "La relique légendaire de l'île. Ceux qui l'ont trouvée ont su oser… pour gagner !" }
+    n: "Le Cormoran d'or", e: '🏆', pts: 150, f: "La relique légendaire de l'île. Ceux qui l'ont trouvée ont su oser… pour gagner !" },
+  // ----- l'Île Sauvage (positions calculées avec le relief) -----
+  { id: 'piece', isle: 'wild', obj: 'board', code: 'miroir', plain: 'DANS LES RUINES', at: { x: 0, z: 0 }, where: 'un panneau près du ponton', dig: { x: 0, z: 0 },
+    n: 'Pièce de huit', e: '🪙', pts: 50, f: "Une pièce d'argent espagnole. On la coupait parfois en huit morceaux pour rendre la monnaie !" },
+  { id: 'sextant', isle: 'wild', obj: 'tablet', code: 'envers', plain: 'AU BOUT DU CHEMIN DE LA FALAISE', at: { x: 0, z: 0 }, where: 'une pierre gravée dans les ruines', dig: { x: 0, z: 0 },
+    n: 'Sextant ancien', e: '📐', pts: 60, f: "Avec le sextant, on mesure la hauteur du soleil sur l'horizon pour trouver sa latitude en pleine mer." },
+  { id: 'tricorne', isle: 'wild', obj: 'plank', code: 'morse', plain: 'SOUS LE VIEUX CHENE DE LA CRIQUE', at: { x: 0, z: 0 }, where: "une planche de l'épave", dig: { x: 0, z: 0 },
+    n: 'Tricorne de pirate', e: '🎩', pts: 60, f: "Le chapeau à trois cornes des capitaines d'autrefois. Il sent encore un peu le rhum… et le sel." },
+  { id: 'coffre', isle: 'wild', obj: 'scroll', code: 'polybe', plain: 'DANS LA CALE DE L EPAVE', at: { x: 0, z: 0 }, where: 'un rouleau caché dans le cairn de la falaise', dig: { x: 0, z: 0 }, last: true,
+    n: 'Coffre du capitaine', e: '💎', pts: 150, f: "Le trésor du capitaine Barbe-Grise : des pièces, des perles… et un vieux foulard de scout marin !" }
 ];
 const RL = { meshes: {}, mounds: {} };
 function relicSave() { return (Save.d.relic = Save.d.relic || { pts: 0, dec: {}, found: {}, help: {} }); }
 function relicD() { return Save.d.relic || { pts: 0, dec: {}, found: {}, help: {} }; }
-function relicOpenable(r) { return !r.last || RELICS.filter(x => !x.last && relicD().found[x.id]).length >= RELICS.length - 1; }
+function relicOpenable(r) { const isl = r.isle || 'fish', mates = RELICS.filter(x => !x.last && (x.isle || 'fish') === isl); return !r.last || mates.every(x => relicD().found[x.id]); }
 function normTxt(s) { return String(s || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z]/g, ''); }
 
 /* ---------- code des Templiers (pigpen) en dessin ---------- */
@@ -6224,6 +6257,8 @@ function codeHelpHTML(code) {
     case 'num': return `<div class="cdGrid">${A.map((c, i) => `<span><b>${i + 1}</b> ${c}</span>`).join('')}</div>`;
     case 'zenit': return `<p>On échange les lettres du mot <b>ZENIT</b> avec celles de <b>POLAR</b> :</p><div class="cdRow big">${[...'ZENIT'].map((c, i) => `<span><b>${c}</b>${'POLAR'[i]}</span>`).join('')}</div><p>Les autres lettres ne changent pas.</p>`;
     case 'polybe': return `<p>Chaque lettre = <b>ligne</b> puis <b>colonne</b> (I et J partagent la case).</p><table class="cdPoly"><tr><th></th>${[1, 2, 3, 4, 5].map(i => `<th>${i}</th>`).join('')}</tr>${[0, 1, 2, 3, 4].map(r => `<tr><th>${r + 1}</th>${[0, 1, 2, 3, 4].map(c => `<td>${POLY[r * 5 + c] === 'I' ? 'I/J' : POLY[r * 5 + c]}</td>`).join('')}</tr>`).join('')}</table>`;
+    case 'miroir': return `<p>L'alphabet est retourné comme dans un miroir : <b>A↔Z</b>, <b>B↔Y</b>, <b>C↔X</b>…</p><div class="cdRow">${A.map(c => `<span><b>${String.fromCharCode(155 - c.charCodeAt(0))}</b>${c}</span>`).join('')}</div>`;
+    case 'envers': return '<p>Chaque mot est écrit <b>à l\'envers</b>, de la dernière lettre à la première. Lis-les de droite à gauche !</p>';
     case 'pigpen': return `<div class="cdGrid pig">${A.map(c => `<span>${pigGlyph(c, 22)}<b>${c}</b></span>`).join('')}</div>`;
   }
   return '';
@@ -6232,9 +6267,9 @@ function codeHelpHTML(code) {
 /* ---------- 3D : messages et monticules ---------- */
 function codesSetupWorld() {
   FISH.bodyMesh.updateMatrixWorld(true); FISH.beachMesh.updateMatrixWorld(true);
-  const gy = (x, z) => fishGroundY(x, z);
   for (const r of RELICS) {
-    const g = new THREE.Group(), a = r.at; g.position.set(a.x, gy(a.x, a.z), a.z); scene.add(g); RL.meshes[r.id] = g;
+    const g = new THREE.Group(), a = r.at; g.position.set(a.x, relicY(r, a.x, a.z), a.z); scene.add(g); RL.meshes[r.id] = g;
+    if (r.obj) { relicObj(r, g); if (relicD().dec[r.id] && !relicD().found[r.id]) relicMound(r); continue; }
     if (r.code === 'morse') {
       for (const s of [-0.7, 0.7]) add(g, new THREE.CylinderGeometry(0.07, 0.07, 1.6, 5), mstd('#6b4a2b'), s, 0.8, 0);
       const p = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.7), new THREE.MeshBasicMaterial({ map: textTex(CODES.morse.enc(r.plain).replace(/\s+/g, ' '), 512, 200, '#f4e9d3', '#3a2a1a', 'bold 30px monospace'), side: THREE.DoubleSide }));
@@ -6256,9 +6291,24 @@ function codesSetupWorld() {
     if (relicD().dec[r.id] && !relicD().found[r.id]) relicMound(r);
   }
 }
+function relicY(r, x, z) { return r.isle === 'wild' ? Math.max(wildH(x, z), 0.2) : fishGroundY(x, z, 'fish'); }
+/* objets des messages de l'Île Sauvage */
+function relicObj(r, g) {
+  const a = r.at, enc = CODES[r.code].enc(r.plain);
+  if (r.obj === 'board' || r.obj === 'plank') {
+    for (const s of [-0.8, 0.8]) add(g, new THREE.CylinderGeometry(0.07, 0.07, 1.7, 5), mstd('#6b4a2b'), s, 0.85, 0);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.8), new THREE.MeshBasicMaterial({ map: textTex(enc.replace(/\s+/g, ' ').slice(0, 40), 512, 200, r.obj === 'plank' ? '#8a6a45' : '#f4e9d3', '#2a1d14', 'bold 28px monospace'), side: THREE.DoubleSide }));
+    p.position.set(0, 1.45, 0); p.rotation.y = 0.5; g.add(p); wObs(a.x, a.z, 1.0);
+  } else if (r.obj === 'tablet') {
+    const s = add(g, new THREE.BoxGeometry(1.4, 1.8, 0.35), mstd('#a59d8f'), 0, 0.85, 0); s.rotation.z = 0.08;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.1), new THREE.MeshBasicMaterial({ map: textTex('ᚱ ✦ ᚦ', 256, 220, '#b8b0a2', '#4a4238', 'bold 60px serif') })); p.position.set(0, 0.95, 0.18); g.add(p); wObs(a.x, a.z, 1.0);
+  } else if (r.obj === 'scroll') {
+    add(g, new THREE.CylinderGeometry(0.06, 0.06, 0.35, 8), mstd('#efe2c0'), 0, 1.55, -0.6).rotation.z = Math.PI / 2;
+  }
+}
 function relicMound(r) {
   if (RL.mounds[r.id]) return;
-  const g = new THREE.Group(), d = r.dig; g.position.set(d.x, fishGroundY(d.x, d.z), d.z); scene.add(g); RL.mounds[r.id] = g;
+  const g = new THREE.Group(), d = r.dig; g.position.set(d.x, relicY(r, d.x, d.z), d.z); scene.add(g); RL.mounds[r.id] = g;
   const m = new THREE.Mesh(new THREE.SphereGeometry(0.8, 10, 6, 0, 6.3, 0, 1.4), mstd('#c9a868')); m.scale.y = 0.35; g.add(m);
   fishPole(g, [0.5, 0, 0.2], [0.55, 0.9, 0.25], 0.03, mstd('#7a5432'));
   add(g, new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshBasicMaterial({ color: '#c8102e', side: THREE.DoubleSide }), 0.7, 0.8, 0.25);
@@ -6269,6 +6319,7 @@ const CD = {};
 function codeSpot() {
   const p = FISH.men[0].mesh.position, d = relicD();
   for (const r of RELICS) {
+    if ((r.isle || 'fish') !== (FISH.isl || 'fish')) continue;
     if (d.dec[r.id] && !d.found[r.id] && dist(p.x, p.z, r.dig.x, r.dig.z) < 2.6) return 'dig:' + r.id;
     if (!d.dec[r.id] && relicOpenable(r) && dist(p.x, p.z, r.at.x, r.at.z) < 3.2) return 'msg:' + r.id;
   }
@@ -6506,7 +6557,7 @@ function buildHutInterior() {
   add(g, new THREE.BoxGeometry(0.35, 0.05, 3.6), plank, -R.w / 2 + 0.2, 1.95, -0.3);
   RELICS.forEach((r, i) => {
     const t = hutTex(160, 160), m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: t, transparent: true }));
-    m.position.set(-R.w / 2 + 0.12, (i < 3 ? 1.53 : 2.23), -1.5 + (i % 3) * 1.2); m.rotation.y = Math.PI / 2; g.add(m);
+    m.position.set(-R.w / 2 + 0.12, (i < 5 ? 1.53 : 2.23), -1.85 + (i % 5) * 0.78); m.rotation.y = Math.PI / 2; m.scale.setScalar(0.85); g.add(m);
     HUTI.relics.push({ r, t });
   });
   // obstacles intérieurs (coordonnées monde)
@@ -6622,7 +6673,17 @@ const BADGES = [
   { id: 'cabane', e: '🏠', n: 'Chez le pêcheur', d: 'Entrer dans la cabane.', s: 1, t: () => bEv('hut') },
   { id: 'decodeur', e: '🔐', n: 'Décodeur', d: 'Décoder un message secret.', s: 1, t: () => Object.keys(((Save.d.relic || {}).dec) || {}).length >= 1 },
   { id: 'ascode', e: '🕵️', n: 'As du code', d: 'Décoder 3 messages sans ouvrir le carnet de codes.', s: 1, t: () => { const r = Save.d.relic || {}; return Object.keys(r.dec || {}).filter(k => !(r.help || {})[k]).length >= 3; } },
-  { id: 'cormorandor', e: '🏆', n: "Le Cormoran d'or", d: 'Trouver toutes les reliques.', s: 1, t: () => typeof RELICS !== 'undefined' && bRelics() >= RELICS.length },
+  { id: 'cormorandor', e: '🏆', n: "Le Cormoran d'or", d: "Trouver les reliques de l'Île au Poisson.", s: 1, t: () => typeof RELICS !== 'undefined' && RELICS.filter(r => !r.isle).every(r => ((Save.d.relic || {}).found || {})[r.id]) },
+  // ----- l'Île Sauvage (secrets) -----
+  { id: 'sauvage', e: '🏴‍☠️', n: 'Terre sauvage', d: "Débarquer sur l'Île Sauvage.", s: 1, t: () => bEv('wild') },
+  { id: 'falaise', e: '🧗', n: 'Au bord du vide', d: 'Monter en haut de la falaise.', s: 1, t: () => bEv('cliff') },
+  { id: 'epave', e: '☠️', n: "L'épave", d: "Découvrir l'épave du bateau pirate.", s: 1, t: () => bEv('wreck') },
+  { id: 'crique', e: '🏖️', n: 'Pêche à la crique', d: 'Pêcher depuis la plage de la crique.', s: 1, t: () => bEv('beachfish') },
+  { id: 'campement', e: '🏕️', n: 'Campement sauvage', d: 'Monter tout le campement en froissartage.', s: 1, t: () => typeof WILD_PROJ !== 'undefined' && (((Save.d.wild || {}).built) || []).length >= WILD_PROJ.length },
+  { id: 'archer', e: '🏹', n: 'Archer', d: 'Fabriquer un arc de noisetier.', s: 1, t: () => !!(Save.d.wild && Save.d.wild.bow) },
+  { id: 'chasseur', e: '🎯', n: 'Dans le mille', d: 'Toucher un animal avec une flèche à bout rond.', s: 1, t: () => Object.keys(((Save.d.wild || {}).hits) || {}).length >= 1 },
+  { id: 'trappeur', e: '🦌', n: 'Trappeur', d: 'Toucher un lapin, un chevreuil et un sanglier.', s: 1, t: () => Object.keys(((Save.d.wild || {}).hits) || {}).length >= 3 },
+  { id: 'tresor', e: '💎', n: 'Trésor du capitaine', d: "Trouver les reliques de l'Île Sauvage.", s: 1, t: () => typeof RELICS !== 'undefined' && RELICS.filter(r => r.isle === 'wild').every(r => ((Save.d.relic || {}).found || {})[r.id]) },
   // ----- la troupe -----
   { id: 'scoutvrai', e: '⚜️', n: 'Scout pour de vrai', d: 'Dire dans ton profil que tu es scout.', t: () => (Save.d.profile || {}).scout === 'oui' },
   { id: 'equipe', e: '🤝', n: "Esprit d'équipe", d: 'Rejoindre une ligue.', t: () => ((Save.d.leagues || []).length) >= 1 },
@@ -6661,6 +6722,462 @@ function bindBadges() {
   document.addEventListener('click', e => { if (e.target.closest('.badgesOpen')) { Snd.click(); openBadges(); } });
   $('bdClose').onclick = () => { Snd.click(); closeBadges(); };
   setTimeout(badgesCheck, 2000);
+}
+
+/* =========================================================
+   L'ÎLE SAUVAGE : grande île à explorer, loin dans la baie.
+   Ponton, crique, petit bois, forêt dense et chemins, ruines,
+   falaise, épave pirate, animaux qui fuient, messages et
+   reliques, feu, pêche sur la plage, arc et chasse (flèches
+   à bout rond), campement en froissartage au choix.
+   ========================================================= */
+const WILD = { x: -2400, z: 1900, rx: 300, rz: 210 };
+const _wy = new THREE.Vector3(0, 1, 0);
+const W_TAU = Math.PI * 2;
+function wAng(a) { a = (a + Math.PI) % W_TAU; if (a < 0) a += W_TAU; return a - Math.PI; }
+function wCove(t) { return Math.exp(-Math.pow(wAng(t - Math.PI / 2) / 0.2, 2)); }
+function wShape(t) { return 1 + 0.1 * Math.sin(3 * t + 1) + 0.06 * Math.sin(5 * t + 2) + 0.03 * Math.sin(11 * t) - 0.42 * wCove(t); }
+function wPolar(x, z) { const u = (x - WILD.x) / WILD.rx, v = (z - WILD.z) / WILD.rz, t = Math.atan2(v, u); return { t, r: Math.hypot(u, v) / wShape(t) }; }
+function wPoint(t, r) { const s = wShape(t) * r; return { x: WILD.x + Math.cos(t) * WILD.rx * s, z: WILD.z + Math.sin(t) * WILD.rz * s }; }
+const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+/* relief : plage, collines, falaise au nord, plateau, crique au sud */
+function wildH(x, z) {
+  const { t, r } = wPolar(x, z);
+  if (r > 1) return Math.max(-10, -(r - 1) * 60);
+  const bw = 0.1 + 0.15 * wCove(t), b0 = 1 - bw;
+  let h = r > b0 ? 0.8 * (1 - r) / bw : 0.8 + 9 * sstep(b0, 0.35, r) + 3 * Math.sin(x * 0.03 + 1) * Math.cos(z * 0.024) * sstep(b0, 0.6, r);
+  const w = Math.exp(-Math.pow(wAng(t + Math.PI / 2) / 0.5, 2));
+  if (w > 0.02) { const hc = 24 * clamp((0.985 - r) / 0.02, 0, 1) * clamp((r - 0.35) / 0.2, 0, 1) + 2 * Math.sin(x * 0.05); h = h * (1 - w) + Math.max(h, hc) * w; }
+  return h;
+}
+const WG = { cell: 12, map: new Map() };   // grille d'obstacles (arbres, murs…)
+function wObs(x, z, r) { const k = Math.floor(x / WG.cell) + ',' + Math.floor(z / WG.cell); if (!WG.map.has(k)) WG.map.set(k, []); WG.map.get(k).push({ x, z, r }); }
+function wHit(x, z) {
+  const cx = Math.floor(x / WG.cell), cz = Math.floor(z / WG.cell);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const a = WG.map.get((cx + i) + ',' + (cz + j)); if (a) for (const o of a) if ((x - o.x) * (x - o.x) + (z - o.z) * (z - o.z) < o.r * o.r) return true; }
+  return false;
+}
+function wildOnDock(x, z, m = 0) { return WILD.walkDock.some(([x0, z0, x1, z1]) => x > x0 - m && x < x1 + m && z > z0 - m && z < z1 + m); }
+function wildWalkable(x, z) {
+  if (wildOnDock(x, z)) return true;
+  const h = wildH(x, z); if (h < 0.15) return false;
+  const p = FISH.men[0] && FISH.men[0].mesh.position;
+  if (p && !wildOnDock(p.x, p.z)) { const d = Math.hypot(x - p.x, z - p.z) || 0.01; if (Math.abs(h - wildH(p.x, p.z)) / d > 1.4) return false; }
+  return !wHit(x, z);
+}
+
+/* ---------- lieux remarquables ---------- */
+const WL = {};
+function wildPlaces() {
+  WL.dockCoast = wPoint(0, 1); WL.ruins = { x: WILD.x + 15, z: WILD.z - 10 };
+  WL.cliff = wPoint(-Math.PI / 2, 0.9); WL.wreck = wPoint(Math.PI, 0.975); WL.cove = wPoint(Math.PI / 2, 0.93);
+  WL.fire = wPoint(Math.PI / 2 - 0.05, 0.9); WL.oak = wPoint(Math.PI / 2 + 0.33, 0.8);
+  WL.camp = wPoint(Math.PI / 2 - 0.45, 0.68); WL.bow = wPoint(Math.PI / 2 - 0.85, 0.72);
+  WL.beach = [-0.06, 0, 0.06].map(dt => { const p = wPoint(Math.PI / 2 + dt, 0.94), o = wPoint(Math.PI / 2 + dt, 1.2), L = Math.hypot(o.x - p.x, o.z - p.z); return { x: p.x, z: p.z, dx: (o.x - p.x) / L, dz: (o.z - p.z) / L }; });
+  const pathPts = (a, b, bend) => { const out = []; for (let i = 0; i <= 30; i++) { const k = i / 30, s = Math.sin(k * Math.PI) * bend; out.push({ x: a.x + (b.x - a.x) * k + (b.z - a.z) * s / 100, z: a.z + (b.z - a.z) * k - (b.x - a.x) * s / 100 }); } return out; };
+  const RL_ = id => RELICS.find(r => r.id === id), ruin = (lx, lz) => { const v = new THREE.Vector3(lx, 0, lz).applyAxisAngle(_wy, 0.3); return { x: WL.ruins.x + v.x, z: WL.ruins.z + v.z }; };
+  Object.assign(RL_('piece'), { at: { x: WL.dockCoast.x - 16, z: WILD.z - 6 }, dig: ruin(0, 1.6) });
+  Object.assign(RL_('sextant'), { at: ruin(-5, 2.4), dig: { x: WL.cliff.x + 2.5, z: WL.cliff.z } });
+  Object.assign(RL_('tricorne'), { at: wPoint(Math.PI + 0.07, 0.95), dig: { x: WL.oak.x + 3, z: WL.oak.z } });
+  Object.assign(RL_('coffre'), { at: { x: WL.cliff.x, z: WL.cliff.z + 3 }, dig: wPoint(Math.PI - 0.05, 0.935) });
+  WL.paths = [pathPts(WL.dockCoast, WL.ruins, 12), pathPts(WL.ruins, WL.wreck, -18), pathPts(WL.ruins, WL.cliff, 10), pathPts(WL.ruins, WL.cove, -8), pathPts(WL.cove, WL.dockCoast, 14)];
+}
+function wNearPath(x, z, m) { for (const P of WL.paths) for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], dx = b.x - a.x, dz = b.z - a.z, L = dx * dx + dz * dz, k = clamp(((x - a.x) * dx + (z - a.z) * dz) / L, 0, 1); if (Math.hypot(a.x + dx * k - x, a.z + dz * k - z) < m) return true; } return false; }
+
+/* ---------- construction ---------- */
+function buildWildIsland(trees) {
+  wildPlaces();
+  const W = WILD, SX = W.rx * 2.7, SZ = W.rz * 2.7, NX = 150, NZ = 110;
+  const geo = new THREE.PlaneGeometry(SX, SZ, NX, NZ); geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position, col = [], c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) + W.x, z = pos.getZ(i) + W.z, h = wildH(x, z), { t, r } = wPolar(x, z);
+    pos.setY(i, h);
+    const sl = Math.abs(wildH(x + 2, z) - h) + Math.abs(wildH(x, z + 2) - h);
+    if (h < -0.3) c.set('#c9b98a'); else if (h < 1.0) c.set('#e8d6a8');
+    else if (sl > 2.2) c.set('#8b8378');
+    else if (wInForest(t, r)) c.set('#4f7a3a'); else c.set(h > 15 ? '#8fae62' : '#7fae5a');
+    col.push(c.r, c.g, c.b);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+  const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true }));
+  land.position.set(W.x, 0, W.z); scene.add(land); WILD.mesh = land;
+  // pour les bateaux et la carte
+  const coast = []; for (let i = 0; i < 90; i++) { const p = wPoint(i / 90 * W_TAU - Math.PI, 1); coast.push([p.x, p.z]); }
+  WORLD.lands.push({ pts: coast, name: "l'Île Sauvage", fn: (x, z) => Math.abs(x - W.x) < W.rx * 1.3 && Math.abs(z - W.z) < W.rz * 1.3 && wildH(x, z) > -0.5 });
+  // chemins (rubans de terre battue)
+  const dirt = mstd('#a88a5c');
+  for (const P of WL.paths) {
+    const v = [], idx = [];
+    P.forEach((p, i) => { const q = P[Math.min(i + 1, P.length - 1)], o = P[Math.max(i - 1, 0)], dx = q.x - o.x, dz = q.z - o.z, L = Math.hypot(dx, dz) || 1, nx = -dz / L * 1.2, nz = dx / L * 1.2;
+      for (const s of [-1, 1]) { const x = p.x + nx * s, z = p.z + nz * s; v.push(x, Math.max(wildH(x, z), 0.2) + 0.08, z); }
+      if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, dirt); m.material.side = THREE.DoubleSide; scene.add(m);
+  }
+  // forêt dense, petit bois, arbres isolés
+  const leafy = [];
+  for (let x = W.x - W.rx * 1.2; x < W.x + W.rx * 1.2; x += 4.2) for (let z = W.z - W.rz * 1.2; z < W.z + W.rz * 1.2; z += 4.2) {
+    const px = x + rand(-1.6, 1.6), pz = z + rand(-1.6, 1.6), { t, r } = wPolar(px, pz); if (r > 0.86) continue;
+    const h = wildH(px, pz); if (h < 1.2 || h > 16) continue;
+    const forest = wInForest(t, r), wood = !forest && wAng(t - 1.55) > -0.7 && wAng(t - 1.55) < 0.7 && r > 0.45;
+    const keep = forest ? 0.9 : wood ? 0.18 : 0.03; if (Math.random() > keep) continue;
+    if (wNearPath(px, pz, forest ? 2.4 : 4) || dist(px, pz, WL.ruins.x, WL.ruins.z) < 26 || dist(px, pz, WL.camp.x, WL.camp.z) < 22 || dist(px, pz, WL.bow.x, WL.bow.z) < 7 || dist(px, pz, WL.cliff.x, WL.cliff.z) < 14) continue;
+    const s = rand(0.8, 1.45);
+    if (forest && Math.random() < 0.6) trees.push([px, h - 0.2, pz, s]); else leafy.push([px, h - 0.2, pz, s]);
+    wObs(px, pz, 0.7 * s);
+  }
+  leafy.push([WL.oak.x, wildH(WL.oak.x, WL.oak.z) - 0.2, WL.oak.z, 2.6]); wObs(WL.oak.x, WL.oak.z, 1.6);
+  const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.32, 2.6, 5), mstd('#6b4a2b'), leafy.length);
+  const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.1, 0), mstd('#3f7a34'), leafy.length);
+  const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
+  leafy.forEach((t, i) => { sc.set(t[3], t[3], t[3]); ps.set(t[0], t[1] + 1.3 * t[3], t[2]); mt.compose(ps, q, sc); trunk.setMatrixAt(i, mt);
+    ps.set(t[0], t[1] + 3.6 * t[3], t[2]); q.setFromAxisAngle(_wy, rand(0, 6)); mt.compose(ps, q, sc); crown.setMatrixAt(i, mt); q.identity(); });
+  scene.add(trunk); scene.add(crown);
+  // rochers au pied de la falaise
+  for (let i = 0; i < 14; i++) { const p = wPoint(-Math.PI / 2 + rand(-0.6, 0.6), rand(1.0, 1.06)); addRock(p.x, p.z, rand(3, 7), true, 'les rochers de la Falaise'); }
+  wildDock(); wildRuins(); wildWreck(); wildCliffTop(); wildCoveCamp(); wildAnimals();
+}
+function wInForest(t, r) { const a = wAng(t - Math.PI); return a > -0.85 && a < 0.95 && r > 0.3 && r < 0.88; }
+
+/* ponton à l'est */
+function wildDock() {
+  const c = WL.dockCoast, x0 = c.x - 12, x1 = c.x + 40, z = WILD.z, wood = mstd('#9b6b3f');
+  add(scene, new THREE.BoxGeometry(x1 - x0, 0.5, 3), wood, (x0 + x1) / 2, 0.6, z);
+  add(scene, new THREE.BoxGeometry(3, 0.5, 14), wood, x1 + 1.5, 0.6, z);
+  for (let x = x0 + 14; x < x1; x += 6.5) for (const s of [-1.8, 1.8]) add(scene, new THREE.CylinderGeometry(0.18, 0.18, 3, 5), mstd('#6b4a2b'), x, 0.3, z + s);
+  WILD.dock = [[c.x + 2, z - 1.6, x1, z + 1.6], [x1, z - 7, x1 + 3, z + 7]];
+  WILD.walkDock = [[x0, z - 1.6, x1, z + 1.6], [x1, z - 7, x1 + 3, z + 7]];
+  WILD.dockC = { x: x1 - 10, z };
+  for (const [a, b, cc, d] of WILD.dock) WORLD.lands.push({ pts: [[a, b], [cc, b], [cc, d], [a, d]], name: 'le ponton', kind: 'pontoon' });
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.3), new THREE.MeshBasicMaterial({ map: textTex('🏴‍☠️ ÎLE SAUVAGE', 512, 160, '#f4e9d3', '#3a2a1a', 'bold 54px Fredoka, sans-serif'), side: THREE.DoubleSide }));
+  sg.position.set(c.x - 8, wildH(c.x - 8, z + 3) + 2.4, z + 3); sg.rotation.y = Math.PI / 2; scene.add(sg);
+  for (const s of [-1.8, 1.8]) add(scene, new THREE.CylinderGeometry(0.08, 0.08, 2.4, 5), wood, c.x - 8, wildH(c.x - 8, z + 3) + 1.2, z + 3 + s);
+  wObs(c.x - 8, z + 3, 2.2);
+}
+/* ruines au sommet de la colline */
+function wildRuins() {
+  const R = WL.ruins, y = wildH(R.x, R.z), stone = mstd('#a59d8f'), dark = mstd('#857d70'), g = new THREE.Group(); g.position.set(R.x, y - 0.3, R.z); g.rotation.y = 0.3; scene.add(g);
+  const wall = (x0, z0, x1, z1, hs) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(L / 1.2);
+    for (let i = 0; i < n; i++) { const k = (i + 0.5) / n, hh = hs[i % hs.length]; if (hh <= 0) continue; const b = add(g, new THREE.BoxGeometry(1.2, hh, 0.8), i % 3 ? stone : dark, x0 + (x1 - x0) * k, hh / 2, z0 + (z1 - z0) * k); b.rotation.y = -Math.atan2(z1 - z0, x1 - x0);
+      const wv = new THREE.Vector3(x0 + (x1 - x0) * k, 0, z0 + (z1 - z0) * k).applyAxisAngle(_wy, 0.3); wObs(R.x + wv.x, R.z + wv.z, 0.8); } };
+  wall(-8, -6, 8, -6, [3, 2.5, 3.2, 0, 0, 2, 1.4, 2.8, 3, 2.2, 1, 2.5, 3, 2.7]);
+  wall(-8, -6, -8, 6, [2.8, 3, 1.2, 0, 2, 2.6, 3, 2.4, 1.5, 2]);
+  wall(8, -6, 8, 6, [1, 1.8, 0, 0, 2.2, 2.6, 1.2, 0.6, 2, 1.4]);
+  wall(-8, 6, -2, 6, [1.2, 2, 0.8, 1.6, 1]);
+  for (const [x, z, h] of [[-3, -1, 4], [3, -1, 2.2], [-3, 3, 3.4], [3, 3, 4]]) { add(g, new THREE.CylinderGeometry(0.45, 0.55, h, 8), stone, x, h / 2, z); const wv = new THREE.Vector3(x, 0, z).applyAxisAngle(_wy, 0.3); wObs(R.x + wv.x, R.z + wv.z, 0.7); }
+  const fc = add(g, new THREE.CylinderGeometry(0.45, 0.45, 3.6, 8), stone, 0, 0.45, 5.5); fc.rotation.z = Math.PI / 2;
+  for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.9, 4.2, 0.9), dark, 13 + s * 1.6, 2.1, -1);
+  add(g, new THREE.BoxGeometry(4.3, 0.8, 1), dark, 13, 4.5, -1);
+  for (const s of [-1, 1]) { const wv = new THREE.Vector3(13 + s * 1.6, 0, -1).applyAxisAngle(_wy, 0.3); wObs(R.x + wv.x, R.z + wv.z, 0.8); }
+}
+/* épave pirate sur la plage ouest */
+function wildWreck() {
+  const p = WL.wreck, g = new THREE.Group(), y = Math.max(wildH(p.x, p.z), 0); g.position.set(p.x, y - 0.9, p.z); g.rotation.set(0.05, 0.4, 0.32); scene.add(g); WL.wreckG = g;
+  const hullM = mstd('#5a3b22', { side: THREE.DoubleSide }), plk = mstd('#7a5432');
+  const s = new THREE.Shape(); s.moveTo(-9, 2.6); s.quadraticCurveTo(-9, 0, -6, -0.6); s.lineTo(6, -0.6); s.quadraticCurveTo(10, 0.4, 11, 3.2); s.lineTo(-9, 2.6);
+  for (const z of [-2.2, 2.2]) { const m = new THREE.Mesh(new THREE.ShapeGeometry(s), hullM); m.position.z = z; g.add(m); }
+  add(g, new THREE.BoxGeometry(17, 0.3, 4.4), plk, 1, -0.4, 0);
+  for (let i = -8; i <= 8; i += 2.2) { const r = add(g, new THREE.BoxGeometry(0.3, 3.2, 0.3), plk, i, 1.2, -2.3); r.rotation.z = 0.1; const r2 = add(g, new THREE.BoxGeometry(0.3, 3.2, 0.3), plk, i, 1.2, 2.3); r2.rotation.z = -0.1; }
+  add(g, new THREE.BoxGeometry(5, 0.25, 4.4), plk, -5, 2.4, 0);
+  const mast = add(g, new THREE.CylinderGeometry(0.22, 0.28, 9, 7), plk, 2, 4.2, 0); mast.rotation.z = -0.35;
+  add(g, new THREE.CylinderGeometry(0.22, 0.25, 4, 7), plk, 7, 0.6, 3.5).rotation.set(1.3, 0, 0.4);
+  const fl = hutTex(256, 160), fg = fl.image.getContext('2d');
+  fg.fillStyle = '#151515'; fg.fillRect(0, 0, 256, 160); fg.fillStyle = '#eee'; fg.beginPath(); fg.arc(128, 62, 30, 0, 7); fg.fill(); fg.fillRect(110, 82, 36, 18);
+  fg.fillStyle = '#151515'; fg.beginPath(); fg.arc(116, 60, 8, 0, 7); fg.arc(140, 60, 8, 0, 7); fg.fill(); fg.strokeStyle = '#eee'; fg.lineWidth = 10; fg.beginPath(); fg.moveTo(70, 110); fg.lineTo(186, 150); fg.moveTo(186, 110); fg.lineTo(70, 150); fg.stroke();
+  fg.clearRect(200, 0, 56, 50); fg.clearRect(180, 120, 76, 40); fl.needsUpdate = true;
+  const flag = makeFlag(Object.assign(fl, { alpha: true }), 2.4, 1.5); flag.position.set(3.4, 8.2, 0); flag.rotation.z = 0.35; g.add(flag);
+  for (let i = 0; i < 7; i++) { const v = new THREE.Vector3(-8 + i * 3, 0, 0).applyEuler(g.rotation); wObs(p.x + v.x, p.z + v.z, 2.6); }
+  WL.hold = { x: p.x + Math.cos(-0.4) * -3, z: p.z + Math.sin(0.4) * 3 + 4.8 };
+}
+/* belvédère au sommet de la falaise */
+function wildCliffTop() {
+  const p = WL.cliff, y = wildH(p.x, p.z);
+  for (let i = 0; i < 9; i++) add(scene, new THREE.DodecahedronGeometry(rand(0.4, 0.7), 0), mstd('#8b8378'), p.x + rand(-0.6, 0.6), y + 0.3 + i * 0.22, p.z + 3 + rand(-0.6, 0.6));
+  wObs(p.x, p.z + 3, 1.1);
+}
+/* crique : foyer, chantier du campement, atelier de l'arc */
+function wildCoveCamp() {
+  const f = WL.fire, y = wildH(f.x, f.z), fire = new THREE.Group(); fire.position.set(f.x, y, f.z); scene.add(fire);
+  for (let i = 0; i < 4; i++) { const l = add(fire, new THREE.CylinderGeometry(0.12, 0.12, 1.6, 5), mstd('#5a3b22'), 0, 0.15, 0); l.rotation.z = Math.PI / 2; l.rotation.y = i * Math.PI / 4; }
+  for (let i = 0; i < 9; i++) add(fire, new THREE.DodecahedronGeometry(0.3, 0), mstd('#777'), Math.cos(i / 9 * 6.28) * 1.15, 0.1, Math.sin(i / 9 * 6.28) * 1.15);
+  const flames = []; for (let i = 0; i < 3; i++) flames.push(add(fire, new THREE.ConeGeometry(0.4 - i * 0.1, 1.3 - i * 0.2, 6), new THREE.MeshBasicMaterial({ color: ['#ff6a00', '#ffb000', '#fff070'][i] }), 0, 0.7, 0));
+  WORLD.fires.push(flames); flames.forEach(fl => fl.visible = false);
+  const light = new THREE.PointLight('#ff8a2a', 0, 30, 2); light.position.set(f.x, y + 2.5, f.z); scene.add(light);
+  FIRE_SITES.wild = { x: f.x, z: f.z, flames, light, lit: false }; wObs(f.x, f.z, 1.7);
+  // atelier de l'arc : souche, hachette, branches
+  const b = WL.bow, by = wildH(b.x, b.z);
+  add(scene, new THREE.CylinderGeometry(0.6, 0.7, 0.8, 9), mstd('#7a5432'), b.x, by + 0.4, b.z); wObs(b.x, b.z, 0.9);
+  add(scene, new THREE.BoxGeometry(0.05, 0.4, 0.12), mstd('#888'), b.x + 0.1, by + 0.95, b.z);
+  for (let i = 0; i < 4; i++) { const l = add(scene, new THREE.CylinderGeometry(0.04, 0.06, 2.2, 5), mstd('#8a6a3a'), b.x + 1.4, by + 0.1 + i * 0.08, b.z - 0.6 + i * 0.3); l.rotation.z = Math.PI / 2; }
+  // chantier du campement (tas de perches)
+  const c = WL.camp, cy = wildH(c.x, c.z), pile = new THREE.Group(); pile.position.set(c.x, cy, c.z); scene.add(pile);
+  for (let i = 0; i < 7; i++) fishPole(pile, [-2.4, 0.15 + (i % 3) * 0.16, -0.9 + i * 0.3], [2.4, 0.15 + (i % 3) * 0.16, -0.7 + i * 0.28], 0.08);
+  wObs(c.x, c.z, 2.2);
+  for (const id of wildSave0().built) wildBuild(id, false);
+}
+
+/* ---------- sauvegarde de l'île ---------- */
+function wildSave() { return (Save.d.wild = Save.d.wild || { pts: 0, bow: false, hits: {}, built: [] }); }
+function wildSave0() { return Save.d.wild || { pts: 0, bow: false, hits: {}, built: [] }; }
+
+/* =========================================================
+   CAMPEMENT AU CHOIX (froissartage)
+   ========================================================= */
+const WILD_PROJ = [
+  { id: 'tente', n: 'Tente de patrouille', e: '⛺', joints: ['carre'], pts: 25, sp: 1.5, at: [0, -9], f: "Une tente bien tendue, les sardines plantées en biais : la patrouille dormira au sec." },
+  { id: 'trepied', n: 'Trépied à feu', e: '🔥', joints: ['trepied', 'carre'], pts: 30, sp: 1.6, at: [-8, -2], f: "La marmite pend au-dessus des braises. Le cuistot de patrouille est content." },
+  { id: 'table', n: 'Table de patrouille', e: '🍽️', joints: ['carre', 'carre', 'carre', 'carre'], pts: 50, sp: 1.9, at: [8, -1], f: "Quatre pieds, deux traverses, un plateau de rondins : tout le monde mange à table." },
+  { id: 'vaisselier', n: 'Vaisselier', e: '🥣', joints: ['trepied', 'carre', 'carre'], pts: 40, sp: 1.8, at: [7, 7], f: "La vaisselle sèche à l'air, à l'abri des fourmis." },
+  { id: 'portique', n: "Portique d'entrée", e: '⛩️', joints: ['carre', 'carre', 'croix', 'croix'], pts: 60, sp: 2.1, at: [-1, 10], f: "Le portique annonce l'entrée du camp. On y accroche le nom de la patrouille." },
+  { id: 'mat', n: 'Mât des couleurs', e: '🚩', joints: ['trepied', 'carre', 'carre'], pts: 45, sp: 2.0, at: [-8, 7], f: "Le fanion de l'équipage flotte au-dessus du camp. Lever des couleurs demain matin !" },
+  { id: 'hamac', n: 'Hamac entre deux perches', e: '🛏️', joints: ['carre', 'croix'], pts: 35, sp: 1.8, at: [1, -16], f: "Deux perches bien haubanées et un hamac : la sieste est méritée." }
+];
+function wildBuild(id, anim) {
+  const pr = WILD_PROJ.find(p => p.id === id); if (!pr || (WL.built && WL.built[id])) return;
+  WL.built = WL.built || {};
+  const c = WL.camp, x = c.x + pr.at[0], z = c.z + pr.at[1], y = wildH(x, z), g = new THREE.Group(); g.position.set(x, y, z); scene.add(g); WL.built[id] = g;
+  const P = (a, b, r = 0.08, m) => fishPole(g, a, b, r, m), L = (a, b, cc) => fishLash(g, a, b, cc);
+  if (id === 'tente') { const t = makeTent('#2f5d8a'); g.add(t); wObs(x, z, 2.4); }
+  if (id === 'trepied') { for (const a of [0, 2.09, 4.19]) P([Math.cos(a) * 1.6, 0, Math.sin(a) * 1.6], [0, 2.8, 0]); L(0, 2.6, 0); P([0, 2.5, 0], [0, 1.2, 0], 0.02, mstd('#555')); add(g, new THREE.CylinderGeometry(0.35, 0.3, 0.45, 10), mstd('#222'), 0, 1.0, 0); wObs(x, z, 1.8); }
+  if (id === 'table') { for (const sx of [-1.3, 1.3]) for (const sz of [-0.75, 0.75]) { P([sx, 0, sz], [sx, 1.1, sz]); L(sx, 0.95, sz); } for (const sz of [-0.75, 0.75]) P([-1.6, 0.95, sz], [1.6, 0.95, sz], 0.07); for (let k = -6; k <= 6; k++) P([k * 0.2, 1.0, -0.95], [k * 0.2, 1.0, 0.95], 0.085, mstd('#b98b5a')); wObs(x, z, 2.3); }
+  if (id === 'vaisselier') { for (const a of [0, 2.09, 4.19]) P([Math.cos(a) * 1.1, 0, Math.sin(a) * 1.1], [0, 2.6, 0], 0.07); L(0, 2.35, 0); for (const h of [0.7, 1.4]) { const k = 1 - h / 2.6, s = new THREE.Mesh(new THREE.CylinderGeometry(1.1 * k, 1.1 * k, 0.06, 3), mstd('#b98b5a')); s.position.y = h; g.add(s); } wObs(x, z, 1.5); }
+  if (id === 'portique') { for (const s of [-1, 1]) { P([0, 0, s * 2.4], [0, 4.2, s * 2.1], 0.12); P([-1.2, 0, s * 3.2], [0, 2.8, s * 2.2]); P([1.2, 0, s * 3.2], [0, 2.8, s * 2.2]); L(0, 2.7, s * 2.2); wObs(x, z + s * 2.6, 0.9); } P([0, 3.9, -3.2], [0, 3.9, 3.2], 0.1);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.8), new THREE.MeshBasicMaterial({ map: textTex('⚜ ' + (typeof crew === 'function' ? crew().name : 'Patrouille').toUpperCase() + ' ⚜', 512, 112, '#f4e9d3', '#1f4d2b', 'bold 42px Fredoka, sans-serif'), side: THREE.DoubleSide })); sg.position.set(0.15, 3.35, 0); sg.rotation.y = Math.PI / 2; g.add(sg); g.rotation.y = 0.2; }
+  if (id === 'mat') { P([0, 0, 0], [0, 8, 0], 0.1, mstd('#e8e0d0')); for (const a of [0, 2.09, 4.19]) P([Math.cos(a) * 1.6, 0, Math.sin(a) * 1.6], [0, 2.4, 0], 0.06); L(0, 2.3, 0); const f = makeFlag(crewFlagTex(), 1.8, 0.95); f.position.set(0, 7.4, 0); g.add(f); wObs(x, z, 1.8); }
+  if (id === 'hamac') { for (const s of [-1, 1]) { P([s * 1.8, 0, 0], [s * 1.6, 2.2, 0], 0.1); P([s * 1.6, 2.1, 0], [s * 2.8, 0, 1.2], 0.05); P([s * 1.6, 2.1, 0], [s * 2.8, 0, -1.2], 0.05); L(s * 1.6, 2.0, 0); }
+    const hm = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 3.1, 10, 1, true, Math.PI, Math.PI), mstd('#c27a2c', { side: THREE.DoubleSide })); hm.rotation.z = Math.PI / 2; hm.position.y = 1.5; g.add(hm); wObs(x, z, 2.2); }
+  if (anim) { g.scale.setScalar(0.01); CAMP.pop = { g, t: 0 }; }
+}
+function wildCampOpen() {
+  FISH.ph = 'wcamp'; campFace(WL.camp.x, WL.camp.z);
+  const built = wildSave0().built, todo = WILD_PROJ.filter(p => !built.includes(p.id));
+  campBox('🏕 Monter le campement');
+  $('ibItems').innerHTML = todo.map(p => `<button type="button" class="ibItem" data-wp="${p.id}"><span>${p.e}</span>${esc(p.n)} <small>(${p.joints.length} brelage${p.joints.length > 1 ? 's' : ''})</small></button>`).join('');
+  const cv = $('ibCv'), g = cv.getContext('2d'); g.fillStyle = '#e9f2d9'; g.fillRect(0, 0, cv.width, cv.height); g.font = '64px sans-serif'; g.textAlign = 'center';
+  g.fillText(built.map(id => WILD_PROJ.find(p => p.id === id).e).join(' ') || '🏕', cv.width / 2, cv.height / 2 + 20);
+  $('ibTxt').innerHTML = `Construit : ${built.length}/${WILD_PROJ.length} · choisis ce que la patrouille va monter`;
+  fishSetUI();
+}
+function wildCampPick(id) {
+  const pr = WILD_PROJ.find(p => p.id === id); if (!pr) return;
+  FISH.ph = 'build'; Object.assign(CB, { pr: Object.assign({}, pr, { wild: true }), j: 0, s: 0, taps: 0, miss: 0, retries: 0, cur: 0, t: 0, flash: 0 });
+  campLashNew(); campBox(pr.e + ' ' + pr.n); fishSetUI(); campBuildDraw();
+}
+function wildBuildDone() {
+  const pr = CB.pr, d = wildSave(), pts = Math.max(Math.round(pr.pts / 2), pr.pts - CB.retries * 5);
+  d.built.push(pr.id); d.pts += pts; Save.write(); wildBuild(pr.id, true); Snd.fanfare();
+  const all = d.built.length >= WILD_PROJ.length;
+  campCard(`<div style="font-size:50px;line-height:1">${pr.e}</div><div class="fcNew">Construit !</div><h3>${esc(pr.n)}</h3>
+    <div class="fcMeta">${pr.joints.length} brelage${pr.joints.length > 1 ? 's' : ''}${CB.retries ? ` · ${CB.retries} à refaire` : ' · sans une corde qui glisse'}</div>
+    <p>${esc(pr.f)}</p><div class="fcPts">+${pts} pts</div>${all ? '<div class="fcBonus">🏕 Le campement est complet !</div>' : ''}`);
+}
+
+/* =========================================================
+   ANIMAUX (ils fuient quand on approche)
+   ========================================================= */
+const ANIMALS = [];
+const AN_KIND = {
+  lapin: { n: 'Lapin de garenne', e: '🐇', r: 0.45, flee: 11, run: 7, walk: 0.8, pts: 15 },
+  chevreuil: { n: 'Chevreuil', e: '🦌', r: 0.9, flee: 18, run: 9.5, walk: 1.1, pts: 30 },
+  sanglier: { n: 'Sanglier', e: '🐗', r: 0.8, flee: 13, run: 7.5, walk: 0.9, pts: 40 }
+};
+function makeAnimal(kind) {
+  const g = new THREE.Group();
+  if (kind === 'lapin') {
+    const m = mstd('#8a7a66'); const b = add(g, new THREE.SphereGeometry(0.25, 8, 6), m, 0, 0.25, 0); b.scale.set(0.9, 0.85, 1.25);
+    add(g, new THREE.SphereGeometry(0.15, 8, 6), m, 0, 0.42, 0.28); for (const s of [-1, 1]) { const e = add(g, new THREE.BoxGeometry(0.05, 0.22, 0.07), m, s * 0.06, 0.62, 0.26); e.rotation.x = -0.25; }
+    add(g, new THREE.SphereGeometry(0.07, 6, 4), mstd('#f4f1ea'), 0, 0.3, -0.3);
+  } else if (kind === 'chevreuil') {
+    const m = mstd('#a0683a'); const b = add(g, new THREE.BoxGeometry(0.42, 0.5, 1.1), m, 0, 1.0, 0);
+    for (const sx of [-0.15, 0.15]) for (const sz of [-0.4, 0.4]) add(g, new THREE.CylinderGeometry(0.04, 0.035, 0.85, 5), m, sx, 0.43, sz);
+    const n = add(g, new THREE.BoxGeometry(0.18, 0.55, 0.2), m, 0, 1.4, 0.55); n.rotation.x = 0.4;
+    add(g, new THREE.BoxGeometry(0.22, 0.22, 0.38), m, 0, 1.68, 0.72); add(g, new THREE.SphereGeometry(0.09, 6, 4), mstd('#f4f1ea'), 0, 1.05, -0.56);
+    for (const s of [-1, 1]) add(g, new THREE.CylinderGeometry(0.015, 0.02, 0.3, 4), mstd('#5a3b22'), s * 0.07, 1.9, 0.66).rotation.z = s * 0.3; void b;
+  } else {
+    const m = mstd('#3d3128'); const b = add(g, new THREE.SphereGeometry(0.5, 8, 6), m, 0, 0.6, 0); b.scale.set(0.85, 0.85, 1.4);
+    add(g, new THREE.BoxGeometry(0.32, 0.3, 0.45), m, 0, 0.6, 0.78); add(g, new THREE.CylinderGeometry(0.1, 0.1, 0.06, 6), mstd('#6b5a4a'), 0, 0.58, 1.02).rotation.x = Math.PI / 2;
+    for (const s of [-1, 1]) add(g, new THREE.ConeGeometry(0.025, 0.14, 4), mstd('#f4f1ea'), s * 0.1, 0.5, 0.96).rotation.x = -0.8;
+    for (const sx of [-0.2, 0.2]) for (const sz of [-0.4, 0.4]) add(g, new THREE.CylinderGeometry(0.05, 0.045, 0.35, 5), m, sx, 0.18, sz);
+  }
+  return g;
+}
+function wildAnimals() {
+  const spawn = (kind, t, r) => { const p = wPoint(t, r), y = wildH(p.x, p.z); if (y < 0.8) return; const g = makeAnimal(kind); g.position.set(p.x, y, p.z); scene.add(g);
+    ANIMALS.push({ kind, k: AN_KIND[kind], g, x: p.x, z: p.z, home: { x: p.x, z: p.z }, h: rand(0, 360), st: 'graze', t: rand(0, 3), hop: rand(0, 6) }); };
+  for (let i = 0; i < 9; i++) spawn('lapin', Math.PI / 2 + rand(-1.1, 1.1), rand(0.45, 0.82));
+  for (let i = 0; i < 5; i++) spawn('chevreuil', Math.PI + rand(-0.8, 0.9), rand(0.35, 0.8));
+  for (let i = 0; i < 3; i++) spawn('sanglier', Math.PI + rand(-0.6, 0.7), rand(0.4, 0.75));
+}
+function animalsStep(dt) {
+  const p = FISH.men[0] && FISH.men[0].mesh.position; if (!p) return;
+  for (const a of ANIMALS) {
+    const d = Math.hypot(a.x - p.x, a.z - p.z);
+    if (d > 260) continue;
+    a.t -= dt;
+    if (d < a.k.flee * (FISH.running ? 1.5 : 1) || a.st === 'flee' && a.t > 0) {
+      if (a.st !== 'flee') { a.st = 'flee'; a.t = rand(2, 3.5); }
+      const away = bearing(p.x, p.z, a.x, a.z); a.h += (wAng((away - a.h) * D2R) / D2R) * Math.min(1, dt * 4);
+    } else if (a.t <= 0) {
+      if (a.st === 'walk') { a.st = 'graze'; a.t = rand(2, 6); }
+      else { a.st = 'walk'; a.t = rand(1.5, 4); a.h = dist(a.x, a.z, a.home.x, a.home.z) > 35 ? bearing(a.x, a.z, a.home.x, a.home.z) + rand(-30, 30) : rand(0, 360); }
+    }
+    const sp = a.st === 'flee' ? a.k.run : a.st === 'walk' ? a.k.walk : 0;
+    if (sp) {
+      const nx = a.x + hx(a.h) * sp * dt, nz = a.z + hz(a.h) * sp * dt, hh = wildH(nx, nz);
+      if (hh > 0.7 && Math.abs(hh - wildH(a.x, a.z)) < sp * dt * 1.3 + 0.05 && !wHit(nx, nz)) { a.x = nx; a.z = nz; } else a.h += rand(60, 140) * (Math.random() < 0.5 ? -1 : 1);
+    }
+    a.hop += dt * (sp ? 6 + sp * 1.5 : 0);
+    const bob = a.kind === 'lapin' ? (sp ? Math.abs(Math.sin(a.hop)) * 0.3 : 0) : (sp ? Math.abs(Math.sin(a.hop)) * 0.08 : 0);
+    a.g.position.set(a.x, wildH(a.x, a.z) + bob, a.z); a.g.rotation.y = Math.atan2(hx(a.h), hz(a.h));
+  }
+}
+
+/* =========================================================
+   ARC : fabriquer, puis chasser (flèches à bout rond)
+   ========================================================= */
+const BM = {};
+const BOW_ITEMS = [{ id: 'noisetier', e: '🌿', n: 'Noisetier souple', ok: true }, { id: 'morte', e: '🪵', n: 'Branche morte' }, { id: 'brindille', e: '🌱', n: 'Brindille' }, { id: 'chene', e: '🌳', n: 'Gros tronc' }];
+function bowStart() {
+  FISH.ph = 'bowmake'; campFace(WL.bow.x, WL.bow.z);
+  Object.assign(BM, { step: 'choose', taps: 0, cur: 0, t: 0, ten: 0, z0: 0.35, mist: 0 });
+  campBox('🏹 Fabriquer un arc');
+  $('ibItems').innerHTML = [...BOW_ITEMS].sort(() => Math.random() - 0.5).map(it => `<button type="button" class="ibItem" data-bw="${it.id}"><span>${it.e}</span>${it.n}</button>`).join('');
+  fishSetUI(); bowDraw();
+}
+function bowPick(id) {
+  if (BM.step !== 'choose') return;
+  if (id !== 'noisetier') { BM.mist++; Snd.buzz(); fishMsg('Hum hum… cette branche ne fera pas un bon arc.', 1800); return; }
+  Snd.click(); BM.step = 'carve'; $('ibItems').innerHTML = ''; BM.z0 = rand(0.15, 0.7); fishSetUI(); bowDraw();
+}
+function bowTap() {
+  if (BM.step !== 'carve') return;
+  if (BM.cur > BM.z0 && BM.cur < BM.z0 + 0.18) { BM.taps++; Snd.tone(900 + BM.taps * 40, 0.05, 'square', 0.04); BM.z0 = rand(0.1, 0.72); if (BM.taps >= 5) { BM.step = 'string'; BM.ten = 0; fishSetUI(); fishMsg('L\'arc est taillé. Maintenant, la corde !', 1600); } }
+  else { BM.mist++; Snd.buzz(); fishMsg('Coup de couteau raté !', 900); }
+  bowDraw();
+}
+function bowStep(dt) {
+  BM.t += dt;
+  if (BM.step === 'carve') BM.cur = 0.5 + 0.5 * Math.sin(BM.t * 2.4);
+  if (BM.step === 'string') {
+    const hold = FISH.hold || G.keys.Space || G.keys.ArrowUp || G.keys.KeyE;
+    if (hold) { BM.ten = Math.min(1.05, BM.ten + dt * 0.45); BM.held = true; }
+    else if (BM.held) { BM.held = false;
+      if (BM.ten >= 0.62 && BM.ten <= 0.8) return bowDone();
+      BM.mist++; Snd.buzz(); fishMsg(BM.ten < 0.62 ? 'Pas assez tendue : la flèche tomberait à tes pieds.' : 'Craaac ! Trop tendue, la corde a cassé. Une autre !', 2200); BM.ten = 0; }
+    if (BM.ten >= 1.05) { BM.held = false; BM.ten = 0; BM.mist++; Snd.buzz(); fishMsg('Craaac ! Trop tendue, la corde a cassé. Une autre !', 2200); FISH.hold = false; }
+  }
+  bowDraw();
+}
+function bowDone() {
+  const d = wildSave(); d.bow = true; const pts = Math.max(20, 40 - BM.mist * 5); d.pts += pts; Save.write(); Snd.fanfare();
+  campCard(`<div style="font-size:54px;line-height:1">🏹</div><div class="fcNew">Fabriqué !</div><h3>Arc de noisetier</h3>
+    <p>Avec des flèches à bout rond, pour s'entraîner sans faire de mal aux animaux. Le bouton 🏹 permet de viser.</p><div class="fcPts">+${pts} pts</div>`);
+}
+function bowDraw() {
+  const cv = $('ibCv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.fillStyle = '#e9f2d9'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = '#8a5a2b'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath();
+  const bend = BM.step === 'string' ? 40 + BM.ten * 50 : 18; g.moveTo(W / 2 - 150, H * 0.45); g.quadraticCurveTo(W / 2, H * 0.45 - bend, W / 2 + 150, H * 0.45); g.stroke();
+  if (BM.step === 'string') { g.strokeStyle = '#f4f1ea'; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 150, H * 0.45); g.lineTo(W / 2, H * 0.45 + BM.ten * 40); g.lineTo(W / 2 + 150, H * 0.45); g.stroke();
+    const y0 = 24, h = H - 60; g.fillStyle = '#0003'; g.fillRect(W - 40, y0, 16, h); g.fillStyle = 'rgba(47,191,113,.7)'; g.fillRect(W - 40, y0 + h * (1 - 0.8), 16, h * 0.18);
+    g.fillStyle = '#14213d'; g.fillRect(W - 46, y0 + h * (1 - Math.min(1, BM.ten)) - 2, 28, 4); }
+  if (BM.step === 'carve') { const y = H - 30, x0 = 26, w = W - 52; g.fillStyle = '#0003'; g.fillRect(x0, y, w, 14); g.fillStyle = '#2fbf71'; g.fillRect(x0 + BM.z0 * w, y, 0.18 * w, 14); g.fillStyle = '#14213d'; g.fillRect(x0 + BM.cur * w - 3, y - 7, 6, 28); }
+  $('ibTxt').innerHTML = BM.step === 'choose' ? 'Choisis la bonne branche' : BM.step === 'carve' ? `Taille l'arc au couteau : ${BM.taps}/5` : 'Tends la corde… et lâche dans la zone verte';
+}
+/* chasse : on vise avec ← → ↑ ↓, on maintient pour bander l'arc, on lâche pour tirer */
+const ARROWS = [];
+function huntToggle() {
+  if (FISH.ph === 'hunt') { FISH.ph = 'stroll'; $('huntCross').classList.add('hidden'); fishSetUI(); return; }
+  if (FISH.ph !== 'stroll') return;
+  FISH.ph = 'hunt'; FISH.aimH = FISH.wh; FISH.tilt = 0.06; FISH.draw = 0; FISH.look = null; $('huntCross').classList.remove('hidden'); fishSetUI();
+  fishMsg('🏹 Vise avec les flèches, maintiens pour bander l\'arc, lâche pour tirer', 3000);
+}
+function huntStep(dt) {
+  const k = G.keys, m = FISH.men[0].mesh;
+  FISH.aimH = norm360(FISH.aimH + ((k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0)) * 60 * dt); FISH.wh = FISH.aimH;
+  FISH.tilt = clamp(FISH.tilt + ((k.ArrowUp ? 1 : 0) - (k.ArrowDown ? 1 : 0)) * 0.5 * dt, -0.25, 0.5);
+  m.rotation.y = Math.atan2(hx(FISH.aimH), hz(FISH.aimH));
+  const hold = FISH.hold || k.Space || k.KeyE;
+  if (hold) { FISH.draw = Math.min(1, FISH.draw + dt * 1.4); FISH.drawing = true; }
+  else if (FISH.drawing) { FISH.drawing = false; if (FISH.draw > 0.15) shootArrow(FISH.draw); FISH.draw = 0; }
+  $('huntCross').style.setProperty('--p', FISH.draw.toFixed(2));
+}
+function shootArrow(pow) {
+  const m = FISH.men[0].mesh.position, dir = new THREE.Vector3(hx(FISH.aimH) * Math.cos(FISH.tilt), Math.sin(FISH.tilt), hz(FISH.aimH) * Math.cos(FISH.tilt));
+  const v = dir.multiplyScalar(14 + 26 * pow), a = new THREE.Group();
+  add(a, new THREE.CylinderGeometry(0.02, 0.02, 0.8, 4), mstd('#c9a066'), 0, 0, 0).rotation.x = Math.PI / 2;
+  add(a, new THREE.SphereGeometry(0.06, 6, 4), mstd('#c8102e'), 0, 0, 0.42);
+  for (const s of [-1, 1]) add(a, new THREE.BoxGeometry(0.01, 0.08, 0.14), mstd('#f4f1ea'), s * 0.03, 0, -0.36);
+  a.position.set(m.x + hx(FISH.aimH) * 0.5, m.y + 1.45, m.z + hz(FISH.aimH) * 0.5); scene.add(a);
+  ARROWS.push({ g: a, v, life: 6, stuck: false }); Snd.tone(420, 0.12, 'triangle', 0.08, -260);
+}
+function arrowsStep(dt) {
+  for (let i = ARROWS.length - 1; i >= 0; i--) {
+    const A = ARROWS[i]; A.life -= dt;
+    if (!A.stuck) {
+      A.v.y -= 9.8 * dt; A.g.position.addScaledVector(A.v, dt);
+      A.g.lookAt(A.g.position.x + A.v.x, A.g.position.y + A.v.y, A.g.position.z + A.v.z);
+      const P = A.g.position;
+      for (const an of ANIMALS) {
+        const cy = an.g.position.y + an.k.r * (an.kind === 'lapin' ? 0.7 : 1.1);
+        if ((P.x - an.x) ** 2 + (P.y - cy) ** 2 + (P.z - an.z) ** 2 < (an.k.r + 0.25) ** 2) { huntHit(an); A.life = 0; break; }
+      }
+      if (A.life > 0 && P.y < Math.max(wildH(P.x, P.z), -0.2)) { A.stuck = true; A.life = Math.min(A.life, 4); if (P.y < 0) Snd.splash && Snd.tone(300, 0.1, 'sine', 0.05); }
+    }
+    if (A.life <= 0) { scene.remove(A.g); ARROWS.splice(i, 1); }
+  }
+}
+function huntHit(an) {
+  an.st = 'flee'; an.t = 4; Snd.tone(760, 0.1, 'square', 0.06); Snd.ding();
+  const d = wildSave(), first = !d.hits[an.kind]; d.hits[an.kind] = (d.hits[an.kind] || 0) + 1;
+  const pts = an.k.pts + (first ? 20 : 0); d.pts += pts; Save.write();
+  toast(`🎯 Touché ! ${an.k.e} ${an.k.n}`, 'good', `Flèche à bout rond : il détale, plus vexé que blessé. +${pts} pts`, 3000);
+}
+function huntCamera(dt, snap) {
+  const m = FISH.men[0].mesh.position, k = snap ? 1 : 1 - Math.exp(-dt * 6), h = FISH.aimH, px = hz(h), pz = -hx(h);
+  _v.set(m.x - hx(h) * 2.4 + px * 0.7, m.y + 2.0, m.z - hz(h) * 2.4 + pz * 0.7); camera.position.lerp(_v, k);
+  const L = new THREE.Vector3(m.x + hx(h) * 40, m.y + 1.5 + Math.tan(FISH.tilt) * 40, m.z + hz(h) * 40);
+  FISH.look = FISH.look || L.clone(); FISH.look.lerp(L, k); camera.up.set(0, 1, 0); camera.lookAt(FISH.look);
+}
+
+/* =========================================================
+   POINTS D'INTÉRÊT À PIED, PÊCHE SUR LA PLAGE, BOUCLE
+   ========================================================= */
+function wildSpot() {
+  const p = FISH.men[0].mesh.position, d = wildSave0();
+  if (!FIRE_SITES.wild.lit && dist(p.x, p.z, WL.fire.x, WL.fire.z) < 6.5) return 'fire';
+  if (!d.bow && dist(p.x, p.z, WL.bow.x, WL.bow.z) < 3.5) return 'bow';
+  if (d.built.length < WILD_PROJ.length && dist(p.x, p.z, WL.camp.x, WL.camp.z) < 5.5) return 'wcamp';
+  for (let i = 0; i < WL.beach.length; i++) if (dist(p.x, p.z, WL.beach[i].x, WL.beach[i].z) < 3) return 'beach:' + i;
+  return codeSpot();
+}
+function wildBeachStart(i) {
+  const b = WL.beach[i], px = b.dz, pz = -b.dx;
+  FISH.fo = { x: b.x, z: b.z, y: Math.max(wildH(b.x, b.z), 0.2), dx: b.dx, dz: b.dz };
+  const ry = Math.atan2(b.dx, b.dz), spots = [{ x: b.x, z: b.z, ry }, { x: b.x + px * 2.2 - b.dx * 1.2, z: b.z + pz * 2.2 - b.dz * 1.2, ry }, { x: b.x - px * 2 - b.dx * 1.5, z: b.z - pz * 2 - b.dz * 1.5, ry }];
+  const m0 = FISH.men[0].mesh.position;
+  FISH.men.forEach((w, k) => { w.spot = spots[k]; w.t = 0; w.via = null; const q = w.mesh.position; if (k && dist(q.x, q.z, m0.x, m0.z) > 20) q.set(m0.x - k, m0.y, m0.z - k); });
+  FISH.ph = 'walk'; FISH.t = 0; FISH.afterWalk = 'idle'; if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true;
+  badgeEvent('beachfish'); fishSetUI();
+}
+function wildUpdate(dt) {
+  if (FISH.isl !== 'wild') return;
+  animalsStep(dt); arrowsStep(dt);
+  if (FISH.ph === 'hunt') huntStep(dt);
+  if (FISH.ph === 'bowmake') bowStep(dt);
+  const p = FISH.men[0] && FISH.men[0].mesh.position;
+  if (p) { if (wildH(p.x, p.z) > 19) badgeEvent('cliff'); if (dist(p.x, p.z, WL.wreck.x, WL.wreck.z) < 16) badgeEvent('wreck'); }
+}
+/* débarquement : les scouts posent le pied sur le ponton puis partent à l'aventure */
+function wildLandSetup() {
+  const c = WL.dockCoast, z = WILD.z;
+  FISH.fo = null; FISH.afterWalk = 'stroll';
+  return { land: i => ({ x: clamp(P.x + (i - 1) * 2, c.x + 2, c.x + 38), z: z + (P.z > z ? 0.7 : -0.7) }), spots: [0, 1, 2].map(i => ({ x: c.x - 6 - i * 1.2, z: z + (i - 1) * 1.0, ry: -Math.PI / 2 })) };
+}
+function bindWild() {
+  $('ibItems').addEventListener('click', e => { const b = e.target.closest('[data-bw]'); if (b) bowPick(b.dataset.bw); const w = e.target.closest('[data-wp]'); if (w) wildCampPick(w.dataset.wp); });
+  $('fishBowBtn').onclick = () => { Snd.click(); huntToggle(); };
 }
 /* =========================================================
    MISSIONS
@@ -7848,7 +8365,7 @@ function showCommit() {
 function boot() {
   Save.load(); Snd.on = Save.d.sound !== false;
   try {
-    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); bindFishing(); bindCamp(); bindCodes(); bindChat(); bindBadges(); initSplashBoat();
+    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); bindFishing(); bindCamp(); bindCodes(); bindChat(); bindBadges(); bindWild(); initSplashBoat();
     Save.d.boats = Save.d.boats || ['rib']; setBoat(Save.d.boat || 'rib', true);
     if (!Snd.on) { $('soundBtn').textContent = '🔇 Muet'; $('btnSoundMenu').textContent = '🔇 Son coupé'; }
     setEnv('day');
