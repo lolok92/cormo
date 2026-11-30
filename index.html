@@ -724,7 +724,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="cloudLine"></div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v39</span></p>
+    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v40</span></p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -755,7 +755,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v39</span></div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v40</span></div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -3798,9 +3798,16 @@ function arcWeather(m, kind, first) {
   G.windKn = m.windBase; WAVE.amp = w.amp;
   if (!first) toast(`📻 Météo : ${w.icon} ${w.name}`, 'info', `Vent de ${dirName(G.windFrom)}, ${Math.round(m.windBase)} nœuds (force ${beaufort(m.windBase)})`, 4000);
 }
+/* plafond de points : l'arcade ne doit pas écraser le reste du jeu */
+const ARC_CAP = { motor: 10000, sail: 15000 };
+function arcCap(m) { return m.sailMode ? ARC_CAP.sail : ARC_CAP.motor; }
 function arcGood(m, label) {
-  m.ok++; const pts = Math.round(100 * m.combo * (m.sailMode ? 1.5 : 1)); m.combo = Math.min(5, m.combo + 1);
+  m.ok++; const pts = Math.max(0, Math.min(Math.round(100 * m.combo * (m.sailMode ? 1.5 : 1)), arcCap(m) - m.score)); m.combo = Math.min(5, m.combo + 1);
   good(label + ' · +' + pts, pts);
+  if (m.score >= arcCap(m) && !m.done) {
+    arcPortArrow(null); clearTarget(); m.step = 9;
+    finishMission(true, `🏁 Score maximum atteint : ${arcCap(m).toLocaleString('fr-FR')} points ${m.sailMode ? 'à la voile' : 'au moteur'} (${m.ok} situations réussies). Bravo, tu ne peux pas faire mieux !`);
+  }
 }
 function arcFault(m, key, title, exp) { fault('arc' + m.n + key, title, exp, 0, 99); }
 function ahead(h0, x, z) { return { along: (P.x - x) * hx(h0) + (P.z - z) * hz(h0), right: (P.x - x) * hx(h0 + 90) + (P.z - z) * hz(h0 + 90) }; }
@@ -4115,7 +4122,7 @@ function arcPool(m) {
 }
 const M_ARCADE = {
   id: 'arcade', icon: '⚡', title: 'Arcade', tag: 'Réflexes',
-  desc: 'Pas de questions ni de consignes : des situations en rafale, de jour, de nuit et dans la brume. 3 vies ! Avec un voilier choisi dans 🚤 Flotte : à la voile, météo et règles des voiliers, +50 % de points.',
+  desc: 'Pas de questions ni de consignes : des situations en rafale, de jour, de nuit et dans la brume. 3 vies ! Avec un voilier choisi dans 🚤 Flotte : à la voile, météo et règles des voiliers, +50 % de points. Maximum : 10 000 points au moteur, 15 000 à la voile.',
   env: 'day', noWarp: true, noClamp: true,
   setup(m) {
     // le bateau choisi dans 🚤 Flotte décide : voilier = arcade à la voile (météo, règles des voiliers, +50 % de points)
@@ -4174,7 +4181,7 @@ const M_ARCADE = {
     if (Math.abs(P.u) < 6 && kind !== 'cross') P.thr = 1;
   },
   stars(m) { return m.score >= 3000 ? 3 : m.score >= 1500 ? 2 : m.score >= 400 ? 1 : 0; },
-  lesson: `<h4>Records</h4>⭐ 400 pts · ⭐⭐ 1 500 pts · ⭐⭐⭐ 3 000 pts. Le combo (jusqu'à x5) grimpe à chaque situation réussie et retombe à la moindre erreur. Les nouvelles situations (double cardinale, baignade, plongeurs, personne à l'eau, navires prioritaires…) arrivent à partir du niveau 2.`
+  lesson: `<h4>Records</h4>⭐ 400 pts · ⭐⭐ 1 500 pts · ⭐⭐⭐ 3 000 pts. Maximum : 10 000 pts au moteur, 15 000 pts à la voile. Le combo (jusqu'à x5) grimpe à chaque situation réussie et retombe à la moindre erreur. Les nouvelles situations (double cardinale, baignade, plongeurs, personne à l'eau, navires prioritaires…) arrivent à partir du niveau 2.`
 };
 
 const ARCX = -570, ARCZ = 330, ARCH = 180; // arche dans la baie (au sud du ponton)
@@ -4377,7 +4384,7 @@ async function lbFetchJSON(path, opts = {}) {
 }
 /* enregistre un score : toujours en local, et en ligne si branché */
 function lbPost(mode, score) {
-  score = Math.max(0, Math.round(score));
+  score = Math.max(0, Math.round(score)); if (mode.startsWith('arcade')) score = Math.min(score, 15000);
   const L = Save.d.lbLocal = Save.d.lbLocal || {};
   const best = L[mode] || 0; if (score > best) L[mode] = score; Save.write();
   if (!lbOn() || score <= 0) return Promise.resolve(false);
@@ -4408,12 +4415,14 @@ function isleStars() {
 /* ---------- totaux généraux : défis + île ---------- */
 function genStars() { return starsTotal() + isleStars(); }
 function genStarsMax() { return starsMax() + isleStarsMax(); }
-function missionPts() { return ZONES.reduce((a, z) => a + Math.max(0, Save.d.best[z.def.id] || 0), 0); }
+// l'arcade compte au plus 15 000 points (anciens records au-delà ramenés au plafond)
+function missionPts() { return ZONES.reduce((a, z) => a + Math.max(0, Math.min(Save.d.best[z.def.id] || 0, z.def.id === 'arcade' ? 15000 : Infinity)), 0); }
 function genPts() { return missionPts() + (typeof islePts === 'function' ? islePts() : 0); }
 function lbTotalStars() { return genStars(); }
 /* envoie au classement ce qui a progressé (étoiles, points généraux, points de l'île) */
 function lbSync() {
   const st = genStars(), pts = genPts(), ip = typeof islePts === 'function' ? islePts() : 0;
+  if ((Save.d.lbGen || 0) > pts) Save.d.lbGen = pts;   // ancien total gonflé par l'arcade : on repart du bon total
   if (st > (Save.d.lbStars || 0)) { Save.d.lbStars = st; Save.write(); lbPost('etoiles', st); }
   if (pts > (Save.d.lbGen || 0)) { Save.d.lbGen = pts; Save.write(); lbPost('general', pts); }
   if (ip > ((Save.d.lbLocal || {}).peche || 0)) lbPost('peche', ip);
@@ -4460,7 +4469,7 @@ async function renderLeader() {
   $('lbTabs').innerHTML = LB_MODES.filter(x => !x.secret || Save.d.fish || Save.d.camp || Save.d.relic).map(x => `<button type="button" class="${x.id === mode.id ? 'on' : ''}" data-lb="${x.id}">${x.icon} ${x.label}</button>`).join('');
   const L = Save.d.lbLocal || {};
   const mine = mode.id === 'general' ? `<div class="lbMine">Toi : <b>${genPts()} pts</b> · <b>${genStars()} ★</b> <small>(dont île : ${typeof islePts === 'function' ? islePts() : 0} pts, ${isleStars()} ★)</small></div>`
-    : mode.id === 'crews' || mode.id === 'groups' ? '' : `<div class="lbMine">Ton record sur cet appareil : <b>${mode.id === 'etoiles' ? Math.max(L.etoiles || 0, lbTotalStars()) : (L[mode.id] || 0)} ${mode.unit}</b></div>`;
+    : mode.id === 'crews' || mode.id === 'groups' ? '' : `<div class="lbMine">Ton record sur cet appareil : <b>${mode.id === 'etoiles' ? Math.max(L.etoiles || 0, lbTotalStars()) : (mode.id === 'arcade' ? Math.min(15000, L.arcade || 0) : L[mode.id] || 0)} ${mode.unit}</b></div>`;
   const body = $('lbBody');
   if (!lbOn()) {
     body.innerHTML = mine + `<div class="lbNote">🌐 Le classement en ligne n'est pas encore branché sur cette version du jeu. Tes records restent enregistrés sur cet appareil.</div>`;
