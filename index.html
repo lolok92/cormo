@@ -123,7 +123,7 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 #leagues{z-index:46}#leagueInvite{z-index:47}#who{z-index:45}
 #fishUI{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;user-select:none;-webkit-user-select:none}
 body.fishing #targetInfo,body.fishing #sky,body.fishing #prompt{display:none!important}
-#fishMain{min-width:200px;touch-action:none}#fishMain:disabled{opacity:.55}
+#fishMain{min-width:200px;touch-action:none}#fishWalk{touch-action:none;user-select:none}#fishZoom.on{background:#ffd34d}#fishMain:disabled{opacity:.55}
 #fishMain.bite{background:#d64545;border-color:#a02e2e;animation:fishBite .22s infinite alternate}
 @keyframes fishBite{to{transform:scale(1.08)}}
 .fishBtns{display:flex;gap:8px;align-items:center}
@@ -160,7 +160,7 @@ body.mob #isleBox{padding:6px 8px}body.mob .ibItem{font-size:12px;padding:4px 7p
 .pigMsg{background:#fff;border:2px dashed var(--sand2);border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.pigW{display:inline-flex;gap:3px}
 .cdIn{margin-top:8px}.cdIn input{font:inherit;font-weight:800;font-size:17px;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:2px solid var(--rope);background:#fff;color:var(--ink);text-transform:uppercase;text-align:center}
 .cdIn input.bad{animation:cdShake .4s}@keyframes cdShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.cdHelpRow{margin-top:6px}#cdPlay{margin-top:6px}
+.cdHelpRow{margin-top:6px}.cdWarn{font-size:12px;color:#b0451e;font-weight:700;margin-top:4px}#cdPlay{margin-top:6px}
 #cdHelpBox{margin-top:8px;background:#fff;border-radius:10px;padding:8px;font-size:13px;text-align:left}#cdHelpBox p{margin:4px 0}
 .cdHelpT{font-weight:800;color:var(--navy);margin-bottom:4px}.cdHelpT i{font-weight:600;color:#b0451e;font-size:12px}
 .cdGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:3px 8px;font-family:monospace}.cdGrid b{color:var(--navy)}
@@ -629,7 +629,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
       <div id="fishMsg"></div>
       <div id="fishPow" class="hidden"><i></i></div>
       <div id="fishBar" class="hidden"><div id="fishTrack"><div id="fishZone"></div><div id="fishIcon">🐟</div></div><div id="fishProg"><i></i></div></div>
-      <div class="fishBtns"><button type="button" class="btn sec" id="fishColBtn" title="Ma collection">📖</button><button type="button" class="btn green big" id="fishMain">🎣 Lancer</button><button type="button" class="btn sec" id="fishWalk" title="Se promener sur l'île">🚶</button><button type="button" class="btn sec" id="fishBack" title="Rembarquer">🚤</button></div>
+      <div class="fishBtns"><button type="button" class="btn sec" id="fishColBtn" title="Ma collection">📖</button><button type="button" class="btn green big" id="fishMain">🎣 Lancer</button><button type="button" class="btn sec" id="fishWalk" title="Se promener sur l'île">🚶</button><button type="button" class="btn sec hidden" id="fishZoom" title="Longue-vue">🔭</button><button type="button" class="btn sec" id="fishBack" title="Rembarquer">🚤</button></div>
       <div id="fishScore"></div>
     </div>
   </div>
@@ -1594,6 +1594,23 @@ function marinMat(rep) {
   return (_marinTex[rep] = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }));
 }
 function triShape(w, h) { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, -h); s.closePath(); return new THREE.ShapeGeometry(s); }
+/* foulard roulé : le liseré fait des rayures en spirale (texture en biais, qui se répète) */
+const SCARF_MAT = {};
+function scarfRollMat(c1, c2, ru, rv) {
+  const k = [c1, c2, ru, rv].join('|'); if (SCARF_MAT[k]) return SCARF_MAT[k];
+  if (!scarfRollMat.cv) {
+    scarfRollMat.cv = {};
+  }
+  const tk = c1 + c2; let tex = scarfRollMat.cv[tk];
+  if (!tex) {
+    const N = 64, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d');
+    g.fillStyle = c1; g.fillRect(0, 0, N, N); g.fillStyle = c2;
+    for (let o = -N; o < N * 2; o += N) { g.beginPath(); g.moveTo(o, 0); g.lineTo(o + 20, 0); g.lineTo(o + 20 + N, N); g.lineTo(o + N, N); g.closePath(); g.fill(); }
+    tex = scarfRollMat.cv[tk] = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  }
+  const t = tex.clone(); t.needsUpdate = true; t.repeat.set(ru, rv);
+  return (SCARF_MAT[k] = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, metalness: 0 }));
+}
 function makeScout(_shirt, _scarf, jacket = true) {
   const g = new THREE.Group();
   // foulard : couleurs choisies dans le profil pour l'équipage du joueur (appel sans argument), vert/blanc sinon
@@ -1636,12 +1653,12 @@ function makeScout(_shirt, _scarf, jacket = true) {
     add(g, new THREE.BoxGeometry(0.2, 0.03, 0.03), mstd('#222'), 0, 1.02, 0.24);
   }
   // foulard vert à liseré blanc : roulé autour du cou, pointe dans le dos, bague devant
-  const roll = add(g, new THREE.TorusGeometry(0.125, 0.035, 6, 16), mstd(fc.c1), 0, 1.355, 0); roll.rotation.x = Math.PI / 2;
+  const roll = add(g, new THREE.TorusGeometry(0.125, 0.035, 8, 24), scarfRollMat(fc.c1, fc.c2, 9, 1), 0, 1.355, 0); roll.rotation.x = Math.PI / 2;
   const tw = add(g, triShape(0.38, 0.32), white, 0, 1.37, back); tw.rotation.x = 0.12;
   const tg = add(g, triShape(0.32, 0.27), green, 0, 1.36, back - 0.006); tg.rotation.x = 0.12;
-  for (const s of [-1, 1]) { const e = add(g, new THREE.CylinderGeometry(0.02, 0.016, 0.17, 5), mstd(fc.c1), s * 0.045, 1.27, 0.228); e.rotation.z = -s * 0.32; }
+  for (const s of [-1, 1]) { const e = add(g, new THREE.CylinderGeometry(0.02, 0.016, 0.17, 8), scarfRollMat(fc.c1, fc.c2, 1, 2), s * 0.045, 1.27, 0.228); e.rotation.z = -s * 0.32; }
   add(g, new THREE.TorusGeometry(0.035, 0.014, 5, 10), mstd('#7a4a24'), 0, 1.2, 0.235);
-  for (const s of [-1, 1]) add(g, new THREE.CylinderGeometry(0.02, 0.012, 0.12, 5), mstd(fc.c1), s * 0.02, 1.12, 0.24);
+  for (const s of [-1, 1]) add(g, new THREE.CylinderGeometry(0.02, 0.012, 0.12, 8), scarfRollMat(fc.c1, fc.c2, 1, 1.5), s * 0.02, 1.12, 0.24);
   // tête
   add(g, new THREE.SphereGeometry(0.19, 12, 9), skin, 0, 1.58, 0);
   add(g, new THREE.SphereGeometry(0.2, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), mstd(pick(['#5a3b22', '#2b1d12', '#c9973f', '#8a4b22'])), 0, 1.62, -0.01);
@@ -5032,6 +5049,7 @@ function updateSpeedFX(dt, active) {
 /* caméra : champ qui s'élargit, vibrations, coups de mer */
 function applyCamFX(dt) {
   const m = G.mission;
+  if (typeof FISH !== 'undefined' && FISH.on) { const f = FISH.zoom ? 16 : 58; if (Math.abs(camera.fov - f) > 0.05) { camera.fov += (f - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); } return; }
   const cinema = G.state === 'play' && G.cam.mode !== 1 && !(m && m.def.id === 'night');
   if (cinema) {
     const fov = 58 + 11 * FX.sf;
@@ -5423,24 +5441,32 @@ function fishStroll() {
   const p = FISH.men[0].mesh.position; FISH.wh = fishOnDock(p.x, p.z) ? 270 : FISH.wh;
   fishSetUI();
 }
+function fishJump() {
+  if (FISH.ph !== 'stroll' || (FISH.jy || 0) > 0.02) return;
+  FISH.jv = 5.4; FISH.jy = 0.001; Snd.tone(330, 0.08, 'triangle', 0.05, 160);
+}
 function fishStrollStep(dt) {
   const k = G.keys, men = FISH.men, w = men[0].mesh, p = w.position;
   const fw = (k.ArrowUp ? 1 : 0) - (k.ArrowDown ? 0.6 : 0), tr = (k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0);
+  const run = (k.Space || FISH.runBtn) && G.rt - (FISH.spaceDown || 0) > 0.3 && fw > 0;
+  FISH.running = run;
   FISH.wh = norm360(FISH.wh + tr * 150 * dt);
-  const sp = 3.4 * fw * dt, nx = p.x + hx(FISH.wh) * sp, nz = p.z + hz(FISH.wh) * sp;
+  // saut : petite parabole
+  if (FISH.jy > 0) { FISH.jy += FISH.jv * dt; FISH.jv -= 17 * dt; if (FISH.jy <= 0) { FISH.jy = 0; FISH.jv = 0; Snd.tone(110, 0.06, 'sine', 0.08); } }
+  const sp = (run ? 7.2 : 3.4) * fw * dt, nx = p.x + hx(FISH.wh) * sp, nz = p.z + hz(FISH.wh) * sp;
   let moved = false;
   if (fw && fishWalkable(nx, nz)) { p.x = nx; p.z = nz; moved = true; }
   else if (fw && fishWalkable(nx, p.z)) { p.x = nx; moved = true; }
   else if (fw && fishWalkable(p.x, nz)) { p.z = nz; moved = true; }
   w.rotation.y = Math.atan2(hx(FISH.wh), hz(FISH.wh));
-  p.y = fishGroundY(p.x, p.z) + (moved ? Math.abs(Math.sin(G.rt * 9)) * 0.07 : 0);
+  p.y = fishGroundY(p.x, p.z) + (FISH.jy || 0) + (moved && !(FISH.jy > 0) ? Math.abs(Math.sin(G.rt * (run ? 15 : 9))) * (run ? 0.1 : 0.07) : 0);
   const tl = FISH.trail, last = tl[tl.length - 1];
   if (!last || dist(last.x, last.z, p.x, p.z) > 0.3) { tl.push({ x: p.x, z: p.z }); if (tl.length > 60) tl.shift(); }
   // les copains suivent
   men.slice(1).forEach((f, i) => {
     const q = f.mesh.position, tg = tl[Math.max(0, tl.length - 1 - (i + 1) * 6)]; if (!tg) return;
     const dx = tg.x - q.x, dz = tg.z - q.z, d = Math.hypot(dx, dz);
-    if (d > 0.4) { const s = Math.min(d - 0.3, 3.8 * dt); q.x += dx / d * s; q.z += dz / d * s; f.mesh.rotation.y = Math.atan2(dx, dz); q.y = fishGroundY(q.x, q.z) + Math.abs(Math.sin(G.rt * 9 + i)) * 0.06; }
+    if (d > 0.4) { const s = Math.min(d - 0.3, (run ? 7.8 : 3.8) * dt); q.x += dx / d * s; q.z += dz / d * s; f.mesh.rotation.y = Math.atan2(dx, dz); q.y = fishGroundY(q.x, q.z) + Math.abs(Math.sin(G.rt * 9 + i)) * 0.06; }
   });
   // le feu crépite quand on s'en approche
   if (dist(p.x, p.z, FCAMP.x, FCAMP.z) < 9 && Math.random() < dt * 6) Snd.tone(rand(1800, 3200), 0.02, 'square', 0.012);
@@ -5459,7 +5485,7 @@ function fishLand(m) {
   const dz = FISH.dz, Y = 0.85;
   const spots = [{ x: -1103, z: 450 + dz * 1.0, ry: dz > 0 ? 0 : Math.PI }, { x: -1090.6, z: 450 - dz * 3, ry: Math.PI / 2 }, { x: -1106.5, z: 450 + dz * 0.6, ry: dz > 0 ? 0.5 : Math.PI - 0.5 }];
   FISH.men = P.mesh.userData.crew.map((c, i) => {
-    c.getWorldPosition(_fv); const s = makeScout(); s.position.copy(_fv); s.rotation.y = -P.h * D2R + Math.PI; scene.add(s); c.visible = false;
+    c.getWorldPosition(_fv); const s = makeScout(undefined, undefined, false); s.position.copy(_fv); s.rotation.y = -P.h * D2R + Math.PI; scene.add(s); c.visible = false;
     const land = { x: clamp(P.x + (i - 1) * 2, -1124, -1095), z: 450 + (P.z > 450 ? 0.7 : -0.7) };
     return { mesh: s, from: _fv.clone(), land, spot: spots[i], t: -i * 0.35 };
   });
@@ -5481,7 +5507,7 @@ function fishEnd() {
   for (const w of FISH.men) scene.remove(w.mesh);
   FISH.men = [];
   for (const k of ['bob', 'line', 'fishMesh', 'ripple']) if (FISH[k]) { scene.remove(FISH[k]); FISH[k] = null; }
-  FISH.rod = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.after = null; FISH.spot = null; campClose(false);
+  FISH.rod = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.zoom = false; FISH.after = null; FISH.spot = null; campClose(false);
   if (P.mesh) P.mesh.userData.crew.forEach(c => c.visible = true);
   P.locked = false;
   if (FISH.sail && P.boat.kind === 'sail') setSail(true, true);
@@ -5514,15 +5540,17 @@ function fishRipple(x, z, big) { const r = FISH.ripple; r.position.set(x, 0.12, 
 /* ---------- interface ---------- */
 function fishSetUI() {
   const b = $('fishMain'), ph = FISH.ph, lab = {
-    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : /^msg/.test(FISH.spot || '') ? '🔎 Lire le message' : /^dig/.test(FISH.spot || '') ? '⛏ Creuser' : '🎣 Pêcher', code: '✔ Valider', codeok: '👍 Continuer',
+    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : FISH.spot === 'tower' ? '🪜 Monter dans la tour' : /^msg/.test(FISH.spot || '') ? '🔎 Lire le message' : /^dig/.test(FISH.spot || '') ? '⛏ Creuser' : '🎣 Pêcher', code: '✔ Valider', codeok: '👍 Continuer', climb: '🪜 …', descend: '🪜 …', towertop: '⬇ Descendre',
     fire: CF.step === 'strike' ? '✨ Frotter' : CF.step === 'blow' ? '💨 Souffler' : '🔥 …', build: '🪢 Serrer'
   }[ph] || '🎣';
-  b.textContent = lab; b.disabled = ['jump', 'walk', 'back', 'cast'].includes(ph) || (ph === 'stroll' && !FISH.nearDock && !FISH.spot) || (ph === 'fire' && CF.step === 'prep');
-  $('fishWalk').classList.toggle('hidden', ph !== 'idle');
+  b.textContent = lab; b.disabled = ['jump', 'walk', 'back', 'cast', 'climb', 'descend'].includes(ph) || (ph === 'stroll' && !FISH.nearDock && !FISH.spot) || (ph === 'fire' && CF.step === 'prep');
+  $('fishWalk').classList.toggle('hidden', ph !== 'idle' && ph !== 'stroll'); $('fishWalk').textContent = ph === 'stroll' ? '🦘' : '🚶'; $('fishWalk').title = ph === 'stroll' ? 'Sauter (maintenir pour courir)' : 'Se promener sur l\'île';
+  $('fishZoom').classList.toggle('hidden', !(ph === 'towertop' && Save.d.relic && Save.d.relic.found && Save.d.relic.found.longuevue));
+  $('fishZoom').classList.toggle('on', !!FISH.zoom);
   b.classList.toggle('bite', ph === 'bite'); b.classList.toggle('reel', ph === 'fight');
   $('fishPow').classList.toggle('hidden', ph !== 'aim');
   $('fishBar').classList.toggle('hidden', ph !== 'fight');
-  $('fishBack').disabled = ['jump', 'walk', 'back', 'fight', 'fire', 'build', 'code', 'codeok'].includes(ph) || (ph === 'stroll' && !FISH.nearDock);
+  $('fishBack').disabled = ['jump', 'walk', 'back', 'fight', 'fire', 'build', 'code', 'codeok', 'climb', 'descend', 'towertop'].includes(ph) || (ph === 'stroll' && !FISH.nearDock);
   b.classList.toggle('reel', ph === 'fight' || (ph === 'fire' && CF.step === 'blow'));
   const d = fishSave(), ist = isleStars(); $('fishScore').textContent = `🐟 ${Object.keys(d.c).length}/${FISHES.length} · ⭐ ${ist}/${isleStarsMax()} · ${islePts()} pts`;
   if (FISH.st0 != null && ist > FISH.st0) toast('⭐ Nouvelle étoile de l\'île !', 'good', `${ist}/${isleStarsMax()} étoiles de l'Île au Poisson`, 3000);
@@ -5542,7 +5570,8 @@ function fishPress() {
     case 'build': campBuildTap(); return;
     case 'code': codeCheck(); return;
     case 'codeok': campClose(); return;
-    case 'stroll': if (/^msg:/.test(FISH.spot || '')) return codeOpen(FISH.spot.slice(4)); if (/^dig:/.test(FISH.spot || '')) return codeDig(FISH.spot.slice(4)); if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock) return; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
+    case 'towertop': towerDescend(); return;
+    case 'stroll': if (/^msg:/.test(FISH.spot || '')) return codeOpen(FISH.spot.slice(4)); if (/^dig:/.test(FISH.spot || '')) return codeDig(FISH.spot.slice(4)); if (FISH.spot === 'tower') return towerClimb(); if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock) return; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
     default: return;
   }
   fishSetUI();
@@ -5713,6 +5742,7 @@ function fishUpdate(dt) {
   if (r && r.material.opacity > 0) { r.userData.t += dt; const s = 1 + r.userData.t * (r.userData.big ? 9 : 5); r.scale.set(s, s, 1); r.material.opacity = Math.max(0, 0.9 - r.userData.t * 1.1); }
 }
 function fishCamera(dt, snap) {
+  if (['climb', 'towertop', 'descend'].includes(FISH.ph)) return towerCamera(dt, snap);
   const dz = FISH.dz || 1, back = FISH.ph === 'jump' || FISH.ph === 'back';
   const k = snap ? 1 : 1 - Math.exp(-dt * (back ? 2 : 3));
   const st = ['stroll', 'fire', 'build', 'code', 'codeok'].includes(FISH.ph) && FISH.men[0], sp = st && st.mesh.position;
@@ -5743,7 +5773,10 @@ function bindFishing() {
   b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
   b.addEventListener('click', e => e.preventDefault());
   $('fishBack').onclick = () => { Snd.click(); fishLeave(); };
-  $('fishWalk').onclick = () => { Snd.click(); if (FISH.ph === 'idle') fishStroll(); };
+  $('fishWalk').onclick = () => { if (FISH.ph === 'idle') { Snd.click(); fishStroll(); } };
+  $('fishWalk').addEventListener('pointerdown', e => { if (FISH.ph !== 'stroll') return; e.preventDefault(); fishJump(); FISH.runBtn = true; FISH.spaceDown = G.rt; });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('fishWalk').addEventListener(ev, () => { FISH.runBtn = false; });
+  $('fishZoom').onclick = () => { Snd.click(); FISH.zoom = !FISH.zoom; fishSetUI(); };
   $('fishColBtn').onclick = () => { Snd.click(); openFishCol(); };
   $('fishCard').onclick = () => { if (FISH.ph === 'card') fishPress(); };
   $('fishColClose').onclick = () => { Snd.click(); closeFishCol(); };
@@ -5752,6 +5785,7 @@ function bindFishing() {
 /* touches pendant la pêche : renvoie true si la touche est prise */
 function fishKey(k, e) {
   if (!FISH.on) return false;
+  if (k === ' ' && FISH.ph === 'stroll') { if (!(e && e.repeat)) { fishJump(); FISH.spaceDown = G.rt; } return true; }
   if (k === 'e' || k === ' ') { if (e && e.repeat) return true; if (FISH.ph !== 'fight' && !(FISH.ph === 'fire' && CF.step === 'blow')) fishPress(); return true; }
   return ['b', 'v', 't', 'c', 'x', 'k', 'n', 'f'].includes(k);
 }
@@ -5815,7 +5849,10 @@ function campBuild(id, anim) {
     for (const b of [-1, 1]) fishPole(g, [-s, P + 1.0, b * s], [s, P + 1.0, b * s], 0.06);   // garde-corps
     for (const a of [-0.35, 0.35]) fishPole(g, [s + 1.6, 0, a], [s, P + 0.1, a], 0.06);         // échelle
     for (let k = 1; k < 8; k++) { const t = k / 8; fishPole(g, [s + 1.6 * (1 - t), P * t, -0.35], [s + 1.6 * (1 - t), P * t, 0.35], 0.04); }
-    const f = makeFlag(crewFlagTex(), 1.2, 0.65); f.position.set(-s, H - 0.4, -s); g.add(f);
+    // mât au sommet de la tour, avec le grand fanion de l'équipage
+    fishPole(g, [-s, H - 0.6, -s], [-s, H + 3.2, -s], 0.06, mstd('#e8e0d0'));
+    const f = makeFlag(crewFlagTex(), 2.3, 1.2); f.position.set(-s, H + 2.5, -s); g.add(f);
+    CAMP.tower = { x: tx, z: tz, foot: { x: tx + s + 1.6, z: tz }, top: { x: tx + s, y: 2.06 + P + 0.17, z: tz }, deck: { x: tx, y: 2.06 + P + 0.17, z: tz } };
     FISH.obs.push({ x: tx, z: tz, r: 2.3 }, { x: tx + s + 1.6, z: tz, r: 0.6 });
   }
   if (anim) { g.scale.setScalar(0.01); CAMP.pop = { g, t: 0 }; }
@@ -6007,15 +6044,57 @@ function campBuildDraw() {
   $('ibTxt').innerHTML = 'Serre la corde quand le repère passe dans la zone verte';
 }
 
+/* =========================================================
+   3) MONTER DANS LA TOUR DE GUET
+   ========================================================= */
+function towerClimb() {
+  const T = CAMP.tower, m = FISH.men[0].mesh;
+  FISH.ph = 'climb'; FISH.tT = 0; FISH.tFrom = m.position.clone(); FISH.tilt = -0.02; FISH.zoom = false;
+  FISH.wh = 270; fishSetUI();
+}
+function towerDescend() { FISH.ph = 'descend'; FISH.tT = 0; FISH.zoom = false; fishSetUI(); }
+function towerStep(dt) {
+  const T = CAMP.tower, m = FISH.men[0].mesh, p = m.position, ph = FISH.ph; FISH.tT += dt;
+  const lad = (k) => { p.set(T.foot.x + (T.top.x - T.foot.x) * k, fishGroundY(T.foot.x, T.foot.z) + (T.top.y - 2.06) * k, T.foot.z); m.rotation.y = -Math.PI / 2; };
+  if (ph === 'climb') {
+    if (FISH.tT < 0.5) { const k = FISH.tT / 0.5; p.x = FISH.tFrom.x + (T.foot.x + 0.4 - FISH.tFrom.x) * k; p.z = FISH.tFrom.z + (T.foot.z - FISH.tFrom.z) * k; }
+    else if (FISH.tT < 2.6) { lad((FISH.tT - 0.5) / 2.1); if (Math.random() < dt * 5) Snd.tone(rand(180, 240), 0.04, 'triangle', 0.04); }
+    else if (FISH.tT < 3.2) { const k = (FISH.tT - 2.6) / 0.6; p.set(T.top.x + (T.deck.x - T.top.x) * k, T.deck.y, T.deck.z); }
+    else { FISH.ph = 'towertop'; p.set(T.deck.x, T.deck.y, T.deck.z); Snd.gull && Snd.gull(); fishSetUI(); fishMsg('🏴 Vue imprenable sur la baie ! (← → pour regarder autour)', 3000); }
+  } else if (ph === 'towertop') {
+    const k = G.keys; FISH.wh = norm360(FISH.wh + ((k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0)) * 70 * dt);
+    FISH.tilt = clamp(FISH.tilt + ((k.ArrowUp ? 1 : 0) - (k.ArrowDown ? 1 : 0)) * 0.6 * dt, -0.6, 0.3);
+    m.rotation.y = Math.atan2(hx(FISH.wh), hz(FISH.wh));
+  } else if (ph === 'descend') {
+    if (FISH.tT < 0.5) { const k = FISH.tT / 0.5; p.set(T.deck.x + (T.top.x - T.deck.x) * k, T.deck.y, T.deck.z); }
+    else if (FISH.tT < 2.4) lad(1 - (FISH.tT - 0.5) / 1.9);
+    else { p.set(T.foot.x + 1.2, fishGroundY(T.foot.x + 1.2, T.foot.z), T.foot.z); FISH.ph = 'stroll'; FISH.wh = 90; FISH.spot = null; fishSetUI(); }
+  }
+}
+function towerCamera(dt, snap) {
+  const m = FISH.men[0].mesh.position, k = snap ? 1 : 1 - Math.exp(-dt * 3);
+  if (FISH.ph === 'towertop') {
+    _v.set(m.x - hx(FISH.wh) * 3.6, m.y + 2.4, m.z - hz(FISH.wh) * 3.6);
+    camera.position.lerp(_v, k);
+    const L = new THREE.Vector3(m.x + hx(FISH.wh) * 60, m.y + 1.2 + FISH.tilt * 60, m.z + hz(FISH.wh) * 60);
+    FISH.look = FISH.look || L.clone(); FISH.look.lerp(L, k); camera.up.set(0, 1, 0); camera.lookAt(FISH.look);
+  } else {   // pendant la montée / descente : on regarde la tour de côté
+    const T = CAMP.tower; _v.set(T.x + 9, m.y + 2.5, T.z + 7); camera.position.lerp(_v, k);
+    const L = new THREE.Vector3(m.x, m.y + 1, m.z); FISH.look = FISH.look || L.clone(); FISH.look.lerp(L, k); camera.up.set(0, 1, 0); camera.lookAt(FISH.look);
+  }
+}
+
 /* ---------- branchements avec la balade ---------- */
 function campSpot() {
   const p = FISH.men[0].mesh.position;
   if (!CAMP.lit && dist(p.x, p.z, FCAMP.x, FCAMP.z) < 6.5) return 'fire';
   if (campNextProj() && dist(p.x, p.z, CHANTIER.x, CHANTIER.z) < 4.5) return 'build';
+  if (CAMP.tower && dist(p.x, p.z, CAMP.tower.foot.x, CAMP.tower.foot.z) < 3.2) return 'tower';
   return codeSpot();
 }
 function campUpdate(dt) {
   if (CAMP.pop) { const P = CAMP.pop; P.t += dt; const k = clamp(P.t / 0.8, 0, 1), s = k < 1 ? 1 - Math.pow(1 - k, 3) * Math.cos(k * 9) : 1; P.g.scale.setScalar(Math.max(0.01, s)); if (k >= 1) CAMP.pop = null; }
+  if (FISH.ph === 'climb' || FISH.ph === 'towertop' || FISH.ph === 'descend') towerStep(dt);
   if (FISH.ph === 'fire') campFireStep(dt);
   else if (FISH.ph === 'build') campBuildStep(dt);
 }
@@ -6148,7 +6227,7 @@ function codeOpen(id) {
   $('ibHtml').innerHTML = `<div class="cdWhere">Trouvé sur ${esc(r.where)}</div>${enc}
     ${r.code === 'morse' ? '<button type="button" class="btn sec small" id="cdPlay">🔊 Écouter</button>' : ''}
     <div class="cdIn"><input id="cdAns" maxlength="40" placeholder="Écris le message décodé" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>
-    <div class="cdHelpRow"><button type="button" class="btn sec small" id="cdHelp">📓 Carnet de codes</button></div><div id="cdHelpBox" class="hidden"></div>`;
+    <div class="cdHelpRow"><button type="button" class="btn sec small" id="cdHelp">📓 Carnet de codes</button>${relicD().help[r.id] ? '' : '<div class="cdWarn">⚠️ Si tu l\'ouvres, la relique vaudra moitié moins de points.</div>'}</div><div id="cdHelpBox" class="hidden"></div>`;
   fishSetUI();
   setTimeout(() => { const i = $('cdAns'); if (i && !document.body.classList.contains('mob')) i.focus(); }, 50);
 }
@@ -6156,7 +6235,8 @@ function codeHelp() {
   const r = CD.r; if (!r) return;
   const box = $('cdHelpBox');
   if (!CD.help) { CD.help = true; relicSave().help[r.id] = true; Save.write(); }
-  box.innerHTML = `<div class="cdHelpT">📓 ${esc(CODES[r.code].n)} <i>(la relique vaudra moitié moins)</i></div>${codeHelpHTML(r.code)}`;
+  box.innerHTML = `<div class="cdHelpT">📓 ${esc(CODES[r.code].n)}</div>${codeHelpHTML(r.code)}`;
+  const w = document.querySelector('.cdWarn'); if (w) w.remove();
   box.classList.toggle('hidden');
 }
 function codePlay() {
