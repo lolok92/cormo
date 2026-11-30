@@ -93,7 +93,8 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 #scoreLine{display:flex;gap:12px;margin-top:8px;font-size:13px;font-weight:800}
 .mBtns{display:flex;gap:6px;margin-top:8px}.mBtns .btn{flex:1;min-width:0;padding-left:6px;padding-right:6px}body.mob .mBtns{margin-top:5px}body.mob .mBtns .btn{font-size:12px;padding:4px 6px}
 #scoreLine span{background:#ffffff18;border-radius:8px;padding:3px 8px}
-#mapWrap{position:absolute;top:12px;right:12px;padding:8px;width:216px}
+#mapWrap{position:absolute;top:12px;right:12px;padding:8px;width:216px;cursor:zoom-in}
+#mapWrap:hover{border-color:#ffd34d}
 body:not(.mob) #radio{left:auto;right:12px;bottom:auto;width:min(300px,calc(100vw - 360px))}
 body:not(.mob) #infoCard{left:auto;right:12px;bottom:auto;width:min(300px,calc(100vw - 360px));box-sizing:border-box}
 #minimap{width:200px;height:200px;border-radius:10px;display:block;background:#e9f4fb}
@@ -531,8 +532,30 @@ body.mob #mobBar{display:flex;flex-direction:column;gap:6px;position:absolute;to
 body.mob #mapWrap{display:none}
 body.mob #toolBtns{display:none}
 body.mob #toolBtns.open{display:flex;top:calc(8px + env(safe-area-inset-top));right:62px;width:min(250px,calc(100vw - 80px));background:rgba(11,37,69,.95);padding:8px;border-radius:14px;border:2px solid #ffffff30;z-index:4;box-shadow:0 10px 30px #0008}
-body.mob #toolBtns.open #menuBtn,body.mob #toolBtns.open .row:first-of-type{display:none}
+body.mob #toolBtns.open #menuBtn,body.mob #toolBtns.open > .row:first-of-type{display:none}
 body.mob #toolBtns .btn{font-size:14px;padding:9px 4px}
+/* petites fenêtres (ordinateur) : interface réduite, carnet repliable, commandes secondaires dans « ⋯ » */
+:root{--ui:1}
+body:not(.mob) #missionPanel,body:not(.mob) #toolBtns{scale:var(--ui);transform-origin:0 0}
+body:not(.mob) #mapWrap,body:not(.mob) #radio,body:not(.mob) #infoCard{scale:var(--ui);transform-origin:100% 0}
+body:not(.mob) #instruments{scale:var(--ui);transform-origin:100% 100%}
+body:not(.mob) #bottomCenter{scale:var(--ui);transform-origin:50% 100%}
+body:not(.mob) #topCenter{scale:var(--ui);transform-origin:50% 0}
+#toolMore{display:flex;flex-direction:column;gap:6px}
+#moreBtn{display:none;flex:0 0 42px!important;font-size:18px!important;line-height:1}
+body.short:not(.mob) #moreBtn{display:block}
+body.short:not(.mob) #toolMore{display:none}
+body.short:not(.mob) #toolBtns.moreOpen #toolMore{display:flex}
+body.short:not(.mob) #toolBtns.moreOpen #moreBtn{background:#ffd34d;color:#0b2545}
+body.short:not(.mob) #missionPanel h3{cursor:pointer;user-select:none}
+body.short:not(.mob) #missionPanel h3 #mTitle:after{content:" ▾";opacity:.7;font-size:12px}
+body.short:not(.mob) #missionPanel.folded h3 #mTitle:after{content:" ▸"}
+body.short:not(.mob) #missionPanel.folded #objList li:not(.cur){display:none}
+body.short:not(.mob) #missionPanel.folded #hubHint{display:none}
+body:not(.mob) #radio.compact .ava{display:none}
+body:not(.mob) #radio.compact .txt{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--rl,3);overflow:hidden;cursor:pointer}
+body:not(.mob) #radio.compact.full{z-index:30}
+body:not(.mob) #radio.compact.full .txt{-webkit-line-clamp:unset;display:block}
 /* carnet / mission : repliable */
 body.mob #missionPanel{top:calc(8px + env(safe-area-inset-top));left:8px;width:calc(100vw - 76px);max-width:340px;padding:6px 10px}
 body.mob #missionPanel h3{font-size:14.5px;margin:0;cursor:pointer;user-select:none}
@@ -618,7 +641,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div id="zoneBanner" class="panel hidden"></div>
     <div id="toasts"></div>
   </div>
-  <div id="mapWrap" class="panel">
+  <div id="mapWrap" class="panel" title="Ouvrir la carte marine (touche M)">
     <canvas id="minimap" width="400" height="400"></canvas>
     <div id="mapOff" class="hidden">📡 GPS et radar en panne<br>Navigue à l'estime&nbsp;!</div>
     <div class="mapInfo"><span id="mapScale">N ↑</span><span id="posInfo"></span></div>
@@ -626,10 +649,12 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   <div id="toolBtns">
     <button class="btn green" id="menuBtn" data-act="pause" title="Menu : fiches, carnet, profil, classement… (touche P ou Échap)">🏠 Menu<kbd>P</kbd></button>
     <div class="row"><button class="btn small" data-act="neutral" title="Couper les gaz (touche X)">⏹ Point mort<kbd>X</kbd></button><button class="btn small" data-act="action" title="Lancer le défi, alerter, récupérer… (touche E)">⚡ Action<kbd>E</kbd></button></div>
-    <div class="row"><button class="btn sec small" data-act="map" title="Carte marine (touche M)">🗺 Carte<kbd>M</kbd></button><button class="btn sec small" data-act="cam" title="Changer de vue (touche C)">🎥 Caméra<kbd>C</kbd></button></div>
-    <div class="row"><button class="btn sec small" data-act="warp" title="Accélérer le temps (touche T)"><span id="warpBtn">⏩ x1</span><kbd>T</kbd></button><button class="btn sec small" data-act="horn" title="Corne de brume (touche K)">📯 Corne<kbd>K</kbd></button></div>
-    <div class="row"><button class="btn small" data-act="fleet" id="fleetBtn" title="Choisir ton embarcation (touche B)">🚤 Flotte<kbd>B</kbd></button><button class="btn sec small" data-act="sail" id="sailBtn" title="Hisser / affaler les voiles (touche V)"><span id="sailTxt">⛵ Voiles</span><kbd>V</kbd></button></div>
-    <div class="row"><button class="btn sec small" data-act="sound" title="Couper / remettre le son (touche S)"><span id="soundBtn">🔊 Son</span><kbd>S</kbd></button></div>
+    <div class="row"><button class="btn sec small" data-act="map" title="Carte marine (touche M)">🗺 Carte<kbd>M</kbd></button><button class="btn sec small" data-act="sail" id="sailBtn" title="Hisser / affaler les voiles (touche V)"><span id="sailTxt">⛵ Voiles</span><kbd>V</kbd></button><button class="btn sec small" data-act="more" id="moreBtn" title="Autres commandes : caméra, temps, corne, flotte, son">⋯</button></div>
+    <div id="toolMore">
+      <div class="row"><button class="btn sec small" data-act="cam" title="Changer de vue (touche C)">🎥 Caméra<kbd>C</kbd></button><button class="btn sec small" data-act="warp" title="Accélérer le temps (touche T)"><span id="warpBtn">⏩ x1</span><kbd>T</kbd></button></div>
+      <div class="row"><button class="btn sec small" data-act="horn" title="Corne de brume (touche K)">📯 Corne<kbd>K</kbd></button><button class="btn small" data-act="fleet" id="fleetBtn" title="Choisir ton embarcation (touche B)">🚤 Flotte<kbd>B</kbd></button></div>
+      <div class="row"><button class="btn sec small" data-act="sound" title="Couper / remettre le son (touche S)"><span id="soundBtn">🔊 Son</span><kbd>S</kbd></button></div>
+    </div>
   </div>
   <div id="bottomCenter">
     <div id="prompt" class="hidden"></div>
@@ -694,7 +719,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="cloudLine"></div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v31</span></p>
+    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v36</span></p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -725,7 +750,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v31</span></div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v36</span></div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -2526,6 +2551,8 @@ function bindInput() {
     if (a === 'map') onKey('m'); if (a === 'cam') onKey('c'); if (a === 'warp') onKey('t'); if (a === 'horn') onKey('k');
     if (a === 'pause') onKey('p'); if (a === 'sound') toggleSound();
     if (a === 'fleet') onKey('b'); if (a === 'sail') onKey('v');
+    if (a === 'more') { $('toolBtns').classList.toggle('moreOpen'); return; }
+    $('toolBtns').classList.remove('moreOpen');
     if (document.body.classList.contains('mob')) { $('toolBtns').classList.remove('open'); $('mobBar').querySelector('[data-m="more"]').classList.remove('on'); }
   }));
   $('mobBar').addEventListener('click', e => {
@@ -2535,13 +2562,20 @@ function bindInput() {
     if (m === 'map') onKey('m');
     if (m === 'more') { const o = $('toolBtns').classList.toggle('open'); b.classList.toggle('on', o); }
   });
-  $('missionPanel').querySelector('h3').addEventListener('click', () => { if (document.body.classList.contains('mob')) $('missionPanel').classList.toggle('collapsed'); });
+  $('missionPanel').querySelector('h3').addEventListener('click', () => { const bc = document.body.classList; if (bc.contains('mob')) $('missionPanel').classList.toggle('collapsed'); else if (bc.contains('short')) $('missionPanel').classList.toggle('folded'); });
   const mobCheck = () => {
     const w = innerWidth, h = innerHeight, mob = Math.min(w, h) <= 520 || w <= 700;
     const was = document.body.classList.contains('mob');
     document.body.classList.toggle('mob', mob); document.body.classList.toggle('land', mob && w > h);
     if (mob && !was) $('missionPanel').classList.add('collapsed');
     if (!mob) { $('missionPanel').classList.remove('collapsed'); $('toolBtns').classList.remove('open'); }
+    // ordinateur : l'interface rétrécit avec la fenêtre ; fenêtre basse = carnet replié et commandes secondaires rangées
+    const ui = mob ? 1 : clamp(Math.min(h / 720, w / 1400), 0.75, 1);
+    document.documentElement.style.setProperty('--ui', ui.toFixed(3));
+    const short = !mob && h < 760, wasShort = document.body.classList.contains('short');
+    document.body.classList.toggle('short', short);
+    if (short && !wasShort) $('missionPanel').classList.add('folded');
+    if (!short) { $('missionPanel').classList.remove('folded'); $('toolBtns').classList.remove('moreOpen'); }
   };
   mobCheck(); addEventListener('resize', mobCheck);
   // ordinateur : le bloc des boutons se place juste sous le carnet de bord (à gauche), sans chevaucher la radio
@@ -2551,7 +2585,7 @@ function bindInput() {
     const r = mp.getBoundingClientRect(); tb.style.top = Math.round(r.bottom + 8) + 'px';
     const tbr = tb.getBoundingClientRect(), limit = innerHeight - 8;
     const over = tbr.bottom - limit;
-    if (over > 0) { const h = Math.max(110, ol.getBoundingClientRect().height - over); ol.style.maxHeight = h + 'px'; ol.classList.add('squeeze'); }
+    if (over > 0) { const ui = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui')) || 1, h = Math.max(60, (ol.getBoundingClientRect().height - over) / ui); ol.style.maxHeight = h + 'px'; ol.classList.add('squeeze'); }
     else if (ol.classList.contains('squeeze') && ol.scrollHeight <= ol.clientHeight + 1 - over) { ol.style.maxHeight = ''; ol.classList.remove('squeeze'); }
   };
   // à droite, sous la carte : la radio de Yann puis la fiche de la bouée proche
@@ -2559,11 +2593,25 @@ function bindInput() {
     const rd = $('radio'), ic = $('infoCard');
     if (document.body.classList.contains('mob')) { rd.style.top = ''; ic.style.top = ''; return; }
     let y = $('mapWrap').getBoundingClientRect().bottom + 8;
-    if (rd.offsetParent && !rd.classList.contains('hidden')) { rd.style.top = Math.round(y) + 'px'; y = rd.getBoundingClientRect().bottom + 8; }
+    const wx = $('wxLine'), floor = Math.min($('instruments').getBoundingClientRect().top, wx.offsetParent && !wx.classList.contains('hidden') ? wx.getBoundingClientRect().top : 1e9) - 8;
+    if (rd.offsetParent && !rd.classList.contains('hidden')) {
+      rd.style.top = Math.round(y) + 'px';
+      // pas la place au-dessus des instruments : message compact (clic pour tout lire)
+      if (!rd.classList.contains('compact') && rd.getBoundingClientRect().bottom > floor) rd.classList.add('compact');
+      if (rd.classList.contains('compact') && !rd.classList.contains('full')) {
+        const ui = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui')) || 1, tx = $('rTxt');
+        const lh = 13 * 1.3 * ui, extra = rd.getBoundingClientRect().height - tx.getBoundingClientRect().height;
+        rd.style.setProperty('--rl', Math.max(2, Math.min(6, Math.floor((floor - y - extra) / lh))));
+      }
+      y = rd.getBoundingClientRect().bottom + 8;
+    }
     ic.style.top = Math.round(y) + 'px';
+    ic.style.visibility = ic.getBoundingClientRect().bottom > floor + 8 && !ic.classList.contains('hidden') ? 'hidden' : '';
   };
+  window.hudLayout = () => { leftLayout(); rightLayout(); };
   setInterval(() => { leftLayout(); rightLayout(); }, 120); addEventListener('resize', leftLayout); addEventListener('orientationchange', () => setTimeout(mobCheck, 200));
   $('prompt').addEventListener('click', () => { Snd.init(); onKey('e'); });
+  $('mapWrap').addEventListener('click', () => { Snd.init(); onKey('m'); });
   $('gear').addEventListener('click', () => onKey('x'));
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) $('touch').classList.add('on');
 }
@@ -8266,7 +8314,7 @@ function radioNext() {
   Radio.cur = it; Radio.t = 0;
   Radio.dur = clamp(it.t.replace(/<[^>]+>/g, '').length / 15, 3.5, 13);
   $('rTxt').innerHTML = it.t; $('rProg').style.width = '0';
-  $('radio').classList.remove('hidden');
+  $('radio').classList.remove('hidden', 'compact', 'full'); window.hudLayout?.();
   Snd.tone(1500, 0.05, 'square', 0.025); Snd.tone(1100, 0.05, 'square', 0.02, 0, 0.07);
 }
 function radioUpdate(rdt) {
@@ -8529,7 +8577,7 @@ function bindUI() {
   $('pAbort').onclick = () => { closePause(); resumeHub(); };
   $('pLessons').onclick = () => openLessons();
   $('chartClose').onclick = () => $('chart').classList.add('hidden');
-  $('radio').onclick = () => radioNext();
+  $('radio').onclick = e => { const rd = $('radio'); if (rd.classList.contains('compact') && !rd.classList.contains('full') && e.target.closest('#rTxt')) { rd.classList.add('full'); Radio.t = Math.min(Radio.t, Radio.dur * 0.3); return; } radioNext(); };
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       if (!$('lessons').classList.contains('hidden')) { $('lessons').classList.add('hidden'); e.stopPropagation(); }
