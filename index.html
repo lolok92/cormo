@@ -151,6 +151,32 @@ body.fishing #targetInfo,body.fishing #sky,body.fishing #prompt{display:none!imp
 .ibItem span{font-size:20px}.ibItem:disabled{opacity:.35;cursor:default}
 #ibTxt{text-align:center;font-size:13px;font-weight:700;color:#6b5a35;margin-top:5px;min-height:16px}
 body.mob #isleBox{padding:6px 8px}body.mob .ibItem{font-size:12px;padding:4px 7px}
+#isleBox.code #ibCv{display:none}#isleBox:not(.code) #ibHtml{display:none}
+#ibHtml{max-height:min(52vh,420px);overflow:auto;text-align:center}
+.cdWhere{font-size:12px;color:#6b5a35;font-style:italic;margin:2px 0 6px}
+.cdMsg{font-family:monospace;font-weight:800;font-size:19px;letter-spacing:1px;color:var(--navy);background:#fff;border:2px dashed var(--sand2);border-radius:10px;padding:10px;line-height:1.5;word-spacing:4px;white-space:pre-wrap}
+.cdMsg.morse{font-size:22px;letter-spacing:2px}
+.pigMsg{background:#fff;border:2px dashed var(--sand2);border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.pigW{display:inline-flex;gap:3px}
+.cdIn{margin-top:8px}.cdIn input{font:inherit;font-weight:800;font-size:17px;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:2px solid var(--rope);background:#fff;color:var(--ink);text-transform:uppercase;text-align:center}
+.cdIn input.bad{animation:cdShake .4s}@keyframes cdShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cdHelpRow{margin-top:6px}#cdPlay{margin-top:6px}
+#cdHelpBox{margin-top:8px;background:#fff;border-radius:10px;padding:8px;font-size:13px;text-align:left}#cdHelpBox p{margin:4px 0}
+.cdHelpT{font-weight:800;color:var(--navy);margin-bottom:4px}.cdHelpT i{font-weight:600;color:#b0451e;font-size:12px}
+.cdGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:3px 8px;font-family:monospace}.cdGrid b{color:var(--navy)}
+.cdGrid.pig span{display:flex;align-items:center;gap:4px}
+.cdRow{display:flex;flex-wrap:wrap;gap:3px;font-family:monospace}.cdRow span{display:flex;flex-direction:column;align-items:center;border:1px solid var(--sand2);border-radius:5px;padding:1px 4px;min-width:16px}.cdRow b{color:#b0451e}.cdRow.big span{font-size:18px;padding:3px 10px}
+.cdPoly{border-collapse:collapse;margin:4px auto;font-family:monospace}.cdPoly td,.cdPoly th{border:1px solid var(--sand2);padding:3px 7px;text-align:center}.cdPoly th{color:#b0451e;background:#f8f1df}
+.cdOk{font-weight:800;color:var(--good);margin-top:6px}.cdPlain{font-family:Fredoka;font-size:24px;color:var(--navy);margin:6px 0}
+#chat{z-index:46}#chat .paper{width:min(620px,96vw);max-height:94vh;display:flex;flex-direction:column;padding:18px 20px}
+.chRules{font-size:12.5px;color:#6b5a35;background:#f8f1df;border-radius:8px;padding:6px 9px;margin:4px 0 8px;line-height:1.4}
+#chatList{flex:1;min-height:180px;max-height:52vh;overflow:auto;background:#fff;border:2px solid var(--sand2);border-radius:12px;padding:6px;margin-bottom:8px}
+.chMsg{display:flex;gap:7px;align-items:flex-start;padding:5px 4px;border-bottom:1px solid #0001}.chMsg svg{flex:none;margin-top:2px}
+.chMsg.me{background:#fff8dc;border-radius:8px}
+.chB{flex:1;min-width:0}.chH{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.chH b{font-family:Fredoka;color:var(--navy);font-size:14px}.chH span{font-size:11px;color:#8a7a55}
+.chT{font-size:14.5px;line-height:1.35;word-wrap:break-word;overflow-wrap:anywhere;color:var(--ink)}
+.chA{display:flex;gap:2px;flex:none}.chA button{border:0;background:none;cursor:pointer;font-size:14px;opacity:.45;padding:2px 4px;border-radius:6px;color:var(--ink)}.chA button:hover{opacity:1;background:#0001}
+.chA button.arm{opacity:1;background:#ffd34d}.chA button.adm{opacity:.8;color:#b0451e}
+.chatOpen{position:relative}.chatOpen[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;background:#d64545;color:#fff;font-size:11px;font-weight:800;border-radius:9px;padding:1px 6px;line-height:1.4}
 #fishCol{z-index:45}#fishCol .paper{width:min(760px,96vw);max-height:94vh;overflow:auto;padding:20px 22px}
 .fcHead{font-weight:700;margin-bottom:10px}.fcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .fcCell{background:#fff;border:2px solid var(--sand2);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
@@ -213,7 +239,7 @@ body.mob #fishMain{min-width:150px;font-size:17px;padding:9px 14px}body.mob #fis
 .lbTable td.rk{width:34px;text-align:center;font-weight:800}
 .lbTable td.nm{font-weight:800;display:flex;align-items:center;gap:6px}.lbTable td.nm i{font-weight:600;opacity:.7;font-size:12px}
 .lbTable td.cw{color:#6b5a35;font-size:12.5px}
-.lbTable td.sc{text-align:right;font-weight:800;white-space:nowrap}
+.lbTable td.sc{text-align:right;font-weight:800;white-space:nowrap}.lbTable td.st{text-align:right;white-space:nowrap;color:#b88400;font-weight:800}
 .lbTable tr.me{background:#ffd34d55}
 .lbMine{margin:4px 0 8px;font-size:14px}
 .lbNote{font-size:13px;color:#6b5a35;margin:8px 0}
@@ -596,7 +622,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div id="targetInfo" class="panel hidden"></div>
     <div id="sky" class="hidden"><div class="cloud" id="skyBox"></div></div>
     <div id="fishUI" class="hidden">
-      <div id="isleBox" class="hidden"><div class="ibHead"><b id="ibTitle"></b><button type="button" id="ibClose" title="Arrêter">✕</button></div><canvas id="ibCv" width="420" height="210"></canvas><div id="ibItems"></div><div id="ibTxt"></div></div>
+      <div id="isleBox" class="hidden"><div class="ibHead"><b id="ibTitle"></b><button type="button" id="ibClose" title="Arrêter">✕</button></div><canvas id="ibCv" width="420" height="210"></canvas><div id="ibHtml"></div><div id="ibItems"></div><div id="ibTxt"></div></div>
       <div id="fishCard" class="hidden"></div>
       <div id="fishMsg"></div>
       <div id="fishPow" class="hidden"><i></i></div>
@@ -656,7 +682,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
       <span>🖱️ Tout le reste avec les boutons à droite de l'écran, ou leurs raccourcis : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd> menu · <kbd>1</kbd>–<kbd>4</kbd> réponses</span>
     </div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
-    <div class="smallRow"><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
+    <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
     <p class="credit">Crédit : Laurent Kennel</p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
@@ -673,6 +699,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <button class="btn sec fishColOpen hidden" id="pFish">🎣 Ma collection</button>
     <button class="btn sec" id="btnSoundMenu">🔊 Son activé</button>
     <button class="btn sec" id="pLeader">🏆 Classement</button>
+    <button class="btn sec chatOpen">💬 Discussion</button>
     <button class="btn sec leaguesOpen">🏅 Ligues</button>
     <button class="btn sec kofiOpen">☕ Soutenir le jeu</button>
   </div>
@@ -770,6 +797,17 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   <h2>🏅 Invitation</h2>
   <p>On t'invite à rejoindre la ligue <b id="lgInvName"></b> pour comparer vos scores !</p>
   <div class="btnRow"><button class="btn sec" id="lgInvNo">Non merci</button><button class="btn green" id="lgInvYes">Rejoindre la ligue</button></div>
+</div></div>
+<!-- DISCUSSION -->
+<div id="chat" class="overlay dim hidden"><div class="paper">
+  <h2>💬 Discussion</h2>
+  <div class="chRules">⚓ Sois sympa et poli. 🔒 Ne donne jamais d'infos perso (nom de famille, adresse, téléphone, école). ⚑ Signale ce qui ne va pas.</div>
+  <div id="chatOff" class="lbNote hidden"></div>
+  <div id="chatList"></div>
+  <div id="chatForm" class="lgForm"><input id="chatIn" maxlength="200" placeholder="Écris un message…" autocomplete="off"><button type="button" class="btn green small" id="chatSend">Envoyer</button></div>
+  <div id="chatAdm" class="lgForm hidden"><input id="chatAdmPass" type="password" placeholder="Mot de passe modérateur" autocomplete="off"><button type="button" class="btn sec small" id="chatAdmGo">OK</button></div>
+  <div class="plotMsg" id="chatMsg"></div>
+  <div class="btnRow"><button type="button" class="btn sec" id="chatClose">Fermer ✕</button></div>
 </div></div>
 <!-- COLLECTION DE PÊCHE -->
 <div id="fishCol" class="overlay dim hidden"><div class="paper">
@@ -4110,6 +4148,7 @@ function updateSplash(dt) {
    CLASSEMENT : records locaux + classement partagé (Supabase)
    ========================================================= */
 const LB_MODES = [
+  { id: 'general', icon: '🏆', label: 'Général', unit: 'pts' },
   { id: 'arcade', icon: '⚡', label: 'Arcade', unit: 'pts' },
   { id: 'etoiles', icon: '⭐', label: 'Étoiles', unit: '★' },
   { id: 'crews', icon: '🚩', label: 'Équipages', unit: '★' },
@@ -4164,16 +4203,35 @@ function starStr(z) {
   const s = Math.min(3, Save.d.stars[z.def.id] || 0);
   return '★'.repeat(s) + '☆'.repeat(3 - s) + (z.def.sailOK ? `<span class="sailStar${hasSailStar(z.def.id) ? ' on' : ''}" title="Étoile voile : épreuve faite entièrement à la voile">⛵</span>` : '');
 }
-function lbTotalStars() { return starsTotal(); }
+/* ---------- étoiles de l'île au Poisson ----------
+   feu allumé ★ · chaque construction ★ · pêche : 5, 10 et 20 espèces ★ · chaque relique ★ */
+function isleStarsMax() { return 13; }
+function isleStars() {
+  const c = Save.d.camp, f = Save.d.fish, r = Save.d.relic;
+  const sp = f ? Object.keys(f.c || {}).length : 0;
+  return (c && c.fires ? 1 : 0) + (c ? (c.built || []).length : 0) + (sp >= 5 ? 1 : 0) + (sp >= 10 ? 1 : 0) + (sp >= 20 ? 1 : 0) + (r ? Object.keys(r.found || {}).length : 0);
+}
+/* ---------- totaux généraux : défis + île ---------- */
+function genStars() { return starsTotal() + isleStars(); }
+function genStarsMax() { return starsMax() + isleStarsMax(); }
+function missionPts() { return ZONES.reduce((a, z) => a + Math.max(0, Save.d.best[z.def.id] || 0), 0); }
+function genPts() { return missionPts() + (typeof islePts === 'function' ? islePts() : 0); }
+function lbTotalStars() { return genStars(); }
+/* envoie au classement ce qui a progressé (étoiles, points généraux, points de l'île) */
+function lbSync() {
+  const st = genStars(), pts = genPts(), ip = typeof islePts === 'function' ? islePts() : 0;
+  if (st > (Save.d.lbStars || 0)) { Save.d.lbStars = st; Save.write(); lbPost('etoiles', st); }
+  if (pts > (Save.d.lbGen || 0)) { Save.d.lbGen = pts; Save.write(); lbPost('general', pts); }
+  if (ip > ((Save.d.lbLocal || {}).peche || 0)) lbPost('peche', ip);
+}
 /* appelé à la fin de chaque défi */
 function lbAfterMission(m) {
   if (m.def.id === 'arcade') lbPost('arcade', m.score);
-  const st = lbTotalStars();
-  if (st > (Save.d.lbStars || 0)) { Save.d.lbStars = st; Save.write(); lbPost('etoiles', st); }
+  lbSync();
 }
 
 /* ---------- écran du classement ---------- */
-let LB_TAB = 'arcade';
+let LB_TAB = 'general';
 function openLeader(tab) {
   Snd.init();
   if (tab) LB_TAB = tab;
@@ -4206,9 +4264,10 @@ function renderLeagueBar() {
 async function renderLeader() {
   const mode = LB_MODES.find(x => x.id === LB_TAB) || LB_MODES[0];
   renderLeagueBar();
-  $('lbTabs').innerHTML = LB_MODES.filter(x => !x.secret || Save.d.fish || Save.d.camp).map(x => `<button type="button" class="${x.id === mode.id ? 'on' : ''}" data-lb="${x.id}">${x.icon} ${x.label}</button>`).join('');
+  $('lbTabs').innerHTML = LB_MODES.filter(x => !x.secret || Save.d.fish || Save.d.camp || Save.d.relic).map(x => `<button type="button" class="${x.id === mode.id ? 'on' : ''}" data-lb="${x.id}">${x.icon} ${x.label}</button>`).join('');
   const L = Save.d.lbLocal || {};
-  const mine = mode.id === 'crews' || mode.id === 'groups' ? '' : `<div class="lbMine">Ton record sur cet appareil : <b>${L[mode.id === 'etoiles' ? 'etoiles' : mode.id] || (mode.id === 'etoiles' ? lbTotalStars() : 0)} ${mode.unit}</b></div>`;
+  const mine = mode.id === 'general' ? `<div class="lbMine">Toi : <b>${genPts()} pts</b> · <b>${genStars()} ★</b> <small>(dont île : ${typeof islePts === 'function' ? islePts() : 0} pts, ${isleStars()} ★)</small></div>`
+    : mode.id === 'crews' || mode.id === 'groups' ? '' : `<div class="lbMine">Ton record sur cet appareil : <b>${mode.id === 'etoiles' ? Math.max(L.etoiles || 0, lbTotalStars()) : (L[mode.id] || 0)} ${mode.unit}</b></div>`;
   const body = $('lbBody');
   if (!lbOn()) {
     body.innerHTML = mine + `<div class="lbNote">🌐 Le classement en ligne n'est pas encore branché sur cette version du jeu. Tes records restent enregistrés sur cet appareil.</div>`;
@@ -4223,6 +4282,18 @@ async function renderLeader() {
       pids = await leagueMembers(LB_LEAGUE);
       if (token !== renderLeader.tok) return;
       if (!pids.length) { body.innerHTML = mine + '<div class="lbNote">Personne dans cette ligue pour l\'instant : invite tes amis avec 🔗 dans ➕ Ligues !</div>'; return; }
+    }
+    if (mode.id === 'general') {
+      const rows = await lbRows('general', 50, pids);
+      const stm = {}; if (rows.length) { try { for (const r of await lbRows('etoiles', 1000, rows.map(r => r.pid))) stm[r.pid] = r.score; } catch (e) { } }
+      const map = await crewsByIds([...new Set(rows.map(r => r.crew_ref).filter(Boolean))]);
+      if (token !== renderLeader.tok) return;
+      const me = lbPid();
+      body.innerHTML = mine + (rows.length ? `<table class="lbTable gen"><tbody>${rows.map((r, i) => { const c = lbCrewOf(r, map), grp = r.groupe ? `<br><small>${esc(cleanTxt(r.groupe, 60))}</small>` : '';
+        return `<tr class="${r.pid === me ? 'me' : ''}"><td class="rk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td class="nm">${crewSVG(c, 28)} <span>${esc(cleanTxt(r.name, 24) || '?')}</span>${r.pid === me ? ' <i>(toi)</i>' : ''}</td><td class="cw">${esc(c.name)}${grp}</td><td class="st">${stm[r.pid] != null ? stm[r.pid] + ' ★' : ''}</td><td class="sc">${Number(r.score) || 0} pts</td></tr>`; }).join('')}</tbody></table>`
+        : '<div class="lbNote">Personne n\'a encore de score général ici. À toi d\'ouvrir le bal !</div>') +
+        '<div class="lbNote">Points = meilleurs scores de chaque défi (arcade comprise) + points de l\'île. Étoiles = défis + île.</div>';
+      return;
     }
     const rows = await lbRows(src, agg1 ? 1000 : 50, pids);
     const map = await crewsByIds([...new Set(rows.map(r => r.crew_ref).filter(Boolean))]);
@@ -4994,7 +5065,7 @@ function cloudMerge(loc, rem) {
   const orObj = (a, b) => { const o = Object.assign({}, a || {}); for (const k in b || {}) o[k] = !!(o[k] || b[k]); return o; };
   d.stars = maxObj(loc.stars, rem.stars); d.best = maxObj(loc.best, rem.best); d.lbLocal = maxObj(loc.lbLocal, rem.lbLocal);
   d.sailStars = orObj(loc.sailStars, rem.sailStars);
-  d.lbStars = Math.max(loc.lbStars || 0, rem.lbStars || 0);
+  d.lbStars = Math.max(loc.lbStars || 0, rem.lbStars || 0); d.lbGen = Math.max(loc.lbGen || 0, rem.lbGen || 0);
   d.boats = [...new Set([...(loc.boats || []), ...(rem.boats || [])])];
   const L = [...(rem.leagues || [])]; for (const x of loc.leagues || []) if (!L.some(y => y.id === x.id)) L.push(x); d.leagues = L;
   d.rev = Math.max(loc.rev || 0, rem.rev || 0);
@@ -5380,7 +5451,7 @@ function fishLeave() {
   FISH.ph = 'back'; FISH.t = 0; fishSetUI();
   FISH.men.forEach((w, i) => { w.from = w.mesh.position.clone(); w.t = -i * 0.25; });
   if (FISH.bob) FISH.bob.visible = false; if (FISH.line) FISH.line.visible = false; if (FISH.fishMesh) { scene.remove(FISH.fishMesh); FISH.fishMesh = null; }
-  if (islePts() > (Save.d.lbLocal && Save.d.lbLocal.peche || 0)) lbPost('peche', islePts());
+  lbSync();
 }
 function fishEnd() {
   if (!FISH.on && !FISH.men.length) return;
@@ -5420,7 +5491,7 @@ function fishRipple(x, z, big) { const r = FISH.ripple; r.position.set(x, 0.12, 
 /* ---------- interface ---------- */
 function fishSetUI() {
   const b = $('fishMain'), ph = FISH.ph, lab = {
-    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : '🎣 Pêcher',
+    jump: '…', walk: '…', back: '…', idle: '🎣 Lancer', aim: '🎯 Lâcher !', cast: '…', wait: '🎣 Ferrer', bite: '❗ Ferrer !', fight: '🌀 Mouliner', card: FISH.after ? '👍 Continuer' : '🎣 Relancer', stroll: FISH.spot === 'fire' ? '🔥 Allumer le feu' : FISH.spot === 'build' ? '🪵 Froissartage' : /^msg/.test(FISH.spot || '') ? '🔎 Lire le message' : /^dig/.test(FISH.spot || '') ? '⛏ Creuser' : '🎣 Pêcher', code: '✔ Valider', codeok: '👍 Continuer',
     fire: CF.step === 'strike' ? '✨ Frotter' : CF.step === 'blow' ? '💨 Souffler' : '🔥 …', build: '🪢 Serrer'
   }[ph] || '🎣';
   b.textContent = lab; b.disabled = ['jump', 'walk', 'back', 'cast'].includes(ph) || (ph === 'stroll' && !FISH.nearDock && !FISH.spot) || (ph === 'fire' && CF.step === 'prep');
@@ -5428,9 +5499,11 @@ function fishSetUI() {
   b.classList.toggle('bite', ph === 'bite'); b.classList.toggle('reel', ph === 'fight');
   $('fishPow').classList.toggle('hidden', ph !== 'aim');
   $('fishBar').classList.toggle('hidden', ph !== 'fight');
-  $('fishBack').disabled = ['jump', 'walk', 'back', 'fight', 'fire', 'build'].includes(ph) || (ph === 'stroll' && !FISH.nearDock);
+  $('fishBack').disabled = ['jump', 'walk', 'back', 'fight', 'fire', 'build', 'code', 'codeok'].includes(ph) || (ph === 'stroll' && !FISH.nearDock);
   b.classList.toggle('reel', ph === 'fight' || (ph === 'fire' && CF.step === 'blow'));
-  const d = fishSave(); $('fishScore').textContent = `🐟 ${Object.keys(d.c).length}/${FISHES.length} · ${islePts()} pts`;
+  const d = fishSave(), ist = isleStars(); $('fishScore').textContent = `🐟 ${Object.keys(d.c).length}/${FISHES.length} · ⭐ ${ist}/${isleStarsMax()} · ${islePts()} pts`;
+  if (FISH.st0 != null && ist > FISH.st0) toast('⭐ Nouvelle étoile de l\'île !', 'good', `${ist}/${isleStarsMax()} étoiles de l'Île au Poisson`, 3000);
+  FISH.st0 = ist;
 }
 function fishMsg(t, ms = 1800) { const e = $('fishMsg'); e.innerHTML = t; e.classList.add('on'); clearTimeout(fishMsg.t); fishMsg.t = setTimeout(() => e.classList.remove('on'), ms); }
 function fishPress() {
@@ -5444,7 +5517,9 @@ function fishPress() {
     case 'card': $('fishCard').classList.add('hidden'); FISH.ph = FISH.after || 'idle'; FISH.after = null; break;
     case 'fire': if (CF.step === 'strike') campFireTap(); break;
     case 'build': campBuildTap(); return;
-    case 'stroll': if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock) return; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
+    case 'code': codeCheck(); return;
+    case 'codeok': campClose(); return;
+    case 'stroll': if (/^msg:/.test(FISH.spot || '')) return codeOpen(FISH.spot.slice(4)); if (/^dig:/.test(FISH.spot || '')) return codeDig(FISH.spot.slice(4)); if (FISH.spot === 'fire') return campFireStart(); if (FISH.spot === 'build') return campBuildStart(); if (!FISH.nearDock) return; FISH.ph = 'walk'; FISH.t = 0; FISH.men.forEach(w => { w.t = 0; const q = w.mesh.position; w.via = fishOnDock(q.x, q.z) ? null : { x: -1133, z: 450 }; }); if (FISH.rod) FISH.rod.visible = true; if (FISH.rod2) FISH.rod2.visible = true; break;
     default: return;
   }
   fishSetUI();
@@ -5617,7 +5692,7 @@ function fishUpdate(dt) {
 function fishCamera(dt, snap) {
   const dz = FISH.dz || 1, back = FISH.ph === 'jump' || FISH.ph === 'back';
   const k = snap ? 1 : 1 - Math.exp(-dt * (back ? 2 : 3));
-  const st = ['stroll', 'fire', 'build'].includes(FISH.ph) && FISH.men[0], sp = st && st.mesh.position;
+  const st = ['stroll', 'fire', 'build', 'code', 'codeok'].includes(FISH.ph) && FISH.men[0], sp = st && st.mesh.position;
   if (back && FISH.ph === 'back') _v.set(P.x - hx(P.h) * 14, 7, P.z - hz(P.h) * 14);
   else if (st) _v.set(sp.x - hx(FISH.wh) * 7, sp.y + 3.6, sp.z - hz(FISH.wh) * 7);
   else _v.set(-1109.5, 3.6, 450 - dz * 6.5);
@@ -5632,7 +5707,7 @@ function fishCamera(dt, snap) {
 function openFishCol() {
   const d = fishSave();
   const cp = Save.d.camp;
-  $('fishColBody').innerHTML = `<div class="fcHead">🐟 ${Object.keys(d.c).length} / ${FISHES.length} espèces · ${d.n} prise${d.n > 1 ? 's' : ''} · ${d.pts} pts${cp ? `<br>🏕 Feu allumé ${cp.fires} fois · constructions ${cp.built.length}/${CAMP_PROJ.length} · ${cp.pts} pts` : ''}<br><b>Total de l'île : ${islePts()} pts</b></div><div class="fcGrid">` +
+  $('fishColBody').innerHTML = `<div class="fcHead">🐟 ${Object.keys(d.c).length} / ${FISHES.length} espèces · ${d.n} prise${d.n > 1 ? 's' : ''} · ${d.pts} pts${cp ? `<br>🏕 Feu allumé ${cp.fires} fois · constructions ${cp.built.length}/${CAMP_PROJ.length} · ${cp.pts} pts` : ''}<br><b>Total de l'île : ${islePts()} pts · ⭐ ${isleStars()}/${isleStarsMax()} étoiles</b><br><small>⭐ = feu allumé, chaque construction, 5/10/20 espèces pêchées, chaque relique</small></div>` + relicColHTML() + `<div class="fcHead" style="margin-top:14px">🐟 Les prises</div><div class="fcGrid">` +
     FISHES.map(f => { const c = d.c[f.id]; return `<div class="fcCell${c ? '' : ' unk'}">${fishSVG(f, 92, !!c)}<b>${c ? esc(f.n) : '???'}</b><span>${c ? (f.junk ? `×${c.n}` : `${c.best} cm · ×${c.n}`) : `<i class="r${f.r}">${FRAR[f.r]}</i>`}</span></div>`; }).join('') + '</div>';
   $('fishCol').classList.remove('hidden');
   if (G.state === 'play') G.pausedMenu = true;
@@ -5676,7 +5751,7 @@ const JOINTS = {
 const LASH_STEPS = [{ n: 'Nœud de cabestan', t: 1 }, { n: 'Tours', t: 3 }, { n: 'Frappages (serrage)', t: 2 }, { n: 'Nœud de cabestan', t: 1 }];
 const CAMP = { meshes: {}, flames: null, light: null, lit: false };
 function campSave() { return (Save.d.camp = Save.d.camp || { pts: 0, built: [], fires: 0 }); }
-function islePts() { return (Save.d.fish ? Save.d.fish.pts : 0) + (Save.d.camp ? Save.d.camp.pts : 0); }
+function islePts() { return (Save.d.fish ? Save.d.fish.pts : 0) + (Save.d.camp ? Save.d.camp.pts : 0) + (Save.d.relic ? Save.d.relic.pts : 0); }
 function campNextProj() { const b = (Save.d.camp && Save.d.camp.built) || []; return CAMP_PROJ.find(p => !b.includes(p.id)); }
 
 /* ---------- 3D : feu éteint, chantier, constructions ---------- */
@@ -5689,6 +5764,7 @@ function campSetupWorld(flames, light) {
   FISH.obs.push({ x: CHANTIER.x, z: CHANTIER.z, r: 2.2 });
   for (const id of (Save.d.camp && Save.d.camp.built) || []) campBuild(id, false);
   g.visible = !!campNextProj();
+  codesSetupWorld();
 }
 function campBuild(id, anim) {
   if (CAMP.meshes[id]) return;
@@ -5723,8 +5799,8 @@ function campBuild(id, anim) {
 }
 
 /* ---------- interface commune ---------- */
-function campBox(title) { $('ibTitle').textContent = title; $('isleBox').classList.remove('hidden'); $('ibItems').innerHTML = ''; $('ibTxt').innerHTML = ''; }
-function campClose(toStroll = true) { $('isleBox').classList.add('hidden'); FISH.hold = false; if (toStroll && FISH.on) { FISH.ph = 'stroll'; fishSetUI(); } }
+function campBox(title) { $('ibTitle').textContent = title; $('isleBox').classList.remove('hidden', 'code'); $('ibHtml').innerHTML = ''; $('ibItems').innerHTML = ''; $('ibTxt').innerHTML = ''; }
+function campClose(toStroll = true) { $('isleBox').classList.add('hidden'); $('isleBox').classList.remove('code'); $('ibHtml').innerHTML = ''; FISH.hold = false; if (toStroll && FISH.on) { FISH.ph = 'stroll'; fishSetUI(); } }
 function campFace(x, z) { const m = FISH.men[0].mesh, p = m.position; FISH.wh = bearing(p.x, p.z, x, z); m.rotation.y = Math.atan2(hx(FISH.wh), hz(FISH.wh)); }
 function campCard(html) {
   $('isleBox').classList.add('hidden');
@@ -5754,12 +5830,7 @@ function campFireStart() {
 function campFirePick(id) {
   if (CF.step !== 'prep') return;
   const btn = document.querySelector(`[data-it="${id}"]`);
-  if (id === 'vert') { CF.mist++; Snd.buzz(); fishMsg('Le bois vert fume et brûle mal : laisse-le de côté.', 2600); return; }
-  if (id !== FIRE_ORDER[CF.next]) {
-    CF.mist++; Snd.buzz();
-    fishMsg(CF.next === 0 ? 'Et le seau d\'eau ? On le prépare <b>avant</b> d\'allumer, toujours !' : 'Du plus fin au plus gros : amadou, brindilles, puis petit bois.', 2800);
-    return;
-  }
+  if (id !== FIRE_ORDER[CF.next]) { CF.mist++; Snd.buzz(); fishMsg('Hum hum… ça n\'est pas le bon ordre.', 1800); return; }
   Snd.click(); CF.placed.push(id); CF.next++; if (btn) btn.disabled = true;
   if (CF.next === FIRE_ORDER.length) { CF.step = 'strike'; $('ibItems').innerHTML = ''; fishMsg('Le foyer est prêt. Une étincelle sur l\'amadou…', 2000); fishSetUI(); }
   campFireDraw();
@@ -5918,7 +5989,7 @@ function campSpot() {
   const p = FISH.men[0].mesh.position;
   if (!CAMP.lit && dist(p.x, p.z, FCAMP.x, FCAMP.z) < 6.5) return 'fire';
   if (campNextProj() && dist(p.x, p.z, CHANTIER.x, CHANTIER.z) < 4.5) return 'build';
-  return null;
+  return codeSpot();
 }
 function campUpdate(dt) {
   if (CAMP.pop) { const P = CAMP.pop; P.t += dt; const k = clamp(P.t / 0.8, 0, 1), s = k < 1 ? 1 - Math.pow(1 - k, 3) * Math.cos(k * 9) : 1; P.g.scale.setScalar(Math.max(0.01, s)); if (k >= 1) CAMP.pop = null; }
@@ -5928,6 +5999,293 @@ function campUpdate(dt) {
 function bindCamp() {
   $('ibItems').addEventListener('click', e => { const b = e.target.closest('[data-it]'); if (b) campFirePick(b.dataset.it); });
   $('ibClose').onclick = () => { Snd.click(); campClose(); };
+}
+
+/* =========================================================
+   MESSAGES CODÉS ET RELIQUES DE L'ÎLE AU POISSON
+   Chaque message, une fois décodé, dit où creuser.
+   Sans le bon déchiffrage, la relique reste introuvable.
+   ========================================================= */
+const MORSE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' };
+const ZP = { Z: 'P', P: 'Z', E: 'O', O: 'E', N: 'L', L: 'N', I: 'A', A: 'I', T: 'R', R: 'T' };
+const POLY = 'ABCDEFGHIKLMNOPQRSTUVWXYZ';   // carré de Polybe : I et J partagent la même case
+const CODES = {
+  morse: { n: 'Morse', enc: t => t.split(' ').map(w => [...w].map(c => MORSE[c]).join('  ')).join('   /   ') },
+  cesar: { n: 'Code César', enc: t => t.replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + 3) % 26 + 65)) },
+  num: { n: 'Code numérique', enc: t => t.split(' ').map(w => [...w].map(c => c.charCodeAt(0) - 64).join('-')).join('  /  ') },
+  zenit: { n: 'Zénit-Polar', enc: t => t.replace(/[A-Z]/g, c => ZP[c] || c) },
+  polybe: { n: 'Carré de Polybe', enc: t => t.split(' ').map(w => [...w].map(c => { const i = POLY.indexOf(c === 'J' ? 'I' : c); return `${Math.floor(i / 5) + 1}${i % 5 + 1}`; }).join(' ')).join('  /  ') },
+  pigpen: { n: 'Code des Templiers', enc: t => t }
+};
+// message (où on le trouve) → indice décodé → relique (où creuser)
+const RELICS = [
+  { id: 'sifflet', code: 'morse', plain: 'AU PIED DU MAT', at: { x: -1140.5, z: 444.5 }, where: 'un panneau près du ponton', dig: { x: -1268.5, z: 445.8 },
+    n: 'Sifflet de bosco', e: '📯', pts: 40, f: "Sur les grands voiliers, le bosco (maître d'équipage) transmettait les ordres avec ce sifflet. Chaque air voulait dire une manœuvre." },
+  { id: 'longuevue', code: 'cesar', plain: 'POINTE NORD DE LA QUEUE DE L ILE POISSON', at: { x: -1392, z: 482 }, where: 'une bouteille échouée', dig: { x: -1408, z: 410 },
+    n: 'Longue-vue en laiton', e: '🔭', pts: 50, f: "Avant les jumelles, la vigie scrutait l'horizon avec une longue-vue. On la repliait en faisant coulisser ses tubes." },
+  { id: 'boussole', code: 'num', plain: 'DERRIERE LA CABANE', at: { x: -1178, z: 456 }, where: 'une pierre gravée', dig: { x: -1207, z: 482 },
+    n: 'Vieille boussole de patrouille', e: '🧭', pts: 50, f: "Le nord de la boussole (magnétique) n'est pas tout à fait le nord de la carte (géographique) : l'écart s'appelle la déclinaison." },
+  { id: 'fanion', code: 'zenit', plain: 'SOUS LE PORTIQUE', at: { x: -1199.5, z: 470 }, where: 'un mot punaisé sur la cabane', dig: { x: -1157, z: 450 },
+    n: 'Fanion de patrouille ancien', e: '🚩', pts: 60, f: "Brodé à la main, délavé par les embruns : il a dû flotter sur bien des sorties en mer." },
+  { id: 'medaille', code: 'polybe', plain: 'PRES DE L OEIL', at: { x: -1266.5, z: 457 }, where: 'un carnet oublié devant une tente', dig: { x: -1186, z: 426.5 },
+    n: "Médaille de l'Île au Poisson", e: '🏅', pts: 60, f: "Elle récompensait les patrouilles qui trouvaient le chemin de l'île… en déchiffrant ses codes." },
+  { id: 'cormoran', code: 'pigpen', plain: 'ENTRE LES TENTES', at: { x: -1232, z: 399 }, where: 'une pierre sur la nageoire', dig: { x: -1262, z: 438.5 }, last: true,
+    n: "Le Cormoran d'or", e: '🏆', pts: 150, f: "La relique légendaire de l'île. Ceux qui l'ont trouvée ont su oser… pour gagner !" }
+];
+const RL = { meshes: {}, mounds: {} };
+function relicSave() { return (Save.d.relic = Save.d.relic || { pts: 0, dec: {}, found: {}, help: {} }); }
+function relicD() { return Save.d.relic || { pts: 0, dec: {}, found: {}, help: {} }; }
+function relicOpenable(r) { return !r.last || RELICS.filter(x => !x.last && relicD().found[x.id]).length >= RELICS.length - 1; }
+function normTxt(s) { return String(s || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z]/g, ''); }
+
+/* ---------- code des Templiers (pigpen) en dessin ---------- */
+function pigGlyph(c, s = 26) {
+  const k = c.charCodeAt(0) - 65; let d = '', dot = false, dx = s / 2, dy = s / 2;
+  const m = 3, e = s - 3;
+  if (k < 18) {   // grilles en # : A-I sans point, J-R avec point
+    const i = k % 9, r = Math.floor(i / 3), col = i % 3; dot = k >= 9;
+    if (r > 0) d += `M${m} ${m}H${e}`; if (r < 2) d += `M${m} ${e}H${e}`;
+    if (col > 0) d += `M${m} ${m}V${e}`; if (col < 2) d += `M${e} ${m}V${e}`;
+  } else {        // croix en X : S-V sans point, W-Z avec point
+    const i = (k - 18) % 4; dot = k >= 22;
+    if (i === 0) { d = `M${m} ${m}L${s / 2} ${e}L${e} ${m}`; dy = s * 0.62; }
+    if (i === 1) { d = `M${m} ${m}L${e} ${s / 2}L${m} ${e}`; dx = s * 0.62; }
+    if (i === 2) { d = `M${e} ${m}L${m} ${s / 2}L${e} ${e}`; dx = s * 0.38; }
+    if (i === 3) { d = `M${m} ${e}L${s / 2} ${m}L${e} ${e}`; dy = s * 0.38; }
+  }
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><path d="${d}" stroke="#14213d" stroke-width="2.4" fill="none" stroke-linecap="round"/>${dot ? `<circle cx="${dx}" cy="${dy}" r="2.4" fill="#14213d"/>` : ''}</svg>`;
+}
+function pigText(t) { return t.split(' ').map(w => `<span class="pigW">${[...w].map(c => pigGlyph(c)).join('')}</span>`).join(''); }
+
+/* ---------- carnet de codes (aide) ---------- */
+function codeHelpHTML(code) {
+  const A = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  switch (code) {
+    case 'morse': return `<div class="cdGrid">${A.map(c => `<span><b>${c}</b> ${MORSE[c].replace(/\./g, '•').replace(/-/g, '—')}</span>`).join('')}</div>`;
+    case 'cesar': return `<p>Chaque lettre a été <b>avancée de 3</b> dans l'alphabet. Pour décoder, recule de 3 : D→A, E→B…</p><div class="cdRow">${A.map(c => `<span><b>${String.fromCharCode((c.charCodeAt(0) - 65 + 3) % 26 + 65)}</b>${c}</span>`).join('')}</div>`;
+    case 'num': return `<div class="cdGrid">${A.map((c, i) => `<span><b>${i + 1}</b> ${c}</span>`).join('')}</div>`;
+    case 'zenit': return `<p>On échange les lettres du mot <b>ZENIT</b> avec celles de <b>POLAR</b> :</p><div class="cdRow big">${[...'ZENIT'].map((c, i) => `<span><b>${c}</b>${'POLAR'[i]}</span>`).join('')}</div><p>Les autres lettres ne changent pas.</p>`;
+    case 'polybe': return `<p>Chaque lettre = <b>ligne</b> puis <b>colonne</b> (I et J partagent la case).</p><table class="cdPoly"><tr><th></th>${[1, 2, 3, 4, 5].map(i => `<th>${i}</th>`).join('')}</tr>${[0, 1, 2, 3, 4].map(r => `<tr><th>${r + 1}</th>${[0, 1, 2, 3, 4].map(c => `<td>${POLY[r * 5 + c] === 'I' ? 'I/J' : POLY[r * 5 + c]}</td>`).join('')}</tr>`).join('')}</table>`;
+    case 'pigpen': return `<div class="cdGrid pig">${A.map(c => `<span>${pigGlyph(c, 22)}<b>${c}</b></span>`).join('')}</div>`;
+  }
+  return '';
+}
+
+/* ---------- 3D : messages et monticules ---------- */
+function codesSetupWorld() {
+  FISH.bodyMesh.updateMatrixWorld(true); FISH.beachMesh.updateMatrixWorld(true);
+  const gy = (x, z) => fishGroundY(x, z);
+  for (const r of RELICS) {
+    const g = new THREE.Group(), a = r.at; g.position.set(a.x, gy(a.x, a.z), a.z); scene.add(g); RL.meshes[r.id] = g;
+    if (r.code === 'morse') {
+      for (const s of [-0.7, 0.7]) add(g, new THREE.CylinderGeometry(0.07, 0.07, 1.6, 5), mstd('#6b4a2b'), s, 0.8, 0);
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.7), new THREE.MeshBasicMaterial({ map: textTex(CODES.morse.enc(r.plain).replace(/\s+/g, ' '), 512, 200, '#f4e9d3', '#3a2a1a', 'bold 30px monospace'), side: THREE.DoubleSide }));
+      p.position.set(0, 1.35, 0); p.rotation.y = -0.6; g.add(p);
+    } else if (r.code === 'cesar') {
+      const b = add(g, new THREE.CylinderGeometry(0.09, 0.11, 0.42, 8), new THREE.MeshStandardMaterial({ color: '#3e8f5c', transparent: true, opacity: 0.8 }), 0, 0.1, 0); b.rotation.z = Math.PI / 2; b.rotation.y = 0.5;
+      add(g, new THREE.CylinderGeometry(0.04, 0.04, 0.1, 6), mstd('#8a5a2b'), 0.25, 0.12, -0.14).rotation.z = Math.PI / 2;
+    } else if (r.code === 'num' || r.code === 'pigpen') {
+      const s = new THREE.Mesh(new THREE.DodecahedronGeometry(r.code === 'pigpen' ? 1.0 : 0.7, 0), mstd('#8a8a86')); s.position.y = 0.3; s.scale.y = 0.75; g.add(s);
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.4), new THREE.MeshBasicMaterial({ map: textTex(r.code === 'num' ? '4-5-18…' : '⊔ ⊐ ⊏ ·', 256, 128, '#cfcabb', '#333', 'bold 44px monospace') }));
+      pl.position.set(0, 0.62, 0.5); pl.rotation.x = -0.4; g.add(pl);
+    } else if (r.code === 'zenit') {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.6), mstd('#fbf7ea')); p.position.set(0, 1.5, 0.05); g.add(p);
+      add(g, new THREE.SphereGeometry(0.04, 6, 4), mstd('#c8102e'), 0, 1.75, 0.07);
+    } else if (r.code === 'polybe') {
+      add(g, new THREE.BoxGeometry(0.34, 0.07, 0.46), mstd('#2f5d8a'), 0, 0.05, 0).rotation.y = 0.4;
+    }
+    FISH.obs.push({ x: a.x, z: a.z, r: r.code === 'pigpen' ? 1.1 : r.code === 'num' ? 0.8 : 0.4 });
+    if (relicD().dec[r.id] && !relicD().found[r.id]) relicMound(r);
+  }
+}
+function relicMound(r) {
+  if (RL.mounds[r.id]) return;
+  const g = new THREE.Group(), d = r.dig; g.position.set(d.x, fishGroundY(d.x, d.z), d.z); scene.add(g); RL.mounds[r.id] = g;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.8, 10, 6, 0, 6.3, 0, 1.4), mstd('#c9a868')); m.scale.y = 0.35; g.add(m);
+  fishPole(g, [0.5, 0, 0.2], [0.55, 0.9, 0.25], 0.03, mstd('#7a5432'));
+  add(g, new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshBasicMaterial({ color: '#c8102e', side: THREE.DoubleSide }), 0.7, 0.8, 0.25);
+}
+
+/* ---------- lire / décoder ---------- */
+const CD = {};
+function codeSpot() {
+  const p = FISH.men[0].mesh.position, d = relicD();
+  for (const r of RELICS) {
+    if (d.dec[r.id] && !d.found[r.id] && dist(p.x, p.z, r.dig.x, r.dig.z) < 2.6) return 'dig:' + r.id;
+    if (!d.dec[r.id] && relicOpenable(r) && dist(p.x, p.z, r.at.x, r.at.z) < 3.2) return 'msg:' + r.id;
+  }
+  return null;
+}
+function codeOpen(id) {
+  const r = RELICS.find(x => x.id === id); if (!r) return;
+  FISH.ph = 'code'; campFace(r.at.x, r.at.z); CD.r = r; CD.help = false;
+  $('ibTitle').textContent = '🔎 Message codé'; $('isleBox').classList.remove('hidden'); $('isleBox').classList.add('code');
+  $('ibItems').innerHTML = ''; $('ibTxt').innerHTML = '';
+  const enc = r.code === 'pigpen' ? `<div class="pigMsg">${pigText(r.plain)}</div>` : `<div class="cdMsg ${r.code}">${esc(CODES[r.code].enc(r.plain))}</div>`;
+  $('ibHtml').innerHTML = `<div class="cdWhere">Trouvé sur ${esc(r.where)}</div>${enc}
+    ${r.code === 'morse' ? '<button type="button" class="btn sec small" id="cdPlay">🔊 Écouter</button>' : ''}
+    <div class="cdIn"><input id="cdAns" maxlength="40" placeholder="Écris le message décodé" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>
+    <div class="cdHelpRow"><button type="button" class="btn sec small" id="cdHelp">📓 Carnet de codes</button></div><div id="cdHelpBox" class="hidden"></div>`;
+  fishSetUI();
+  setTimeout(() => { const i = $('cdAns'); if (i && !document.body.classList.contains('mob')) i.focus(); }, 50);
+}
+function codeHelp() {
+  const r = CD.r; if (!r) return;
+  const box = $('cdHelpBox');
+  if (!CD.help) { CD.help = true; relicSave().help[r.id] = true; Save.write(); }
+  box.innerHTML = `<div class="cdHelpT">📓 ${esc(CODES[r.code].n)} <i>(la relique vaudra moitié moins)</i></div>${codeHelpHTML(r.code)}`;
+  box.classList.toggle('hidden');
+}
+function codePlay() {
+  const r = CD.r; if (!r) return; Snd.init();
+  let t = 0; const u = 0.085;
+  for (const w of r.plain.split(' ')) { for (const c of w) { for (const s of MORSE[c]) { Snd.tone(720, s === '.' ? u : u * 3, 'sine', 0.12, 0, t); t += (s === '.' ? u : u * 3) + u; } t += u * 2; } t += u * 4; }
+}
+function codeCheck() {
+  const r = CD.r, inp = $('cdAns'); if (!r || !inp) return;
+  if (normTxt(inp.value) !== normTxt(r.plain)) { Snd.buzz(); fishMsg(normTxt(inp.value).length < 4 ? 'Écris le message décodé, en toutes lettres.' : 'Ce n\'est pas ça… Vérifie lettre par lettre.', 2200); inp.classList.add('bad'); setTimeout(() => inp.classList.remove('bad'), 500); return; }
+  const d = relicSave(); d.dec[r.id] = true; Save.write();
+  relicMound(r); Snd.ding();
+  $('ibHtml').innerHTML = `<div class="cdOk">✅ Message décodé :</div><div class="cdPlain">« ${esc(r.plain)} »</div><div class="cdWhere">Il n'y a plus qu'à y aller… et à creuser !</div>`;
+  FISH.ph = 'codeok'; fishSetUI();
+}
+function codeDig(id) {
+  const r = RELICS.find(x => x.id === id), d = relicSave(); if (!r || d.found[id]) return;
+  campFace(r.dig.x, r.dig.z);
+  const pts = d.help[id] ? Math.round(r.pts / 2) : r.pts;
+  d.found[id] = true; d.pts += pts; Save.write();
+  const m = RL.mounds[id]; if (m) { scene.remove(m); delete RL.mounds[id]; }
+  Snd.tone(300, 0.12, 'square', 0.05); setTimeout(() => Snd.tone(260, 0.12, 'square', 0.05), 180); setTimeout(() => Snd.fanfare(), 420);
+  const n = RELICS.filter(x => d.found[x.id]).length, all = n === RELICS.length, unlock = !all && relicOpenable(RELICS[RELICS.length - 1]) && !r.last && n === RELICS.length - 1;
+  campCard(`<div style="font-size:56px;line-height:1">${r.e}</div><div class="fcNew">Relique ${n}/${RELICS.length}</div><h3>${esc(r.n)}</h3>
+    <p>${esc(r.f)}</p><div class="fcPts">+${pts} pts${d.help[id] ? ' <small>(avec le carnet)</small>' : ''}</div>
+    ${unlock ? '<div class="fcSmall">🪨 Quelque chose a changé sur l\'île…</div>' : ''}${all ? '<div class="fcBonus">🗝 Toutes les reliques de l\'île sont à toi !</div>' : ''}`);
+}
+function relicColHTML() {
+  const d = relicD();
+  return `<div class="fcHead" style="margin-top:14px">🗝 Reliques : ${RELICS.filter(r => d.found[r.id]).length} / ${RELICS.length} · ${d.pts} pts</div><div class="fcGrid">` +
+    RELICS.map(r => d.found[r.id] ? `<div class="fcCell"><div style="font-size:34px">${r.e}</div><b>${esc(r.n)}</b><span>${d.help[r.id] ? Math.round(r.pts / 2) : r.pts} pts</span></div>`
+      : d.dec[r.id] ? `<div class="fcCell unk"><div style="font-size:30px">⛏</div><b>À déterrer</b><span>« ${esc(r.plain)} »</span></div>`
+        : `<div class="fcCell unk"><div style="font-size:30px;opacity:.4">❔</div><b>???</b><span>message à trouver</span></div>`).join('') + '</div>';
+}
+function bindCodes() {
+  $('ibHtml').addEventListener('click', e => { if (e.target.closest('#cdHelp')) { Snd.click(); codeHelp(); } if (e.target.closest('#cdPlay')) codePlay(); });
+  $('ibHtml').addEventListener('keydown', e => { if (e.target.id === 'cdAns' && e.key === 'Enter') { e.preventDefault(); codeCheck(); } });
+}
+
+/* =========================================================
+   DISCUSSION ENTRE JOUEURS (Supabase, avec modération)
+   ========================================================= */
+const CHAT = { msgs: [], last: 0, timer: null, bg: null, busy: false, admin: null, reported: {} };
+function chatKey() { if (!Save.d.chatKey) { Save.d.chatKey = cloudSecret(); Save.write(); } return Save.d.chatKey; }
+function chatMine() { return (Save.d.chatMine = Save.d.chatMine || []); }
+function chatBadInfo(t) { return /(https?:\/\/|www\.|@|\.(com|fr|net|org|io|be|ch)\b)/i.test(t) || /(\d[\s.\-]?){8,}/.test(t); }
+function chatTime(iso) {
+  const d = new Date(iso), now = new Date(), hm = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  if (d.toDateString() === now.toDateString()) return hm;
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  return (d.toDateString() === y.toDateString() ? 'hier ' : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' ') + hm;
+}
+async function chatFetch(all) {
+  const f = !all && CHAT.last ? `&id=gt.${CHAT.last}` : '';
+  const rows = await lbFetchJSON(`chat_feed?select=id,created_at,pid,name,crew,crew_ref,body${f}&order=id.desc&limit=80`);
+  return rows.filter(r => r && r.id && !isRude(r.body) && !isRude(r.name));
+}
+async function chatLoad(all) {
+  if (!lbOn() || CHAT.busy) return;
+  CHAT.busy = true;
+  try {
+    const rows = await chatFetch(all);
+    if (all) CHAT.msgs = [];
+    for (const r of rows.reverse()) if (!CHAT.msgs.some(m => m.id === r.id)) CHAT.msgs.push(r);
+    CHAT.msgs.sort((a, b) => a.id - b.id); if (CHAT.msgs.length > 150) CHAT.msgs = CHAT.msgs.slice(-150);
+    if (CHAT.msgs.length) CHAT.last = CHAT.msgs[CHAT.msgs.length - 1].id;
+    $('chatOff').classList.add('hidden');
+    chatRender(); chatBadge();
+  } catch (e) { if (all) { $('chatList').innerHTML = ''; $('chatOff').classList.remove('hidden'); $('chatOff').textContent = '⚠️ La discussion est injoignable pour le moment (réseau ?).'; } }
+  finally { CHAT.busy = false; }
+}
+function chatRender() {
+  const list = $('chatList'), atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 40, me = lbPid(), mine = chatMine();
+  const ids = [...new Set(CHAT.msgs.map(m => m.crew_ref).filter(Boolean))];
+  const draw = map => {
+    list.innerHTML = CHAT.msgs.filter(m => !CHAT.reported[m.id]).map(m => {
+      const c = (m.crew_ref && map[m.crew_ref]) || CREWS.find(x => x.id === m.crew) || CREWS[3], own = m.pid === me || mine.includes(m.id);
+      const btns = (own ? `<button type="button" data-cdel="${m.id}" title="Supprimer mon message">🗑</button>` : `<button type="button" data-crep="${m.id}" title="Signaler ce message">⚑</button>`) +
+        (CHAT.admin && !own ? `<button type="button" class="adm" data-cadel="${m.id}" title="Supprimer (modérateur)">🗑</button><button type="button" class="adm" data-cban="${esc(m.pid)}" title="Bloquer ce joueur (modérateur)">⛔</button>` : '');
+      return `<div class="chMsg${own ? ' me' : ''}">${crewSVG(c, 24)}<div class="chB"><div class="chH"><b>${esc(cleanTxt(m.name, 24))}</b><span>${esc(c.name)} · ${chatTime(m.created_at)}</span></div><div class="chT">${esc(m.body)}</div></div><div class="chA">${btns}</div></div>`;
+    }).join('') || '<div class="lbNote">Pas encore de message. Lance la conversation ! ⚓</div>';
+    if (atBottom || !chatRender.once) { list.scrollTop = list.scrollHeight; chatRender.once = true; }
+  };
+  draw({}); if (ids.length) crewsByIds(ids).then(draw);
+}
+function chatMsg(t, cls) { $('chatMsg').innerHTML = t || ''; $('chatMsg').className = 'plotMsg ' + (cls || ''); }
+async function chatSend() {
+  const inp = $('chatIn'), raw = inp.value;
+  const t = raw.replace(/\s+/g, ' ').trim();
+  if (t === '/admin') { inp.value = ''; return chatAdminAsk(); }
+  if (!t) return;
+  const name = (Save.d.totem || '').trim();
+  if (name.length < 2) return chatMsg('Choisis d\'abord ton <b>totem</b> (sur l\'écran d\'accueil ou dans le 🏠 Menu) pour écrire.', 'warn');
+  if (isRude(t) || isRude(name)) return chatMsg('Oups, un mot n\'est pas très scout… Change-le !', 'warn');
+  if (chatBadInfo(t)) return chatMsg('🔒 Pas d\'infos perso ni de liens : ni téléphone, ni adresse mail, ni site.', 'warn');
+  const c = crew();
+  $('chatSend').disabled = true;
+  try {
+    const id = await lbRpc('chat_post', { p_pid: lbPid(), p_name: name, p_crew: c.id === 'perso' ? 'perso' : c.id, p_crew_ref: c.id === 'perso' ? (c.ref || '') : '', p_body: t, p_key: chatKey() });
+    if (id) { chatMine().push(id); if (chatMine().length > 200) Save.d.chatMine = chatMine().slice(-200); Save.write(); }
+    inp.value = ''; chatMsg(''); Snd.click(); await chatLoad(); $('chatList').scrollTop = $('chatList').scrollHeight;
+  } catch (e) {
+    const m = e.message || '';
+    chatMsg(/trop vite/.test(m) ? '⏳ Doucement, matelot ! Attends quelques secondes.' : /trop de messages/.test(m) ? '⏳ Tu as beaucoup écrit : fais une pause et reviens plus tard.' : /bloque/.test(m) ? '⛔ Tu ne peux plus écrire dans la discussion.' : /infos perso/.test(m) ? '🔒 Pas d\'infos perso ni de liens.' : '⚠️ Message non envoyé (réseau ?).', 'warn');
+  } finally { $('chatSend').disabled = false; }
+}
+async function chatAction(e) {
+  const del = e.target.closest('[data-cdel]'), rep = e.target.closest('[data-crep]'), adel = e.target.closest('[data-cadel]'), ban = e.target.closest('[data-cban]');
+  const arm = b => { if (b.dataset.arm === '1') return true; b.dataset.arm = '1'; const t = b.textContent; b.textContent = t + ' ?'; b.classList.add('arm'); setTimeout(() => { b.dataset.arm = ''; b.textContent = t; b.classList.remove('arm'); }, 3000); return false; };
+  try {
+    if (del) { if (!arm(del)) return; const id = +del.dataset.cdel; await lbRpc('chat_delete', { p_id: id, p_key: chatKey() }); CHAT.msgs = CHAT.msgs.filter(m => m.id !== id); chatRender(); chatMsg('Message supprimé.', 'info'); }
+    if (rep) { if (!arm(rep)) return; const id = +rep.dataset.crep; await lbRpc('chat_report', { p_id: id, p_pid: lbPid() }); CHAT.reported[id] = true; chatRender(); chatMsg('⚑ Merci, le message est signalé. Il est masqué pour toi, et pour tout le monde dès 2 signalements.', 'info'); }
+    if (adel) { if (!arm(adel)) return; const id = +adel.dataset.cadel; await lbRpc('chat_admin_delete', { p_id: id, p_pass: CHAT.admin }); CHAT.msgs = CHAT.msgs.filter(m => m.id !== id); chatRender(); chatMsg('🛡 Message supprimé.', 'info'); }
+    if (ban) { if (!arm(ban)) return; const pid = ban.dataset.cban; await lbRpc('chat_admin_ban', { p_pid: pid, p_pass: CHAT.admin }); CHAT.msgs = CHAT.msgs.filter(m => m.pid !== pid); chatRender(); chatMsg('🛡 Joueur bloqué, ses messages sont effacés.', 'info'); }
+  } catch (er) { chatMsg('⚠️ Action impossible pour le moment.', 'warn'); }
+}
+/* ---------- mode modérateur ---------- */
+function chatAdminAsk() { $('chatAdm').classList.remove('hidden'); $('chatAdmPass').value = ''; $('chatAdmPass').focus(); }
+async function chatAdminTry() {
+  const p = $('chatAdmPass').value; $('chatAdmPass').value = '';
+  try {
+    if (await lbRpc('chat_admin_ok', { p_pass: p })) { CHAT.admin = p; $('chatAdm').classList.add('hidden'); chatMsg('🛡 Mode modérateur activé (jusqu\'à la fermeture de la page).', 'ok'); chatRender(); }
+    else chatMsg('Mot de passe incorrect.', 'warn');
+  } catch (e) { chatMsg('⚠️ Vérification impossible.', 'warn'); }
+}
+/* ---------- ouvrir / fermer, pastille des nouveaux messages ---------- */
+function openChat() {
+  Snd.init(); $('chat').classList.remove('hidden'); if (G.state === 'play') G.pausedMenu = true;
+  chatMsg(''); chatRender.once = false;
+  if (!lbOn()) { $('chatList').innerHTML = ''; $('chatOff').classList.remove('hidden'); $('chatOff').textContent = '🌐 La discussion ne fonctionne que sur le site du jeu.'; $('chatForm').classList.add('hidden'); return; }
+  $('chatForm').classList.remove('hidden');
+  chatLoad(true); clearInterval(CHAT.timer); CHAT.timer = setInterval(() => chatLoad(), 6000);
+}
+function closeChat() {
+  $('chat').classList.add('hidden'); clearInterval(CHAT.timer); CHAT.timer = null;
+  if (CHAT.last) { Save.d.chatSeen = CHAT.last; Save.write(); } chatBadge();
+  if (G.state === 'play' && $('pauseMenu').classList.contains('hidden')) G.pausedMenu = false;
+}
+function chatBadge() {
+  const n = CHAT.msgs.filter(m => m.id > (Save.d.chatSeen || 0) && m.pid !== lbPid()).length, open = !$('chat').classList.contains('hidden');
+  document.querySelectorAll('.chatOpen').forEach(b => { b.dataset.n = !open && n ? (n > 9 ? '9+' : n) : ''; });
+}
+function bindChat() {
+  document.addEventListener('click', e => { if (e.target.closest('.chatOpen')) { Snd.click(); openChat(); } });
+  $('chatClose').onclick = () => { Snd.click(); closeChat(); };
+  $('chatSend').onclick = chatSend;
+  $('chatIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); chatSend(); } });
+  $('chatList').addEventListener('click', chatAction);
+  $('chatAdmGo').onclick = chatAdminTry;
+  $('chatAdmPass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); chatAdminTry(); } });
+  // petite vérification en fond toutes les minutes pour la pastille
+  if (lbOn()) { setTimeout(() => chatLoad(true), 4000); CHAT.bg = setInterval(() => { if ($('chat').classList.contains('hidden') && !document.hidden) chatLoad(); }, 60000); }
 }
 /* =========================================================
    MISSIONS
@@ -6724,7 +7082,7 @@ function hubObjs() {
   });
   renderObjs();
   const c = Save.d.carnet || { n: 0, ok: 0 };
-  $('sScore').textContent = '⭐ ' + starsTotal() + '/' + starsMax();
+  $('sScore').textContent = '⭐ ' + genStars() + '/' + genStarsMax();
   $('sFaults').textContent = '☁️ ' + c.ok + '/' + c.n + ' questions du large';
 }
 let HUB_DECK = [];
@@ -7008,6 +7366,7 @@ function startHub(first) {
   G.state = 'play'; m.t0 = G.t;
   $('hud').classList.remove('hidden');
   M_HUB.start(m, first);
+  setTimeout(lbSync, 2500);
 }
 function resumeHub() { fadeTo(() => { startHub(false); }); }
 function showResults(m) {
@@ -7043,7 +7402,7 @@ function openPause() {
   $('pSub').textContent = hub ? 'Le bateau t\'attend.' : 'Défi en cours : ' + m.def.title;
   $('pTotem').value = Save.d.totem || '';
   $('pCarnet').innerHTML = carnetHTML();
-  $('pFish').classList.toggle('hidden', !Save.d.fish && !Save.d.camp);
+  $('pFish').classList.toggle('hidden', !Save.d.fish && !Save.d.camp && !Save.d.relic);
   $('pauseMenu').classList.remove('hidden');
 }
 function closePause() { G.pausedMenu = false; $('pauseMenu').classList.add('hidden'); }
@@ -7053,7 +7412,7 @@ function carnetHTML() {
   return `<h4>⚓ Carnet de bord de ${esc(totem())}</h4><div style="font-weight:700;margin-bottom:4px">${crewSVG(crew(), 30)} ${crewLine()}</div><div class="carnetHint">Clique sur un défi pour le lancer directement.</div>` + ZONES.map((z, i) => {
     const s = Save.d.stars[z.def.id] || 0;
     return `<div class="zoneLi" data-z="${i}" title="Lancer ce défi"><span>${z.def.icon} ${z.def.title}<span class="go">▶ Lancer</span></span><span class="st">${starStr(z)}</span></div>`;
-  }).join('') + `<div style="margin-top:6px;font-weight:800">${tot}/${starsMax()} étoiles (⛵ = étoile voile) · Questions du large : ${c.ok}/${c.n} justes</div>`;
+  }).join('') + `<div style="margin-top:6px;font-weight:800">${tot}/${starsMax()} étoiles (⛵ = étoile voile)${isleStars() ? ` + ${isleStars()} 🏝 de l'île` : ''} · ${genPts()} pts · Questions du large : ${c.ok}/${c.n} justes</div>`;
 }
 function checkBadge() {
   const allDone = ZONES.every(z => (Save.d.stars[z.def.id] || 0) > 0);
@@ -7113,7 +7472,7 @@ function bindUI() {
 function boot() {
   Save.load(); Snd.on = Save.d.sound !== false;
   try {
-    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); bindFishing(); bindCamp(); initSplashBoat();
+    initScene(); initGame(); bindUI(); bindFleet(); bindCrew(); bindLeader(); bindPlot(); bindProfile(); bindLeagues(); bindPlayers(); bindFishing(); bindCamp(); bindCodes(); bindChat(); initSplashBoat();
     Save.d.boats = Save.d.boats || ['rib']; setBoat(Save.d.boat || 'rib', true);
     if (!Snd.on) { $('soundBtn').textContent = '🔇 Muet'; $('btnSoundMenu').textContent = '🔇 Son coupé'; }
     setEnv('day');
