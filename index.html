@@ -91,13 +91,19 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 #objList li.ok{opacity:.8;text-decoration:line-through}
 #objList li.ok:before{content:"✔";color:#4fdf82}
 #scoreLine{display:flex;gap:12px;margin-top:8px;font-size:13px;font-weight:800}
-#mLeader{margin-top:8px;width:100%}
+.mBtns{display:flex;gap:6px;margin-top:8px}.mBtns .btn{flex:1;min-width:0;padding-left:6px;padding-right:6px}body.mob .mBtns{margin-top:5px}body.mob .mBtns .btn{font-size:12px;padding:4px 6px}
 #scoreLine span{background:#ffffff18;border-radius:8px;padding:3px 8px}
 #mapWrap{position:absolute;top:12px;right:12px;padding:8px;width:216px}
+#wxPanel{position:absolute;right:12px;width:216px;padding:8px 10px;font-size:13px;line-height:1.35;box-sizing:border-box}
+#wxPanel .wxH{font-family:Fredoka;font-weight:700;color:#ffd34d;font-size:14px;display:flex;justify-content:space-between;margin-bottom:3px}#wxPanel .wxH span{font-family:Nunito;font-size:11px;opacity:.7;color:#fff}
+#wxPanel.flash{animation:wxFlash 1.2s}@keyframes wxFlash{0%,40%{box-shadow:0 0 0 3px #ffd34d}100%{box-shadow:none}}
+body.mob #wxPanel{display:none}
 #minimap{width:200px;height:200px;border-radius:10px;display:block;background:#e9f4fb}
 #mapWrap .mapInfo{font-size:11px;opacity:.85;margin-top:5px;display:flex;justify-content:space-between}
 #mapOff{position:absolute;inset:8px 8px 26px 8px;border-radius:10px;background:repeating-linear-gradient(45deg,#334 0 8px,#2a2a3a 8px 16px);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:13px;padding:10px;color:#ffd34d}
 #toolBtns{pointer-events:auto;position:absolute;top:258px;right:12px;display:flex;flex-direction:column;gap:6px;width:216px}
+body:not(.mob) #toolBtns{left:12px;right:auto;width:min(320px,calc(100vw - 250px))}
+#objList.squeeze{overflow-y:auto}
 #toolBtns .row{display:flex;gap:6px}
 #toolBtns .btn{flex:1;font-size:12px;padding:7px 4px;cursor:pointer}
 #sailBtn.off{opacity:.45}
@@ -535,7 +541,7 @@ body.mob #missionPanel h3{font-size:14.5px;margin:0;cursor:pointer;user-select:n
 body.mob #missionPanel h3 #mTitle:after{content:" ▾";opacity:.7;font-size:12px}
 body.mob #missionPanel.collapsed h3 #mTitle:after{content:" ▸"}
 body.mob #missionPanel #objList{margin-top:4px}
-body.mob #missionPanel.collapsed.hubMode #objList,body.mob #missionPanel.collapsed #scoreLine,body.mob #missionPanel.collapsed #mLeader,body.mob #missionPanel.collapsed #hubHint{display:none}
+body.mob #missionPanel.collapsed.hubMode #objList,body.mob #missionPanel.collapsed #scoreLine,body.mob #missionPanel.collapsed #hubHint{display:none}
 body.mob #objList{font-size:12.5px}
 body.mob #scoreLine{margin-top:4px;font-size:12px}
 /* instruments : barre compacte au-dessus des commandes */
@@ -608,12 +614,13 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div id="hubHint" class="carnetHint hidden">👆 Clique sur un défi pour y aller, ou passe sous son arche.</div>
     <ul id="objList"></ul>
     <div id="scoreLine"><span id="sScore">⭐ 0</span><span id="sFaults">❌ 0</span></div>
-    <button type="button" class="btn sec small" id="mLeader">🏆 Classement</button>
+    <div class="mBtns"><button type="button" class="btn sec small" id="mLeader">🏆 Classement</button><button type="button" class="btn sec small chatOpen" id="mChat">💬 Discussion</button></div>
   </div>
   <div id="topCenter">
     <div id="zoneBanner" class="panel hidden"></div>
     <div id="toasts"></div>
   </div>
+  <div id="wxPanel" class="panel hidden"></div>
   <div id="mapWrap" class="panel">
     <canvas id="minimap" width="400" height="400"></canvas>
     <div id="mapOff" class="hidden">📡 GPS et radar en panne<br>Navigue à l'estime&nbsp;!</div>
@@ -690,7 +697,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="cloudLine"></div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v12</span></p>
+    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v26</span></p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -721,7 +728,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v12</span></div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v26</span></div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -1627,7 +1634,7 @@ function scarfRollMat(c1, c2, ru, rv) {
   const t = tex.clone(); t.needsUpdate = true; t.repeat.set(ru, rv);
   return (SCARF_MAT[k] = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, metalness: 0 }));
 }
-function makeScout(_shirt, _scarf, jacket = true) {
+function makeScout(_shirt, _scarf, jacket = true, opt) {
   const g = new THREE.Group();
   // foulard : couleurs choisies dans le profil pour l'équipage du joueur (appel sans argument), vert/blanc sinon
   const fc = (_scarf == null && typeof foulardColors === 'function') ? foulardColors() : { c1: UNI.green, c2: UNI.white };
@@ -1648,6 +1655,8 @@ function makeScout(_shirt, _scarf, jacket = true) {
   // chemise bleu marine (torse) + poches de poitrine
   add(g, new THREE.CylinderGeometry(0.21, 0.23, 0.62, 10), navy, 0, 1.05, 0);
   for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.1, 0.1, 0.02), mstd(UNI.navyCuff), s * 0.1, 1.17, 0.215);
+  // chef de patrouille : deux bandes blanches verticales sur le cœur
+  if (opt && opt.cp) for (const dx of [-0.018, 0.018]) add(g, new THREE.BoxGeometry(0.017, 0.12, 0.012), mstd('#ffffff'), 0.1 + dx, 1.18, 0.229);
   // marinière apparente au col (encolure ouverte en V)
   add(g, new THREE.CylinderGeometry(0.1, 0.12, 0.14, 10), marinMat(2), 0, 1.38, 0);
   const v = add(g, triShape(0.2, 0.19), marinMat(3), 0, 1.345, 0.222); v.material.side = THREE.DoubleSide;
@@ -2535,7 +2544,22 @@ function bindInput() {
     if (mob && !was) $('missionPanel').classList.add('collapsed');
     if (!mob) { $('missionPanel').classList.remove('collapsed'); $('toolBtns').classList.remove('open'); }
   };
-  mobCheck(); addEventListener('resize', mobCheck); addEventListener('orientationchange', () => setTimeout(mobCheck, 200));
+  mobCheck(); addEventListener('resize', mobCheck);
+  // ordinateur : le bloc des boutons se place juste sous le carnet de bord (à gauche), sans chevaucher la radio
+  const leftLayout = () => {
+    const tb = $('toolBtns'), mp = $('missionPanel'), ol = $('objList');
+    if (document.body.classList.contains('mob')) { tb.style.top = ''; ol.style.maxHeight = ''; ol.classList.remove('squeeze'); return; }
+    const r = mp.getBoundingClientRect(); tb.style.top = Math.round(r.bottom + 8) + 'px';
+    const rd = $('radio'), tbr = tb.getBoundingClientRect();
+    const limit = rd && !rd.classList.contains('hidden') && rd.offsetParent ? rd.getBoundingClientRect().top - 8 : innerHeight - 8;
+    const over = tbr.bottom - limit;
+    if (over > 0) { const h = Math.max(110, ol.getBoundingClientRect().height - over); ol.style.maxHeight = h + 'px'; ol.classList.add('squeeze'); }
+    else if (ol.classList.contains('squeeze') && ol.scrollHeight <= ol.clientHeight + 1 - over) { ol.style.maxHeight = ''; ol.classList.remove('squeeze'); }
+  };
+  // bulletin météo sous la carte (navigation libre, ordinateur)
+  const wxLayout = () => { const p = $('wxPanel'), mw = $('mapWrap'), show = !document.body.classList.contains('mob') && !!WX.lastMsg && !!(G.mission && G.mission.def.hub) && G.state === 'play' && !(typeof FISH !== 'undefined' && FISH.on);
+    p.classList.toggle('hidden', !show); if (show) p.style.top = Math.round(mw.getBoundingClientRect().bottom + 8) + 'px'; };
+  setInterval(() => { leftLayout(); wxLayout(); }, 300); addEventListener('resize', leftLayout); addEventListener('orientationchange', () => setTimeout(mobCheck, 200));
   $('prompt').addEventListener('click', () => { Snd.init(); onKey('e'); });
   $('gear').addEventListener('click', () => onKey('x'));
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) $('touch').classList.add('on');
@@ -3035,6 +3059,7 @@ const BCOL = { port: '#d01f2f', stbd: '#0a8a3a', N: '#111', S: '#111', E: '#111'
 function drawChart(g, W, H, cx, cz, scale, big) {
   const X = x => W / 2 + (x - cx) / scale, Y = z => H / 2 + (z - cz) / scale;
   g.fillStyle = '#e4f2fb'; g.fillRect(0, 0, W, H);
+  drawChartUnder(g, W, H, X, Y, scale, big);
   // hauts-fonds
   for (const s of WORLD.spots) { if (s.type !== 0) continue; g.fillStyle = '#b5ddf2'; g.beginPath(); g.arc(X(s.x), Y(s.z), s.r / scale, 0, 7); g.fill(); }
   // isobathe
@@ -3070,7 +3095,7 @@ function drawChart(g, W, H, cx, cz, scale, big) {
     const px = NM * 0.25 / scale; g.fillStyle = '#0b2545'; g.fillRect(W - 30 - px, H - 34, px, 6); g.fillText('0,25 mille (463 m)', W - 30 - px, H - 40);
     // noms
     g.font = 'bold 14px Fredoka, sans-serif'; g.fillStyle = '#6d5f3d';
-    [['Port-Louvet', 0, -1150], ["Île aux Mouettes", -800, 150], ['Roches du Loup', 450, 95], ['Anse aux Phoques', -720, -930], ['Basse du Héron', 150, 690], ['Île au Poisson', -1250, 390], ['Île Sauvage', -2400, 1880]].forEach(n => { g.textAlign = 'center'; g.fillText(n[0], X(n[1]), Y(n[2])); });
+    [['Port-Louvet', 0, -1150], ["Île aux Mouettes", -800, 150], ['Roches du Loup', 450, 95], ['Anse aux Phoques', -720, -930], ['Basse du Héron', 150, 690], ['Île au Poisson', -1250, 390], ['Île Sauvage', -2420, 1835]].forEach(n => { g.textAlign = 'center'; g.fillText(n[0], X(n[1]), Y(n[2])); });
     g.textAlign = 'left';
   }
   // bouées
@@ -3087,6 +3112,7 @@ function drawChart(g, W, H, cx, cz, scale, big) {
     if (big && 'NSEW'.includes(b.type)) { g.fillStyle = '#111'; g.font = 'bold 12px Nunito'; g.fillText(b.type, px + 8, py + 4); }
     if (b.type === 'safe' || b.type === 'iso') { g.strokeStyle = b.type === 'safe' ? '#fff' : '#d01f2f'; g.lineWidth = 1.5; g.beginPath(); g.arc(px, py, s * 0.55, 0, 7); g.stroke(); }
   }
+  drawChartOver(g, W, H, X, Y, scale, big);
   // sillage
   if (G.trail.length > 1) {
     g.strokeStyle = 'rgba(214,69,69,.6)'; g.setLineDash([3, 3]); g.lineWidth = 1.5; g.beginPath();
@@ -3522,9 +3548,16 @@ function wxChange(next, instant) {
   WX.t = rand(150, 230);
   if (instant) { WX.dir = WX.tdir; WX.kn = WX.tkn; }
 }
-function wxBulletin() {
+function wxBulletin(quiet) {
   const w = WX_LIST[WX.cur];
-  say([`📻 <b>Bulletin météo</b> : ${w.icon} ${w.msg} Vent de <b>${dirName(WX.tdir)}</b>, <b>${WX.tkn} nœuds</b> : force <b>${beaufort(WX.tkn)}</b> Beaufort.`]);
+  const txt = `${w.icon} ${w.msg} Vent de <b>${dirName(WX.tdir)}</b>, <b>${WX.tkn} nœuds</b> : force <b>${beaufort(WX.tkn)}</b> Beaufort.`;
+  if (document.body.classList.contains('mob')) return say([`📻 <b>Bulletin météo</b> : ${txt}`]);
+  // sur ordinateur : à droite, sous la carte
+  const p = $('wxPanel'); WX.lastMsg = txt;
+  p.innerHTML = `<div class="wxH">📻 Bulletin météo <span>${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span></div><div class="wxT">${txt}</div>`;
+  if (quiet) return;
+  p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
+  if (Snd.tone) { Snd.tone(1046, 0.08, 'sine', 0.06); Snd.tone(1318, 0.12, 'sine', 0.06, 0, 0.1); }
 }
 function wxEnterHub(first) {
   if (first) wxChange('beau', true);
@@ -3532,6 +3565,7 @@ function wxEnterHub(first) {
   WX.dir = WX.tdir; WX.kn = WX.tkn; WX.rain = w.rain;
   G.windFrom = WX.dir; G.windKn = WX.kn; WAVE.amp = w.amp;
   applyEnvObj(ENV[w.env]); CUR_ENV = w.env;
+  if (!document.body.classList.contains('mob')) wxBulletin(true);
 }
 function wxUpdate(dt) {
   WX.t -= dt;
@@ -4112,6 +4146,14 @@ function drawPennant(cv, c) {
     const p = new Path2D(c.emb || BIRD_PATH); g.fillStyle = '#ffffff'; g.strokeStyle = '#14213d'; g.lineWidth = 3; g.stroke(p); g.fill(p);
     g.restore();
   } catch (e) { }
+}
+/* fanion de patrouille en ogive (bordure, emblème) pour le staff */
+function crewStaffTex() {
+  const c = crew(), cv = document.createElement('canvas'); cv.width = 256; cv.height = 170; const g = cv.getContext('2d'), W = 256, H = 170;
+  const shape = () => { g.beginPath(); g.moveTo(4, 4); g.quadraticCurveTo(W * 0.72, 4, W - 6, H / 2); g.quadraticCurveTo(W * 0.72, H - 4, 4, H - 4); g.closePath(); };
+  shape(); g.fillStyle = c.c1; g.fill(); g.lineWidth = 14; g.strokeStyle = c.c2; g.stroke();
+  try { g.save(); g.translate(46, H / 2 - 52); g.scale(1.6, 1.6); const p = new Path2D(c.emb || BIRD_PATH); g.fillStyle = c.c2; g.fill(p); g.restore(); } catch (e) { }
+  const t = new THREE.CanvasTexture(cv); t.alpha = true; return t;
 }
 function crewFlagTex() {
   if (!CREW_TEX) {
@@ -5467,8 +5509,8 @@ function fishDockDist(x, z, rects = FDOCK) {
 function fishHub(m, dt) {
   if (FISH.on) { fishUpdate(dt); return true; }
   const slow = Math.abs(P.u) / KN < 1.5, bm = P.mesh.userData.beam / 2 + 4.5;
-  const ok = !slow ? false : dist(P.x, P.z, -1110, 450) < 60 && fishDockDist(P.x, P.z) < bm ? 'fish' : WILD.dockC && dist(P.x, P.z, WILD.dockC.x, WILD.dockC.z) < 80 && fishDockDist(P.x, P.z, WILD.dock) < bm ? 'wild' : false;
-  if (ok !== (m.fishDock || false)) { m.fishDock = ok; m.near = undefined; showPrompt(ok ? '⚓ Débarquer sur le ponton' : null); }
+  const ok = !slow ? false : dist(P.x, P.z, -1110, 450) < 60 && fishDockDist(P.x, P.z) < bm ? 'fish' : WILD.dockC && dist(P.x, P.z, WILD.dockC.x, WILD.dockC.z) < 80 && fishDockDist(P.x, P.z, WILD.dock) < bm ? 'wild' : (m.beachPt = wildFindBeach(P.x, P.z)) ? 'wildbeach' : false;
+  if (ok !== (m.fishDock || false)) { m.fishDock = ok; m.near = undefined; showPrompt(ok ? (ok === 'wildbeach' ? '⚓ Débarquer sur la plage' : '⚓ Débarquer sur le ponton') : null); }
   return ok;
 }
 
@@ -5490,7 +5532,7 @@ function fishWalkable(x, z) {
   if (!(fishOnDock(x, z) || pip(x, z, FISH.walkPts))) return false;
   return !FISH.obs.some(o => dist(x, z, o.x, o.z) < o.r);
 }
-function fishNearDock(w) { const p = (w || FISH.men[0]).mesh.position; return fishOnDock(p.x, p.z, 7); }
+function fishNearDock(w) { const p = (w || FISH.men[0]).mesh.position; return FISH.landKind === 'beach' ? dist(p.x, p.z, FISH.bx, FISH.bz) < 14 : fishOnDock(p.x, p.z, 7); }
 function fishStroll() {
   FISH.ph = 'stroll'; FISH.wh = 270; FISH.trail = [];
   if (FISH.rod) FISH.rod.visible = false; if (FISH.rod2) FISH.rod2.visible = false;
@@ -5540,24 +5582,24 @@ function fishLand(m) {
   const which = m.fishDock; Snd.init(); showPrompt(null); m.fishDock = false; skyClear(); G.warp = 1; updateWarpBtn();
   FISH.on = true; FISH.sail = P.sail; if (P.sail) setSail(false, true);
   P.locked = true; P.thr = 0; P.cruise = 0; P.rud = 0;
-  FISH.isl = which === 'wild' ? 'wild' : 'fish'; badgeEvent(FISH.isl === 'wild' ? 'wild' : 'isle');
+  FISH.isl = which === 'wild' || which === 'wildbeach' ? 'wild' : 'fish'; FISH.landKind = which === 'wildbeach' ? 'beach' : 'dock'; badgeEvent(FISH.isl === 'wild' ? 'wild' : 'isle');
   FISH.bx = P.x; FISH.bz = P.z; FISH.dz = P.z > 450 ? -1 : 1;   // on pêche du côté opposé au bateau
-  const dz = FISH.dz, Y = 0.85, WS = FISH.isl === 'wild' ? wildLandSetup() : null;
+  const dz = FISH.dz, Y = 0.85, WS = which === 'wildbeach' ? wildBeachLandSetup(m.beachPt) : FISH.isl === 'wild' ? wildLandSetup() : null;
   if (!WS) { FISH.fo = { x: -1103, z: 450 + dz * 1.0, y: 0.85, dx: 0, dz }; FISH.afterWalk = 'idle'; }
   const spots = WS ? WS.spots : [{ x: -1103, z: 450 + dz * 1.0, ry: dz > 0 ? 0 : Math.PI }, { x: -1090.6, z: 450 - dz * 3, ry: Math.PI / 2 }, { x: -1106.5, z: 450 + dz * 0.6, ry: dz > 0 ? 0.5 : Math.PI - 0.5 }];
   FISH.men = P.mesh.userData.crew.map((c, i) => {
-    c.getWorldPosition(_fv); const s = makeScout(undefined, undefined, false); s.position.copy(_fv); s.rotation.y = -P.h * D2R + Math.PI; scene.add(s); c.visible = false;
+    c.getWorldPosition(_fv); const s = makeScout(undefined, undefined, false, i === 0 ? { cp: true } : null); s.position.copy(_fv); s.rotation.y = -P.h * D2R + Math.PI; scene.add(s); c.visible = false;
     const land = WS ? WS.land(i) : { x: clamp(P.x + (i - 1) * 2, -1124, -1095), z: 450 + (P.z > 450 ? 0.7 : -0.7) };
     return { mesh: s, from: _fv.clone(), land, spot: spots[i], t: -i * 0.35 };
   });
   FISH.ph = 'jump'; FISH.t = 0; FISH.camT = 0;
-  fishBuildGear(); if (WS) { FISH.rod.visible = false; if (FISH.rod2) FISH.rod2.visible = false; }
+  fishBuildGear(); fishStaff(FISH.men[0].mesh); if (WS) { FISH.rod.visible = false; if (FISH.rod2) FISH.rod2.visible = false; }
   $('fishUI').classList.remove('hidden'); document.body.classList.add('fishing'); fishSetUI();
   Snd.splash && Snd.tone(300, 0.12, 'sine', 0.08, 120);
 }
 function fishLeave() {
   if (!FISH.on || FISH.ph === 'back') return;
-  if ((FISH.ph === 'stroll' || FISH.isl === 'wild') && !fishNearDock()) return fishMsg('Retourne au ponton pour rembarquer.');
+  if ((FISH.ph === 'stroll' || FISH.isl === 'wild') && !fishNearDock()) return fishMsg(FISH.landKind === 'beach' ? 'Retourne au bateau pour rembarquer.' : 'Retourne au ponton pour rembarquer.');
   FISH.ph = 'back'; FISH.t = 0; fishSetUI();
   FISH.men.forEach((w, i) => { w.from = w.mesh.position.clone(); w.t = -i * 0.25; });
   if (FISH.bob) FISH.bob.visible = false; if (FISH.line) FISH.line.visible = false; if (FISH.fishMesh) { scene.remove(FISH.fishMesh); FISH.fishMesh = null; }
@@ -5568,7 +5610,8 @@ function fishEnd() {
   for (const w of FISH.men) scene.remove(w.mesh);
   FISH.men = [];
   for (const k of ['bob', 'line', 'fishMesh', 'ripple']) if (FISH[k]) { scene.remove(FISH[k]); FISH[k] = null; }
-  FISH.rod = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.zoom = false; FISH.inside = false; FISH.isl = null; $('huntCross').classList.add('hidden'); FISH.after = null; FISH.spot = null; campClose(false);
+  for (const f of [FISH.staffFlag, FISH.backFlag]) { const k = FLAGS.indexOf(f); if (f && k >= 0) FLAGS.splice(k, 1); } FISH.staffFlag = FISH.backFlag = FISH.backStaff = null;
+  FISH.rod = null; FISH.staff = null; FISH.on = false; FISH.ph = 'off'; FISH.hold = false; FISH.zoom = false; FISH.inside = false; FISH.isl = null; $('huntCross').classList.add('hidden'); FISH.after = null; FISH.spot = null; campClose(false);
   if (P.mesh) P.mesh.userData.crew.forEach(c => c.visible = true);
   P.locked = false;
   if (FISH.sail && P.boat.kind === 'sail') setSail(true, true);
@@ -5576,6 +5619,23 @@ function fishEnd() {
   $('fishUI').classList.add('hidden'); $('fishCard').classList.add('hidden'); document.body.classList.remove('fishing');
 }
 
+/* ---------- le staff du chef de patrouille (bâton + fanion), tenu à la main droite ---------- */
+function fishStaff(m) {
+  const arm = m.userData.limbs && m.userData.limbs.arms[0]; if (!arm) return;
+  const s = new THREE.Group(); s.position.set(0, -0.6, 0.06); arm.add(s); s.rotation.x = 0.28;   // compense l'angle du bras
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 1.75, 6), mstd('#d2b07a')); pole.position.y = 0.32; s.add(pole);
+  add(s, new THREE.SphereGeometry(0.035, 6, 4), mstd('#d2b07a'), 0, 1.2, 0);
+  const f = makeFlag(crewStaffTex(), 0.55, 0.37); f.position.set(-0.02, 0.98, 0); f.rotation.y = Math.PI; s.add(f);   // le fanion flotte sur le côté
+  for (const y of [0.83, 0.98, 1.12]) add(s, new THREE.CylinderGeometry(0.035, 0.035, 0.03, 8), mstd('#14213d'), 0, y, 0);
+  FISH.staff = s; FISH.staffFlag = f;
+  // le même staff, porté en bandoulière dans le dos (en diagonale) quand les mains sont prises
+  const b = new THREE.Group(); b.position.set(0, 1.0, -0.3); b.rotation.set(-0.12, 0, 0.62); m.add(b);
+  const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 1.75, 6), mstd('#d2b07a')); b.add(bp);
+  for (const y of [0.5, 0.65, 0.79]) add(b, new THREE.CylinderGeometry(0.035, 0.035, 0.03, 8), mstd('#14213d'), 0, y, 0);
+  const bf = makeFlag(crewStaffTex(), 0.5, 0.33); bf.position.set(-0.02, 0.65, 0); bf.rotation.y = Math.PI; b.add(bf);
+  const strap = add(m, new THREE.BoxGeometry(0.035, 0.62, 0.012), mstd('#5a3b22'), -0.02, 1.07, 0.227); strap.rotation.z = -0.62;   // la sangle devant
+  b.userData.strap = strap; FISH.backStaff = b; FISH.backFlag = bf; b.visible = strap.visible = false;
+}
 /* ---------- canne, fil, bouchon ---------- */
 function fishBuildGear() {
   const main = FISH.men[0].mesh;
@@ -5722,7 +5782,7 @@ function fishUpdate(dt) {
         const k = clamp(w.t / 0.6, 0, 1); if (k < 1) done = false;
         w.air = w.t >= 0 && k < 1;
         if (w.t < 0) return;
-        m.position.set(w.from.x + (w.land.x - w.from.x) * k, w.from.y + (0.85 - w.from.y) * k + Math.sin(k * Math.PI) * 1.4, w.from.z + (w.land.z - w.from.z) * k);
+        m.position.set(w.from.x + (w.land.x - w.from.x) * k, w.from.y + ((w.land.y != null ? w.land.y : 0.85) - w.from.y) * k + Math.sin(k * Math.PI) * 1.4, w.from.z + (w.land.z - w.from.z) * k);
         if (k >= 1 && !w.landed) { w.landed = true; Snd.tone(140, 0.08, 'sine', 0.1); }
       } else if (ph === 'walk') {
         const tg = w.via || w.spot, dx = tg.x - m.position.x, dz = tg.z - m.position.z, d = Math.hypot(dx, dz);
@@ -5744,6 +5804,10 @@ function fishUpdate(dt) {
   }
   if (ph === 'stroll') fishStrollStep(dt);
   campUpdate(dt); wildUpdate(dt);
+  if (FISH.staff) {
+    const busy = (FISH.rod && FISH.rod.visible) || FISH.climbing || ['hunt', 'bowmake', 'towertop'].includes(FISH.ph);
+    FISH.staff.visible = !busy; FISH.backStaff.visible = FISH.backStaff.userData.strap.visible = busy;
+  }
   for (const w of FISH.men) animScout(w.mesh, dt, { air: w.air || (w === FISH.men[0] && FISH.jy > 0.02), climb: w === FISH.men[0] && FISH.climbing });
   // canne : position selon la phase
   if (FISH.rod) {
@@ -5817,7 +5881,7 @@ function fishCamera(dt, snap) {
   if (['climb', 'towertop', 'descend'].includes(FISH.ph)) return towerCamera(dt, snap);
   const dz = FISH.dz || 1, back = FISH.ph === 'jump' || FISH.ph === 'back';
   const k = snap ? 1 : 1 - Math.exp(-dt * (back ? 2 : 3));
-  const st = ['stroll', 'fire', 'build', 'code', 'codeok', 'wcamp', 'bowmake'].includes(FISH.ph) && FISH.men[0], sp = st && st.mesh.position;
+  const st = (['stroll', 'fire', 'build', 'code', 'codeok', 'wcamp', 'bowmake'].includes(FISH.ph) || (!FISH.fo && FISH.ph !== 'back')) && FISH.men[0], sp = st && st.mesh.position;
   if (back && FISH.ph === 'back') _v.set(P.x - hx(P.h) * 14, 7, P.z - hz(P.h) * 14);
   else if (st) _v.set(sp.x - hx(FISH.wh) * 7, sp.y + 3.6, sp.z - hz(FISH.wh) * 7);
   else { const F = FISH.fo || { x: -1103, z: 450, y: 0.85, dx: 0, dz: dz }; _v.set(F.x - F.dx * 7.5 - F.dz * 6.5, F.y + 2.8, F.z - F.dz * 7.5 + F.dx * 6.5); }
@@ -6836,6 +6900,11 @@ function buildWildIsland(trees) {
   scene.add(trunk); scene.add(crown);
   // rochers au pied de la falaise
   for (let i = 0; i < 14; i++) { const p = wPoint(-Math.PI / 2 + rand(-0.6, 0.6), rand(1.0, 1.06)); addRock(p.x, p.z, rand(3, 7), true, 'les rochers de la Falaise'); }
+  // côtes rocheuses : on ne peut pas y accoster
+  for (const [t0, n] of [[-2.45, 'la Pointe aux Cormorans'], [2.62, 'les Roches du Sud-Ouest'], [-0.55, 'les Récifs du Levant']]) {
+    for (let k = -6; k <= 6; k++) { const p = wPoint(t0 + k * 0.022, rand(0.985, 1.03)); addRock(p.x, p.z, rand(2.5, 4.5), true, n); }
+    const c = wPoint(t0, 1.0); WORLD.spots.push({ x: c.x, z: c.z, r: 45, type: 0 });
+  }
   wildDock(); wildRuins(); wildWreck(); wildCliffTop(); wildCoveCamp(); wildAnimals();
 }
 function wInForest(t, r) { const a = wAng(t - Math.PI); return a > -0.85 && a < 0.95 && r > 0.3 && r < 0.88; }
@@ -7169,15 +7238,135 @@ function wildUpdate(dt) {
   const p = FISH.men[0] && FISH.men[0].mesh.position;
   if (p) { if (wildH(p.x, p.z) > 19) badgeEvent('cliff'); if (dist(p.x, p.z, WL.wreck.x, WL.wreck.z) < 16) badgeEvent('wreck'); }
 }
+/* accoster sur une plage : du sable tout près du bateau (pas de falaise, pas de rochers) */
+function wildBeachOK(x, z) {
+  const h = wildH(x, z); if (h < 0.15 || h > 1.4) return false;
+  const { t } = wPolar(x, z); if (Math.exp(-Math.pow(wAng(t + Math.PI / 2) / 0.5, 2)) > 0.25) return false;   // côte de la falaise
+  if (Math.abs(wildH(x + 1.5, z) - h) > 1 || Math.abs(wildH(x, z + 1.5) - h) > 1) return false;
+  if (wHit(x, z)) return false;
+  return !WORLD.rocks.some(r => r.visible && dist(x, z, r.x, r.z) < r.r + 4);
+}
+function wildFindBeach(bx, bz) {
+  if (Math.abs(bx - WILD.x) > WILD.rx * 1.4 || Math.abs(bz - WILD.z) > WILD.rz * 1.4) return null;
+  if (WORLD.rocks.some(r => r.visible && dist(bx, bz, r.x, r.z) < r.r + 14)) return null;   // au milieu des rochers : pas d'accostage
+  for (let d = 3; d <= 12; d += 1.5) for (let a = 0; a < 360; a += 15) { const x = bx + hx(a) * d, z = bz + hz(a) * d; if (wildBeachOK(x, z)) return { x, z }; }
+  return null;
+}
+function wildBeachLandSetup(pt) {
+  FISH.fo = null; FISH.afterWalk = 'stroll'; FISH.look = null;
+  const dx = pt.x - P.x, dz = pt.z - P.z, L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L;   // du bateau vers la plage
+  FISH.wh = bearing(P.x, P.z, pt.x, pt.z);
+  const spot = (i, d) => { let x = pt.x + ux * d + uz * (i - 1) * 1.2, z = pt.z + uz * d - ux * (i - 1) * 1.2; if (!wildBeachOK(x, z) && wildH(x, z) < 0.15) { x = pt.x; z = pt.z; } return { x, z }; };
+  return { land: i => { const p = spot(i, 0.5); return { x: p.x, z: p.z, y: Math.max(wildH(p.x, p.z), 0.2) }; },
+    spots: [0, 1, 2].map(i => Object.assign(spot(i, 3), { ry: Math.atan2(ux, uz) })) };
+}
 /* débarquement : les scouts posent le pied sur le ponton puis partent à l'aventure */
 function wildLandSetup() {
   const c = WL.dockCoast, z = WILD.z;
-  FISH.fo = null; FISH.afterWalk = 'stroll';
+  FISH.fo = null; FISH.afterWalk = 'stroll'; FISH.wh = 270; FISH.look = null;
   return { land: i => ({ x: clamp(P.x + (i - 1) * 2, c.x + 2, c.x + 38), z: z + (P.z > z ? 0.7 : -0.7) }), spots: [0, 1, 2].map(i => ({ x: c.x - 6 - i * 1.2, z: z + (i - 1) * 1.0, ry: -Math.PI / 2 })) };
 }
 function bindWild() {
   $('ibItems').addEventListener('click', e => { const b = e.target.closest('[data-bw]'); if (b) bowPick(b.dataset.bw); const w = e.target.closest('[data-wp]'); if (w) wildCampPick(w.dataset.wp); });
   $('fishBowBtn').onclick = () => { Snd.click(); huntToggle(); };
+}
+
+/* =========================================================
+   CARTE MARINE : lignes de sonde (isobathes 5 m et 10 m),
+   sondes chiffrées, feux des bouées et des phares, amers,
+   rose des vents.
+   ========================================================= */
+const CH = { soundings: null };
+const LIGHT_TXT = { port: 'Fl.R.4s', stbd: 'Fl.G.4s', N: 'Q', E: 'Q(3)10s', S: 'Q(6)+LFl.15s', W: 'Q(9)15s', iso: 'Fl(2)5s', safe: 'LFl.10s', special: 'Fl.Y.4s', wreck: 'Fl.Bu.3s' };
+function chLands() { return WORLD.lands.filter(l => l.pts && l.kind !== 'pontoon' && l.pts.length > 4); }
+function chSegDist(x, z, a, b) { const dx = b[0] - a[0], dz = b[1] - a[1], L = dx * dx + dz * dz || 1, k = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / L, 0, 1); return Math.hypot(a[0] + dx * k - x, a[1] + dz * k - z); }
+function chLandDist(x, z) {
+  let best = 1e9;
+  for (const l of chLands()) { const p = l.pts; for (let i = 0; i < p.length; i++) { const d = chSegDist(x, z, p[i], p[(i + 1) % p.length]); if (d < best) best = d; } }
+  return best;
+}
+/* sondes : calculées une seule fois (plus on s'éloigne de la côte, plus c'est profond) */
+function chSoundings() {
+  if (CH.soundings) return CH.soundings;
+  const out = []; let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let x = -3200; x <= 3200; x += 210) for (let z = -1500; z <= 3200; z += 210) {
+    const px = x + (rnd() - 0.5) * 120, pz = z + (rnd() - 0.5) * 120;
+    if (landAt(px, pz)) continue;
+    const d = chLandDist(px, pz); if (d < 35) continue;
+    let depth = clamp(1.5 + d / 22 + (rnd() - 0.5) * 3, 2, 42);
+    for (const s of WORLD.spots) if (s.type === 0 && dist(px, pz, s.x, s.z) < s.r) depth = Math.min(depth, 1 + dist(px, pz, s.x, s.z) / s.r * 3);
+    out.push({ x: px, z: pz, d: Math.round(depth * 10) / 10 });
+  }
+  return (CH.soundings = out);
+}
+/* sous les terres : bandes de petits fonds et lignes de sonde */
+function drawChartUnder(g, W, H, X, Y, scale) {
+  const lands = chLands().filter(l => { const b = l.bb || (l.bb = bboxOf(l.pts)); return X(b.x1) > -300 && X(b.x0) < W + 300 && Y(b.z1) > -300 && Y(b.z0) < H + 300; });
+  const path = l => { g.beginPath(); l.pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.closePath(); };
+  g.lineJoin = 'round';
+  const ring = (meters, line, fill) => {
+    const w = 2 * meters / scale;
+    for (const l of lands) { path(l); g.strokeStyle = line; g.lineWidth = w; g.stroke(); }
+    for (const l of lands) { path(l); g.strokeStyle = fill; g.lineWidth = Math.max(1, w - 2.2); g.stroke(); }
+  };
+  ring(140, '#8fc0e0', '#e4f2fb');   // isobathe 10 m
+  ring(60, '#7fb6dc', '#c9e4f5');    // isobathe 5 m (petits fonds en bleu clair)
+  g.lineJoin = 'miter';
+}
+/* au-dessus : sondes, feux, amers, noms, rose des vents (grande carte seulement) */
+function drawChartOver(g, W, H, X, Y, scale, big) {
+  if (!big) return;
+  // sondes
+  g.font = 'italic 11px Georgia, serif'; g.fillStyle = '#335c80'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const s of chSoundings()) { const px = X(s.x), py = Y(s.z); if (px < 10 || py < 10 || px > W - 10 || py > H - 10) continue; const n = Math.floor(s.d), dec = Math.round((s.d - n) * 10);
+    g.fillText(String(n), px, py); if (n < 10 && dec) { g.font = 'italic 8px Georgia, serif'; g.fillText(String(dec), px + 6, py + 4); g.font = 'italic 11px Georgia, serif'; } }
+  // feux : flamme magenta + caractéristiques
+  const flare = (px, py) => { g.save(); g.translate(px, py); g.rotate(-Math.PI / 4); g.fillStyle = 'rgba(208,47,176,.85)'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(5, -9, 0, -18); g.quadraticCurveTo(-5, -9, 0, 0); g.fill(); g.restore(); };
+  g.font = 'bold 10px Nunito, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  for (const b of WORLD.buoys) {
+    const t = LIGHT_TXT[b.type]; if (!t) continue;
+    const px = X(b.x), py = Y(b.z); if (px < -20 || py < -20 || px > W + 20 || py > H + 20) continue;
+    flare(px, py); g.fillStyle = '#8a1f75';
+    if (b.type === 'port') { g.textAlign = 'right'; g.fillText(t, px - 7, py + 4); g.textAlign = 'left'; } else g.fillText(t, px + 9, b.type === 'stbd' ? py + 4 : py - 9);
+  }
+  for (const [x, z, t] of [[-36, -905, 'Fl.R.4s'], [36, -905, 'Fl.G.4s']]) { const px = X(x), py = Y(z); flare(px, py); g.fillStyle = '#8a1f75'; g.fillText(t, px + 8, py - 10); }
+  for (const lh of WORLD.lighthouses) {
+    const px = X(lh.position.x), py = Y(lh.position.z); flare(px, py);
+    g.fillStyle = '#111'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 3 : 7; g.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r); } g.closePath(); g.fill();
+    g.fillStyle = '#8a1f75'; g.font = 'bold 11px Nunito, sans-serif'; g.fillText('Fl.5s 24m 12M', px + 10, py - 12); g.font = 'bold 10px Nunito, sans-serif';
+  }
+  // amers
+  const amer = (x, z, sym, label) => {
+    const px = X(x), py = Y(z); if (px < -30 || py < -30 || px > W + 30 || py > H + 30) return;
+    g.strokeStyle = '#111'; g.fillStyle = '#111'; g.lineWidth = 1.5;
+    if (sym === 'church') { g.beginPath(); g.arc(px, py, 4, 0, 7); g.stroke(); g.beginPath(); g.moveTo(px, py - 4); g.lineTo(px, py - 12); g.moveTo(px - 3.5, py - 9); g.lineTo(px + 3.5, py - 9); g.stroke(); }
+    else if (sym === 'tower') { g.beginPath(); g.arc(px, py, 4, 0, 7); g.stroke(); g.fillRect(px - 1.5, py - 13, 3, 9); }
+    else if (sym === 'mast') { g.beginPath(); g.arc(px, py, 3, 0, 7); g.stroke(); g.beginPath(); g.moveTo(px, py - 3); g.lineTo(px, py - 14); g.stroke(); g.fillRect(px, py - 14, 6, 4); }
+    else if (sym === 'wreck') { g.beginPath(); g.moveTo(px - 9, py); g.lineTo(px + 9, py); g.moveTo(px - 4, py - 5); g.lineTo(px - 4, py + 5); g.moveTo(px + 3, py - 5); g.lineTo(px + 3, py + 5); g.stroke(); }
+    else if (sym === 'ruins') { g.setLineDash([2, 2]); g.strokeRect(px - 6, py - 5, 12, 10); g.setLineDash([]); }
+    else if (sym === 'cairn') { g.beginPath(); g.moveTo(px - 5, py + 4); g.lineTo(px, py - 6); g.lineTo(px + 5, py + 4); g.closePath(); g.stroke(); }
+    else if (sym === 'cliff') { g.beginPath(); for (let i = -3; i <= 3; i++) { g.moveTo(px + i * 6, py); g.lineTo(px + i * 6 + 2, py + 6); } g.stroke(); }
+    g.font = 'italic bold 11px Georgia, serif'; g.textAlign = 'left'; g.fillText(label, px + 9, py + 4);
+  };
+  amer(-60, -1190, 'church', 'Égl.');
+  amer(-735, 150, 'mast', 'Mât');
+  if (CAMP.tower) amer(CAMP.tower.x, CAMP.tower.z, 'tower', 'Tour');
+  if (typeof WL !== 'undefined' && WL.ruins) {
+    amer(WL.ruins.x, WL.ruins.z, 'ruins', 'Ruines'); amer(WL.wreck.x, WL.wreck.z, 'wreck', 'Épave'); amer(WL.cliff.x, WL.cliff.z + 3, 'cairn', 'Cairn');
+    const cl = wPoint(-Math.PI / 2, 1.0); amer(cl.x, cl.z, 'cliff', 'Falaise');
+    g.font = 'bold 13px Fredoka, sans-serif'; g.fillStyle = '#6d5f3d'; g.textAlign = 'center';
+    const cv = wPoint(Math.PI / 2, 1.45); g.fillText('Crique', X(cv.x), Y(cv.z));
+    const pn = wPoint(-2.45, 1.08); g.fillText('Pointe aux Cormorans', X(pn.x), Y(pn.z));
+  }
+  // rose des vents
+  const rx = W - 62, ry = 62, R = 38;
+  g.strokeStyle = '#8a1f75'; g.lineWidth = 1; g.beginPath(); g.arc(rx, ry, R, 0, 7); g.stroke(); g.beginPath(); g.arc(rx, ry, R - 6, 0, 7); g.stroke();
+  for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2, r0 = i % 8 ? R - 6 : R - 14; g.beginPath(); g.moveTo(rx + Math.sin(a) * r0, ry - Math.cos(a) * r0); g.lineTo(rx + Math.sin(a) * R, ry - Math.cos(a) * R); g.stroke(); }
+  g.fillStyle = '#8a1f75'; g.beginPath(); g.moveTo(rx, ry - R + 4); g.lineTo(rx + 5, ry); g.lineTo(rx, ry - 4); g.lineTo(rx - 5, ry); g.closePath(); g.fill();
+  g.font = 'bold 12px Nunito, sans-serif'; g.textAlign = 'center'; g.fillText('N', rx, ry - R - 4);
+  // légende
+  g.font = '11px Nunito, sans-serif'; g.fillStyle = '#335c80'; g.textAlign = 'right'; g.fillText('Sondes en mètres · isobathes 5 m et 10 m', W - 16, H - 52);
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
 }
 /* =========================================================
    MISSIONS
