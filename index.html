@@ -713,7 +713,6 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="btnRow"><button class="btn sec small" id="btnReset">♻ Effacer ma progression</button></div>
   <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel</div>
 </div></div>
 <!-- LESSONS -->
@@ -757,7 +756,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   </div>
   <div id="pf_game" class="hidden"></div>
   <div class="plotMsg" id="pfMsg"></div>
-  <div class="pfPrivacy">🔒 On ne te demande ni ton nom, ni ton âge, ni ton adresse. Si tu publies tes scores, ton <b>totem</b>, ton <b>groupe</b>, sa <b>ville</b> et ton <b>équipage</b> sont visibles par tous les joueurs. Ces informations restent sur ton appareil tant que tu ne publies rien.</div>
+  <div class="pfPrivacy">🔒 On ne te demande ni ton nom, ni ton âge, ni ton adresse. Ton <b>totem</b>, ton <b>groupe</b>, sa <b>ville</b> et ton <b>équipage</b> apparaissent dans les classements, visibles par tous les joueurs.</div>
   <div class="btnRow"><button class="btn sec" id="pfLater">Plus tard</button><button class="btn green" id="pfSave">💾 Enregistrer</button></div>
 </div></div>
 <!-- SOUTIEN -->
@@ -834,7 +833,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
   <div class="lbLeague" id="lbLeague"></div>
   <div class="lbTabs" id="lbTabs"></div>
   <div id="lbBody"></div>
-  <div class="btnRow" style="justify-content:space-between;align-items:center"><label class="lbPub"><input type="checkbox" id="lbPublish" checked> Publier mes scores (sous mon totem)</label><button class="btn sec" id="lbClose">Fermer ✕</button></div>
+  <div class="btnRow"><button class="btn sec" id="lbClose">Fermer ✕</button></div>
 </div></div>
 <!-- FLEET -->
 <div id="fleet" class="overlay dim hidden"><div class="paper">
@@ -4188,7 +4187,7 @@ function lbPost(mode, score) {
   score = Math.max(0, Math.round(score));
   const L = Save.d.lbLocal = Save.d.lbLocal || {};
   const best = L[mode] || 0; if (score > best) L[mode] = score; Save.write();
-  if (!lbOn() || Save.d.lbOff || score <= 0) return Promise.resolve(false);
+  if (!lbOn() || score <= 0) return Promise.resolve(false);
   const name = ((Save.d.totem || '').trim() || 'Moussaillon').slice(0, 24);
   const c = crew(), p = profile(), base = { pid: lbPid(), name, crew: c.id, mode, score };
   const full = Object.assign({}, base, { crew_ref: c.id === 'perso' ? (c.ref || null) : null, groupe: p.scout === 'oui' ? (p.groupe || '') : '', ville: p.scout === 'oui' ? (p.ville || '') : '', scout: p.scout || '' });
@@ -4237,7 +4236,6 @@ function openLeader(tab) {
   if (tab) LB_TAB = tab;
   $('leader').classList.remove('hidden');
   if (G.state === 'play') G.pausedMenu = true;
-  $('lbPublish').checked = !Save.d.lbOff;
   renderLeader();
 }
 function closeLeader() {
@@ -4284,8 +4282,18 @@ async function renderLeader() {
       if (!pids.length) { body.innerHTML = mine + '<div class="lbNote">Personne dans cette ligue pour l\'instant : invite tes amis avec 🔗 dans ➕ Ligues !</div>'; return; }
     }
     if (mode.id === 'general') {
-      const rows = await lbRows('general', 50, pids);
-      const stm = {}; if (rows.length) { try { for (const r of await lbRows('etoiles', 1000, rows.map(r => r.pid))) stm[r.pid] = r.score; } catch (e) { } }
+      // on fusionne tous les classements : les joueurs qui n'ont pas encore de score « général »
+      // (ancienne version du jeu) apparaissent avec arcade + île, et leurs étoiles
+      const get = m => lbRows(m, 1000, pids).catch(() => []);
+      const [gR, eR, aR, pR] = await Promise.all(['general', 'etoiles', 'arcade', 'peche'].map(get));
+      const P = {}, at = r => (P[r.pid] = P[r.pid] || Object.assign({ gen: 0, arc: 0, pe: 0, st: null }, r));
+      for (const r of gR) at(r).gen = Number(r.score) || 0;
+      for (const r of aR) at(r).arc = Number(r.score) || 0;
+      for (const r of pR) at(r).pe = Number(r.score) || 0;
+      for (const r of eR) at(r).st = Number(r.score) || 0;
+      const rows = Object.values(P).map(p => Object.assign(p, { score: Math.max(p.gen, p.arc + p.pe) }))
+        .filter(p => p.score > 0 || p.st > 0).sort((a, b) => b.score - a.score || (b.st || 0) - (a.st || 0)).slice(0, 100);
+      const stm = {}; for (const r of rows) if (r.st != null) stm[r.pid] = r.st;
       const map = await crewsByIds([...new Set(rows.map(r => r.crew_ref).filter(Boolean))]);
       if (token !== renderLeader.tok) return;
       const me = lbPid();
@@ -4326,7 +4334,6 @@ function bindLeader() {
   $('lbClose').onclick = closeLeader;
   $('lbLeague').addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if (!b) return; Snd.click(); LB_LEAGUE = b.dataset.lg || null; renderLeader(); });
   $('lbTabs').addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (!b) return; Snd.click(); LB_TAB = b.dataset.lb; renderLeader(); });
-  $('lbPublish').onchange = e => { Save.d.lbOff = !e.target.checked; Save.write(); };
   for (const id of ['btnLeader', 'pLeader']) if ($(id)) $(id).onclick = () => { Snd.click(); openLeader(); };
 }
 
@@ -5309,6 +5316,24 @@ function buildFishIsland(trees) {
   sg.position.set(-1131, 2.4, 446.8); sg.rotation.y = Math.PI / 2; scene.add(sg);
   add(scene, new THREE.CylinderGeometry(0.08, 0.08, 1.8, 5), wood, -1131, 1.3, 446.8);
   campSetupWorld(flames, fl);
+  fishDangers();
+}
+/* dangers balisés par des cardinales autour de l'île (le ponton reste accessible par l'est) */
+function fishDangers() {
+  const D = [
+    { x: -1255, z: 320, r: 22, t: 'N', bx: -1255, bz: 275, n: 'les Roches de la Nageoire' },
+    { x: -1235, z: 575, r: 22, t: 'S', bx: -1235, bz: 620, n: 'le Plateau du Ventre' },
+    { x: -1500, z: 450, r: 20, t: 'W', bx: -1550, bz: 450, n: 'la Basse de la Queue' },
+    { x: -1050, z: 522, r: 14, t: 'E', bx: -1008, bz: 522, n: 'la Roche du Museau' }
+  ];
+  D.forEach((d, i) => {
+    const ns = WORLD.spots.length;
+    for (let k = 0; k < 3; k++) addRock(d.x + rand(-0.4, 0.4) * d.r, d.z + rand(-0.4, 0.4) * d.r, rand(3, 5.5), true, d.n);
+    WORLD.spots.length = ns;   // l'eau ne peut teinter que 48 zones : on garde la place pour le haut-fond
+    WORLD.rocks.push({ x: d.x, z: d.z, r: d.r, visible: false, name: d.n, shoal: true });
+    WORLD.spots.unshift({ x: d.x, z: d.z, r: d.r + 12, type: 0 });
+    addBuoy(d.t, d.bx, d.bz, 'fi' + d.t);
+  });
 }
 
 /* ---------- les espèces ---------- */
@@ -7448,13 +7473,6 @@ function bindUI() {
   $('objList').addEventListener('click', e => { if (G.mission && G.mission.def.hub && !G.pausedMenu) zoneClick(e); });
   $('pCarnet').addEventListener('click', zoneClick);
   $('btnSoundMenu').onclick = () => { Snd.init(); toggleSound(); };
-  $('btnReset').onclick = e => {
-    const b = e.currentTarget;
-    if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = '⚠ Clique encore pour tout effacer'; setTimeout(() => { b.dataset.arm = ''; b.textContent = '♻ Effacer ma progression'; }, 4000); return; }
-    b.dataset.arm = ''; b.textContent = '♻ Effacer ma progression';
-    Save.reset(); Save.d.badge = false; Save.d.carnet = { n: 0, ok: 0 }; Save.write();
-    updateArchBanners(); $('pCarnet').innerHTML = carnetHTML(); toast('Progression effacée', 'info');
-  };
   $('lesClose').onclick = () => $('lessons').classList.add('hidden');
   $('pResume').onclick = closePause;
   $('pAbort').onclick = () => { closePause(); resumeHub(); };
