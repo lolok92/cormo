@@ -91,6 +91,7 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 #objList li.ok{opacity:.8;text-decoration:line-through}
 #objList li.ok:before{content:"✔";color:#4fdf82}
 #scoreLine{display:flex;gap:12px;margin-top:8px;font-size:13px;font-weight:800}
+#mLeader{margin-top:8px;width:100%}
 #scoreLine span{background:#ffffff18;border-radius:8px;padding:3px 8px}
 #mapWrap{position:absolute;top:12px;right:12px;padding:8px;width:216px}
 #minimap{width:200px;height:200px;border-radius:10px;display:block;background:#e9f4fb}
@@ -526,7 +527,7 @@ body.mob #missionPanel h3{font-size:14.5px;margin:0;cursor:pointer;user-select:n
 body.mob #missionPanel h3 #mTitle:after{content:" ▾";opacity:.7;font-size:12px}
 body.mob #missionPanel.collapsed h3 #mTitle:after{content:" ▸"}
 body.mob #missionPanel #objList{margin-top:4px}
-body.mob #missionPanel.collapsed.hubMode #objList,body.mob #missionPanel.collapsed #scoreLine,body.mob #missionPanel.collapsed #hubHint{display:none}
+body.mob #missionPanel.collapsed.hubMode #objList,body.mob #missionPanel.collapsed #scoreLine,body.mob #missionPanel.collapsed #mLeader,body.mob #missionPanel.collapsed #hubHint{display:none}
 body.mob #objList{font-size:12.5px}
 body.mob #scoreLine{margin-top:4px;font-size:12px}
 /* instruments : barre compacte au-dessus des commandes */
@@ -599,6 +600,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div id="hubHint" class="carnetHint hidden">👆 Clique sur un défi pour y aller, ou passe sous son arche.</div>
     <ul id="objList"></ul>
     <div id="scoreLine"><span id="sScore">⭐ 0</span><span id="sFaults">❌ 0</span></div>
+    <button type="button" class="btn sec small" id="mLeader">🏆 Classement</button>
   </div>
   <div id="topCenter">
     <div id="zoneBanner" class="panel hidden"></div>
@@ -677,10 +679,6 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="profileCard"></div>
     <div class="totemRow"><label for="totemIn">🏕 Ton totem</label><input id="totemIn" maxlength="24" placeholder="Loutre Agile"><button type="button" class="btn sec small whoOpen">👥 Changer de joueur</button></div>
     <div class="cloudLine"></div>
-    <div class="keys">
-      <span><kbd>↑</kbd> accélérer · <kbd>↓</kbd> ralentir puis reculer · <kbd>←</kbd> <kbd>→</kbd> barrer</span>
-      <span>🖱️ Tout le reste avec les boutons à droite de l'écran, ou leurs raccourcis : <kbd>X</kbd> point mort · <kbd>E</kbd> action · <kbd>M</kbd> carte · <kbd>C</kbd> caméra · <kbd>T</kbd> temps · <kbd>K</kbd> corne · <kbd>S</kbd> son · <kbd>P</kbd> menu · <kbd>1</kbd>–<kbd>4</kbd> réponses</span>
-    </div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
     <p class="credit">Crédit : Laurent Kennel</p>
@@ -4334,7 +4332,7 @@ function bindLeader() {
   $('lbClose').onclick = closeLeader;
   $('lbLeague').addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if (!b) return; Snd.click(); LB_LEAGUE = b.dataset.lg || null; renderLeader(); });
   $('lbTabs').addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (!b) return; Snd.click(); LB_TAB = b.dataset.lb; renderLeader(); });
-  for (const id of ['btnLeader', 'pLeader']) if ($(id)) $(id).onclick = () => { Snd.click(); openLeader(); };
+  for (const id of ['btnLeader', 'pLeader', 'mLeader']) if ($(id)) $(id).onclick = () => { Snd.click(); openLeader(); };
 }
 
 /* =========================================================
