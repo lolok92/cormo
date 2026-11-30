@@ -94,10 +94,8 @@ h1,h2,h3,.title{font-family:Fredoka,'Trebuchet MS',sans-serif;letter-spacing:.3p
 .mBtns{display:flex;gap:6px;margin-top:8px}.mBtns .btn{flex:1;min-width:0;padding-left:6px;padding-right:6px}body.mob .mBtns{margin-top:5px}body.mob .mBtns .btn{font-size:12px;padding:4px 6px}
 #scoreLine span{background:#ffffff18;border-radius:8px;padding:3px 8px}
 #mapWrap{position:absolute;top:12px;right:12px;padding:8px;width:216px}
-#wxPanel{position:absolute;right:12px;width:216px;padding:8px 10px;font-size:13px;line-height:1.35;box-sizing:border-box}
-#wxPanel .wxH{font-family:Fredoka;font-weight:700;color:#ffd34d;font-size:14px;display:flex;justify-content:space-between;margin-bottom:3px}#wxPanel .wxH span{font-family:Nunito;font-size:11px;opacity:.7;color:#fff}
-#wxPanel.flash{animation:wxFlash 1.2s}@keyframes wxFlash{0%,40%{box-shadow:0 0 0 3px #ffd34d}100%{box-shadow:none}}
-body.mob #wxPanel{display:none}
+body:not(.mob) #radio{left:auto;right:12px;bottom:auto;width:min(300px,calc(100vw - 360px))}
+body:not(.mob) #infoCard{left:auto;right:12px;bottom:auto;width:min(300px,calc(100vw - 360px));box-sizing:border-box}
 #minimap{width:200px;height:200px;border-radius:10px;display:block;background:#e9f4fb}
 #mapWrap .mapInfo{font-size:11px;opacity:.85;margin-top:5px;display:flex;justify-content:space-between}
 #mapOff{position:absolute;inset:8px 8px 26px 8px;border-radius:10px;background:repeating-linear-gradient(45deg,#334 0 8px,#2a2a3a 8px 16px);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:13px;padding:10px;color:#ffd34d}
@@ -620,7 +618,6 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div id="zoneBanner" class="panel hidden"></div>
     <div id="toasts"></div>
   </div>
-  <div id="wxPanel" class="panel hidden"></div>
   <div id="mapWrap" class="panel">
     <canvas id="minimap" width="400" height="400"></canvas>
     <div id="mapOff" class="hidden">📡 GPS et radar en panne<br>Navigue à l'estime&nbsp;!</div>
@@ -697,7 +694,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <div class="cloudLine"></div>
     <div class="startRow"><button class="btn green big" id="btnStart">⛵ Larguer les amarres</button><button class="btn big" id="btnArcade" title="Situations en rafale, sans questions ni consignes">⚡ Arcade</button></div>
     <div class="smallRow"><button class="btn sec small chatOpen">💬 Discussion</button><button class="btn sec small" id="btnLeader">🏆 Classement</button><button class="btn sec small leaguesOpen">🏅 Ligues</button><button class="btn sec small kofiOpen">☕ Soutenir le jeu</button></div>
-    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v26</span></p>
+    <p class="credit">Crédit : Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v27</span></p>
     <p class="small">Jeu d'entraînement non officiel. Règles simplifiées (balisage AISM région A, RIPAM, division 240) : réfère-toi à ton formateur et aux textes officiels. Carte et lieux fictifs.</p>
   </div>
 </div>
@@ -728,7 +725,7 @@ body.mob.land #portArrow{top:calc(100px + env(safe-area-inset-top))}
     <b>Questions</b> : clique sur ta réponse ou tape <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Entrée</kbd> passe le message radio.<br>
     <b>Vue</b> : clic-glisser pour tourner la vue, molette pour zoomer.
   </div>
-  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v26</span></div>
+  <div class="credit">Le jeu du Cormoran · crédit Laurent Kennel <span class="buildTag" title="Version construite le 30/11/2026">v27</span></div>
 </div></div>
 <!-- LESSONS -->
 <div id="lessons" class="overlay dim hidden"><div class="paper">
@@ -2550,16 +2547,20 @@ function bindInput() {
     const tb = $('toolBtns'), mp = $('missionPanel'), ol = $('objList');
     if (document.body.classList.contains('mob')) { tb.style.top = ''; ol.style.maxHeight = ''; ol.classList.remove('squeeze'); return; }
     const r = mp.getBoundingClientRect(); tb.style.top = Math.round(r.bottom + 8) + 'px';
-    const rd = $('radio'), tbr = tb.getBoundingClientRect();
-    const limit = rd && !rd.classList.contains('hidden') && rd.offsetParent ? rd.getBoundingClientRect().top - 8 : innerHeight - 8;
+    const tbr = tb.getBoundingClientRect(), limit = innerHeight - 8;
     const over = tbr.bottom - limit;
     if (over > 0) { const h = Math.max(110, ol.getBoundingClientRect().height - over); ol.style.maxHeight = h + 'px'; ol.classList.add('squeeze'); }
     else if (ol.classList.contains('squeeze') && ol.scrollHeight <= ol.clientHeight + 1 - over) { ol.style.maxHeight = ''; ol.classList.remove('squeeze'); }
   };
-  // bulletin météo sous la carte (navigation libre, ordinateur)
-  const wxLayout = () => { const p = $('wxPanel'), mw = $('mapWrap'), show = !document.body.classList.contains('mob') && !!WX.lastMsg && !!(G.mission && G.mission.def.hub) && G.state === 'play' && !(typeof FISH !== 'undefined' && FISH.on);
-    p.classList.toggle('hidden', !show); if (show) p.style.top = Math.round(mw.getBoundingClientRect().bottom + 8) + 'px'; };
-  setInterval(() => { leftLayout(); wxLayout(); }, 300); addEventListener('resize', leftLayout); addEventListener('orientationchange', () => setTimeout(mobCheck, 200));
+  // à droite, sous la carte : la radio de Yann puis la fiche de la bouée proche
+  const rightLayout = () => {
+    const rd = $('radio'), ic = $('infoCard');
+    if (document.body.classList.contains('mob')) { rd.style.top = ''; ic.style.top = ''; return; }
+    let y = $('mapWrap').getBoundingClientRect().bottom + 8;
+    if (rd.offsetParent && !rd.classList.contains('hidden')) { rd.style.top = Math.round(y) + 'px'; y = rd.getBoundingClientRect().bottom + 8; }
+    ic.style.top = Math.round(y) + 'px';
+  };
+  setInterval(() => { leftLayout(); rightLayout(); }, 120); addEventListener('resize', leftLayout); addEventListener('orientationchange', () => setTimeout(mobCheck, 200));
   $('prompt').addEventListener('click', () => { Snd.init(); onKey('e'); });
   $('gear').addEventListener('click', () => onKey('x'));
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) $('touch').classList.add('on');
@@ -3548,16 +3549,9 @@ function wxChange(next, instant) {
   WX.t = rand(150, 230);
   if (instant) { WX.dir = WX.tdir; WX.kn = WX.tkn; }
 }
-function wxBulletin(quiet) {
+function wxBulletin() {
   const w = WX_LIST[WX.cur];
-  const txt = `${w.icon} ${w.msg} Vent de <b>${dirName(WX.tdir)}</b>, <b>${WX.tkn} nœuds</b> : force <b>${beaufort(WX.tkn)}</b> Beaufort.`;
-  if (document.body.classList.contains('mob')) return say([`📻 <b>Bulletin météo</b> : ${txt}`]);
-  // sur ordinateur : à droite, sous la carte
-  const p = $('wxPanel'); WX.lastMsg = txt;
-  p.innerHTML = `<div class="wxH">📻 Bulletin météo <span>${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span></div><div class="wxT">${txt}</div>`;
-  if (quiet) return;
-  p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
-  if (Snd.tone) { Snd.tone(1046, 0.08, 'sine', 0.06); Snd.tone(1318, 0.12, 'sine', 0.06, 0, 0.1); }
+  say([`📻 <b>Bulletin météo</b> : ${w.icon} ${w.msg} Vent de <b>${dirName(WX.tdir)}</b>, <b>${WX.tkn} nœuds</b> : force <b>${beaufort(WX.tkn)}</b> Beaufort.`]);
 }
 function wxEnterHub(first) {
   if (first) wxChange('beau', true);
@@ -3565,7 +3559,6 @@ function wxEnterHub(first) {
   WX.dir = WX.tdir; WX.kn = WX.tkn; WX.rain = w.rain;
   G.windFrom = WX.dir; G.windKn = WX.kn; WAVE.amp = w.amp;
   applyEnvObj(ENV[w.env]); CUR_ENV = w.env;
-  if (!document.body.classList.contains('mob')) wxBulletin(true);
 }
 function wxUpdate(dt) {
   WX.t -= dt;
